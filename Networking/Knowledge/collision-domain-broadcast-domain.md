@@ -1,4 +1,3 @@
-# Collision domain & Broadcast domain
 
 ## Collision domain
 - Vùng mạng mà nếu 2 thiết bị **gửi cùng lúc** thì frame bị **va chạm (collision)** → phải gửi lại.
