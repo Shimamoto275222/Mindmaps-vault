@@ -164,7 +164,6 @@ rồi gửi frame tới router. ^RZ5QW8W5
 
 * MAC viết tắt cho gọn — MAC thật có 6 cặp hex, vd aa:aa:aa:aa:aa:aa ^Fyrb1fkT
 
-
 ## Element Links
 bnFNCFld: [[Collision-domain-broadcast-domain]]
 
@@ -1510,10 +1509,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "SrcBrFwM",
 			"type": "rectangle",
-			"x": 1207.3850359562675,
+			"x": 1251.0564319562677,
 			"y": 3281.4733036292428,
-			"width": 418.0,
-			"height": 61.0,
+			"width": 418,
+			"height": 61,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"strokeStyle": "solid",
@@ -1538,7 +1537,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					"type": "arrow"
 				}
 			],
-			"updated": 1795400000000,
+			"updated": 1795274084343,
 			"created": 1795400000000,
 			"link": null,
 			"locked": false,
@@ -1547,18 +1546,18 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"strokeWidth": 2,
 			"roughness": 0,
 			"seed": 223590930,
-			"versionNonce": 1593633399,
-			"version": 2,
+			"versionNonce": 810300395,
+			"version": 87,
 			"index": "b0G",
 			"hasTextLink": false
 		},
 		{
 			"id": "gvpRVlnm",
 			"type": "text",
-			"x": 1232.3850359562675,
+			"x": 1282.0325061750177,
 			"y": 3294.4733036292428,
-			"width": 368.0,
-			"height": 35.0,
+			"width": 356.0478515625,
+			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1572,11 +1571,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b0H",
 			"roundness": null,
 			"seed": 667408366,
-			"version": 161,
-			"versionNonce": 1839066863,
+			"version": 246,
+			"versionNonce": 1544846987,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795037923785,
+			"updated": 1795274084343,
 			"created": 1795036573270,
 			"locked": false,
 			"text": "How to know Dst MAC ???",
@@ -1598,9 +1597,9 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"id": "untdI9Lb",
 			"type": "arrow",
 			"x": 1083.3850359562675,
-			"y": 3179.872665167704,
-			"width": 117.99999999999977,
-			"height": 125.7144769230772,
+			"y": 3178.2652675684944,
+			"width": 161.6713960000002,
+			"height": 128.92927212149652,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1616,11 +1615,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 1756025134,
-			"version": 120,
-			"versionNonce": 690533093,
+			"version": 202,
+			"versionNonce": 163214635,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331596,
+			"updated": 1795274084343,
 			"created": 1795036599309,
 			"link": null,
 			"locked": false,
@@ -1630,8 +1629,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					117.99999999999977,
-					125.7144769230772
+					161.6713960000002,
+					128.92927212149652
 				]
 			],
 			"startBinding": {
@@ -1754,10 +1753,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "UHEEYRCD",
 			"type": "arrow",
-			"x": 1633.3850359562675,
-			"y": 3311.979403629243,
-			"width": 114.0,
-			"height": 0.0009999999997489795,
+			"x": 1675.0564319562673,
+			"y": 3311.97947313112,
+			"width": 74.3286040000005,
+			"height": 0.0008609962460468523,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1773,11 +1772,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 1747383022,
-			"version": 43,
-			"versionNonce": 2111146560,
+			"version": 128,
+			"versionNonce": 145266635,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331598,
+			"updated": 1795274084344,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -1787,8 +1786,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					114.0,
-					0.0009999999997489795
+					74.3286040000005,
+					0.0008609962460468523
 				]
 			],
 			"startBinding": {
@@ -1816,10 +1815,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "pbJltxZ9",
 			"type": "arrow",
-			"x": 2492.2421788134106,
-			"y": 3311.9804036292426,
-			"width": 114.0,
-			"height": 371.40359999999964,
+			"x": 2490.2421788134106,
+			"y": 3294.8386990138583,
+			"width": 118.49999999999955,
+			"height": 338.54866615384617,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1835,11 +1834,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 1378393266,
-			"version": 43,
-			"versionNonce": 301148657,
+			"version": 44,
+			"versionNonce": 647823077,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331599,
+			"updated": 1795274059530,
 			"created": 1795036635799,
 			"link": null,
 			"locked": false,
@@ -1849,8 +1848,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					114.0,
-					-371.40359999999964
+					118.49999999999955,
+					-338.54866615384617
 				]
 			],
 			"startBinding": {
@@ -1919,7 +1918,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "DP7Fpyh1",
 			"type": "text",
-			"x": 4899.242178813411,
+			"x": 4889.242178813411,
 			"y": 2538.4733036292428,
 			"width": 1124.153564453125,
 			"height": 105,
@@ -1936,11 +1935,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b0O",
 			"roundness": null,
 			"seed": 1209248818,
-			"version": 81,
-			"versionNonce": 671302597,
+			"version": 82,
+			"versionNonce": 2137902341,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331599,
+			"updated": 1795274059530,
 			"created": 1795036716614,
 			"locked": false,
 			"text": "① ARP Request: Máy bạn gửi 1 Ethernet frame với Dst MAC = FF:FF:FF:FF:FF:FF\n(broadcast — ai cũng nhận). Trong payload:\n\"Ai có IP 192.168.1.5? Trả MAC về cho aa:aa:aa\".",
@@ -3848,10 +3847,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "N9iWhWE4",
 			"type": "arrow",
-			"x": 2492.2421788134106,
-			"y": 3311.9804036292426,
-			"width": 114.0,
-			"height": 645.5,
+			"x": 2489.375728847231,
+			"y": 3337.4770628528727,
+			"width": 119.73129326421304,
+			"height": 594.4990112702262,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3867,11 +3866,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 1345455026,
-			"version": 148,
-			"versionNonce": 953624576,
+			"version": 149,
+			"versionNonce": 1120262725,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331599,
+			"updated": 1795274059530,
 			"created": 1795037928151,
 			"link": null,
 			"locked": false,
@@ -3881,8 +3880,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					114.0,
-					645.5
+					119.73129326421304,
+					594.4990112702262
 				]
 			],
 			"startBinding": {
@@ -4035,10 +4034,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "sP9SGjeu",
 			"type": "arrow",
-			"x": 2857.385035956268,
-			"y": 3957.4804036292426,
-			"width": 114.0,
-			"height": 294.4780999999998,
+			"x": 2855.385035956268,
+			"y": 3943.8891067061672,
+			"width": 118,
+			"height": 267.2955061538478,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4054,11 +4053,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 605503534,
-			"version": 175,
-			"versionNonce": 1368553332,
+			"version": 176,
+			"versionNonce": 927469509,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331640,
+			"updated": 1795274059535,
 			"created": 1795037977840,
 			"link": null,
 			"locked": false,
@@ -4068,8 +4067,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					114.0,
-					-294.4780999999998
+					118,
+					-267.2955061538478
 				]
 			],
 			"startBinding": {
@@ -4634,8 +4633,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"strokeWidth": 2,
 			"roughness": 1,
 			"seed": 1465722255,
-			"versionNonce": 1962608094,
-			"version": 2,
+			"versionNonce": 1962608095,
+			"version": 3,
 			"index": "b1E",
 			"hasTextLink": false
 		},
@@ -4721,8 +4720,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"strokeWidth": 2,
 			"roughness": 1,
 			"seed": 1547523816,
-			"versionNonce": 1574039083,
-			"version": 2,
+			"versionNonce": 1574039084,
+			"version": 3,
 			"index": "b1G",
 			"hasTextLink": false
 		},
@@ -4936,8 +4935,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "Y7cjaicI",
 			"type": "text",
-			"x": 3658.2421788134106,
-			"y": 263.0,
+			"x": 3648.2421788134106,
+			"y": 263,
 			"width": 793.2650146484375,
 			"height": 70,
 			"angle": 0,
@@ -4953,11 +4952,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b1L",
 			"roundness": null,
 			"seed": 585082862,
-			"version": 435,
-			"versionNonce": 1400628261,
+			"version": 436,
+			"versionNonce": 1921815717,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331647,
+			"updated": 1795274059536,
 			"created": 1795039478623,
 			"locked": false,
 			"text": "vùng mạng mà 2 frame có thể \"đụng\" nhau (collision). \nTrong vùng này, tại 1 thời điểm chỉ 1 thiết bị được truyền.",
@@ -5081,8 +5080,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "0N9U8DQp",
 			"type": "text",
-			"x": 3658.2421788134106,
-			"y": 479.0,
+			"x": 3648.2421788134106,
+			"y": 479,
 			"width": 984.7152709960938,
 			"height": 70,
 			"angle": 0,
@@ -5098,11 +5097,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b1O",
 			"roundness": null,
 			"seed": 2130981166,
-			"version": 373,
-			"versionNonce": 1427511173,
+			"version": 374,
+			"versionNonce": 532461573,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331648,
+			"updated": 1795274059536,
 			"created": 1795039498129,
 			"locked": false,
 			"text": "vùng mạng mà 1 broadcast frame (Dst MAC = FF:FF:FF:FF:FF:FF) \nlan tới được. Mọi máy trong cùng broadcast domain đều nhận broadcast.",
@@ -5226,7 +5225,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "DY2d1XoA",
 			"type": "text",
-			"x": 2160.7018857731177,
+			"x": 2150.7018857731177,
 			"y": 1413.973303629243,
 			"width": 323.3998718261719,
 			"height": 105,
@@ -5243,11 +5242,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b1R",
 			"roundness": null,
 			"seed": 1697758467,
-			"version": 2,
-			"versionNonce": 1070784229,
+			"version": 3,
+			"versionNonce": 768700261,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331648,
+			"updated": 1795274059536,
 			"created": 1795037504669,
 			"locked": false,
 			"text": " a4:83:e7 : 5b:c8:91\n\\__OUI___/ \\_Serial_/\n (24 bit)   (24 bit)",
@@ -5537,7 +5536,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "8z0ZlkYn",
 			"type": "text",
-			"x": 2201.3850359562675,
+			"x": 2191.3850359562675,
 			"y": 2007.973303629243,
 			"width": 674.7437133789062,
 			"height": 70,
@@ -5554,11 +5553,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b1Y",
 			"roundness": null,
 			"seed": 1093811398,
-			"version": 2,
-			"versionNonce": 1240444165,
+			"version": 3,
+			"versionNonce": 991443653,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331651,
+			"updated": 1795274059537,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "EtherType - 2 bytes - Payload bên trong là gì?\n0x0800 = IPv4, 0x86DD = IPv6, 0x0806 = ARP",
@@ -5581,8 +5580,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"type": "rectangle",
 			"x": 2186.3850359562675,
 			"y": 2160.9733036292428,
-			"width": 658.0,
-			"height": 61.0,
+			"width": 658,
+			"height": 61,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"strokeStyle": "solid",
@@ -5620,10 +5619,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "Xi23t13n",
 			"type": "text",
-			"x": 2211.3850359562675,
+			"x": 2238.5351214054863,
 			"y": 2173.9733036292428,
-			"width": 608.0,
-			"height": 35.0,
+			"width": 553.6998291015625,
+			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6096,7 +6095,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "hRRKN79U",
 			"type": "text",
-			"x": 4899.242178813411,
+			"x": 4889.242178813411,
 			"y": 2739.4733036292428,
 			"width": 941.7164916992188,
 			"height": 70,
@@ -6113,11 +6112,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b1j",
 			"roundness": null,
 			"seed": 120548042,
-			"version": 2,
-			"versionNonce": 1754432133,
+			"version": 3,
+			"versionNonce": 1076795941,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331654,
+			"updated": 1795274059538,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "② Tất cả máy LAN nhận, nhưng chỉ máy có IP 192.168.1.5 mới trả lời.\nCác máy khác bỏ qua.",
@@ -6179,7 +6178,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "PI1uZpzf",
 			"type": "text",
-			"x": 4899.242178813411,
+			"x": 4889.242178813411,
 			"y": 2905.4733036292428,
 			"width": 620.7008056640625,
 			"height": 70,
@@ -6196,11 +6195,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b1l",
 			"roundness": null,
 			"seed": 1448806887,
-			"version": 2,
-			"versionNonce": 601711941,
+			"version": 3,
+			"versionNonce": 1540363493,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331655,
+			"updated": 1795274059539,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "③ ARP Reply: Máy bố gửi unicast về máy bạn:\n\"Tao là 192.168.1.5, MAC = bb:bb:bb\".",
@@ -6223,8 +6222,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"type": "rectangle",
 			"x": 4884.242178813411,
 			"y": 3058.4733036292428,
-			"width": 1214.0,
-			"height": 131.0,
+			"width": 1214,
+			"height": 131,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"strokeStyle": "solid",
@@ -6262,10 +6261,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "QramohEB",
 			"type": "text",
-			"x": 4899.242178813411,
+			"x": 4889.242178813411,
 			"y": 3071.4733036292428,
-			"width": 1184.0,
-			"height": 105.0,
+			"width": 1026.573486328125,
+			"height": 105,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6279,11 +6278,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b1n",
 			"roundness": null,
 			"seed": 1460713391,
-			"version": 3,
-			"versionNonce": 1876281861,
+			"version": 4,
+			"versionNonce": 400678821,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331656,
+			"updated": 1795274059539,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "④ Máy bạn cache cặp này vào ARP table, không cần hỏi lại lần sau.\nThời gian lưu tùy OS: Windows ~15–45 giây, Linux vài chục giây → vài phút,\nrouter Cisco 4 giờ.",
@@ -6345,7 +6344,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "m4NOINxe",
 			"type": "text",
-			"x": 4899.242178813411,
+			"x": 4889.242178813411,
 			"y": 3272.4733036292428,
 			"width": 832.105712890625,
 			"height": 70,
@@ -6362,11 +6361,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b1p",
 			"roundness": null,
 			"seed": 990034320,
-			"version": 2,
-			"versionNonce": 1723996869,
+			"version": 3,
+			"versionNonce": 814742117,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331657,
+			"updated": 1795274059540,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "⑤ Bây giờ máy bạn có thể gói IP packet vào Ethernet frame\nvới Dst MAC đúng và gửi.",
@@ -6428,7 +6427,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "qvAghVLO",
 			"type": "text",
-			"x": 2994.385035956268,
+			"x": 2984.385035956268,
 			"y": 4157.973303629243,
 			"width": 884.08154296875,
 			"height": 70,
@@ -6445,11 +6444,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b1r",
 			"roundness": null,
 			"seed": 2115008533,
-			"version": 2,
-			"versionNonce": 951315845,
+			"version": 3,
+			"versionNonce": 1191601445,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331658,
+			"updated": 1795274059540,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "Nếu Dst MAC chưa có → flood ra tất cả cổng còn lại (giống Hub)\n— gọi là unknown unicast flooding.",
@@ -6472,8 +6471,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"type": "rectangle",
 			"x": 2979.385035956268,
 			"y": 4300.973303629243,
-			"width": 1038.0,
-			"height": 96.0,
+			"width": 1038,
+			"height": 96,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"strokeStyle": "solid",
@@ -6511,10 +6510,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "xw66v8GM",
 			"type": "text",
-			"x": 2994.385035956268,
+			"x": 2984.385035956268,
 			"y": 4313.973303629243,
-			"width": 1008.0,
-			"height": 70.0,
+			"width": 933.2806396484375,
+			"height": 70,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6528,11 +6527,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b1t",
 			"roundness": null,
 			"seed": 1975334600,
-			"version": 2,
-			"versionNonce": 999417203,
+			"version": 3,
+			"versionNonce": 1437104261,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795098545771,
+			"updated": 1795274059540,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "Nếu Dst MAC = FF:FF:FF:FF:FF:FF (broadcast) → flood ra mọi cổng\ntrừ cổng nhận vào (chỉ trong cùng VLAN).",
@@ -6553,10 +6552,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "28jsvvQP",
 			"type": "arrow",
-			"x": 2857.385035956268,
-			"y": 3957.4804036292426,
-			"width": 114.0,
-			"height": 96.99900000000025,
+			"x": 2855.385035956268,
+			"y": 3961.9572805523194,
+			"width": 118.5,
+			"height": 88.41831923076916,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6572,11 +6571,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 1706179536,
-			"version": 3,
-			"versionNonce": 484084195,
+			"version": 4,
+			"versionNonce": 832294693,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331640,
+			"updated": 1795274059535,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -6586,8 +6585,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					114.0,
-					96.99900000000025
+					118.5,
+					88.41831923076916
 				]
 			],
 			"startBinding": {
@@ -6615,10 +6614,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "HvPIe1QH",
 			"type": "arrow",
-			"x": 2857.385035956268,
-			"y": 3957.4804036292426,
-			"width": 114.0,
-			"height": 235.5025000000005,
+			"x": 2855.385035956268,
+			"y": 3968.349749783088,
+			"width": 118.50000000000045,
+			"height": 214.66958653846314,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6634,11 +6633,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 434502101,
-			"version": 3,
-			"versionNonce": 776003333,
+			"version": 4,
+			"versionNonce": 1577099909,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331642,
+			"updated": 1795274059535,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -6648,8 +6647,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					114.0,
-					235.5025000000005
+					118.50000000000045,
+					214.66958653846314
 				]
 			],
 			"startBinding": {
@@ -6677,10 +6676,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "kZFfRtkY",
 			"type": "arrow",
-			"x": 2857.385035956268,
-			"y": 3957.4804036292426,
-			"width": 114.0,
-			"height": 391.5025000000005,
+			"x": 2855.3827563745085,
+			"y": 3975.5433781585625,
+			"width": 118.50227958175992,
+			"height": 356.87595816298835,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6696,11 +6695,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 1882321199,
-			"version": 3,
-			"versionNonce": 730538917,
+			"version": 4,
+			"versionNonce": 20187621,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331643,
+			"updated": 1795274059535,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -6710,8 +6709,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					114.0,
-					391.5025000000005
+					118.50227958175992,
+					356.87595816298835
 				]
 			],
 			"startBinding": {
@@ -7784,10 +7783,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "99eNlVB0",
 			"type": "arrow",
-			"x": 4762.242178813411,
-			"y": 2940.576803629243,
-			"width": 114.0,
-			"height": 349.59040000000005,
+			"x": 4759.742178813411,
+			"y": 2925.7864405523187,
+			"width": 119,
+			"height": 320.0096738461539,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7803,11 +7802,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 1462289868,
-			"version": 3,
-			"versionNonce": 1495538833,
+			"version": 4,
+			"versionNonce": 9954405,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331600,
+			"updated": 1795274059530,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -7817,8 +7816,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					114.0,
-					-349.59040000000005
+					119,
+					-320.0096738461539
 				]
 			],
 			"startBinding": {
@@ -7846,10 +7845,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "XcBo6xuv",
 			"type": "arrow",
-			"x": 4762.242178813411,
-			"y": 2940.576803629243,
-			"width": 114.0,
-			"height": 166.0939000000003,
+			"x": 4759.742178813411,
+			"y": 2933.549754013859,
+			"width": 119,
+			"height": 152.0398007692329,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7865,11 +7864,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 221181457,
-			"version": 3,
-			"versionNonce": 1427553475,
+			"version": 4,
+			"versionNonce": 1174539653,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331655,
+			"updated": 1795274059539,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -7879,8 +7878,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					114.0,
-					-166.0939000000003
+					119,
+					-152.0398007692329
 				]
 			],
 			"startBinding": {
@@ -7908,10 +7907,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "QSE5n3oN",
 			"type": "arrow",
-			"x": 4762.242178813411,
-			"y": 2940.576803629243,
-			"width": 114.0,
-			"height": 0.09390000000030341,
+			"x": 4759.742178813411,
+			"y": 2940.5728309369347,
+			"width": 119,
+			"height": 0.08595461538470772,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7927,11 +7926,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 289702308,
-			"version": 3,
-			"versionNonce": 1488693304,
+			"version": 4,
+			"versionNonce": 1294348357,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331656,
+			"updated": 1795274059539,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -7941,8 +7940,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					114.0,
-					-0.09390000000030341
+					119,
+					-0.08595461538470772
 				]
 			],
 			"startBinding": {
@@ -7970,10 +7969,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "QEF5Z7kG",
 			"type": "arrow",
-			"x": 4762.242178813411,
-			"y": 2940.576803629243,
-			"width": 114.0,
-			"height": 183.40959999999995,
+			"x": 4759.742178813411,
+			"y": 2948.33644055232,
+			"width": 119,
+			"height": 167.89032615384667,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7989,11 +7988,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 869329477,
-			"version": 3,
-			"versionNonce": 1316896915,
+			"version": 4,
+			"versionNonce": 573612805,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331657,
+			"updated": 1795274059539,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -8003,8 +8002,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					114.0,
-					183.40959999999995
+					119,
+					167.89032615384667
 				]
 			],
 			"startBinding": {
@@ -8032,10 +8031,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "IXyTvm26",
 			"type": "arrow",
-			"x": 4762.242178813411,
-			"y": 2940.576803629243,
-			"width": 114.0,
-			"height": 366.9060999999997,
+			"x": 4759.742178813411,
+			"y": 2956.099754013857,
+			"width": 119,
+			"height": 335.8601992307704,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -8051,11 +8050,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 578868769,
-			"version": 3,
-			"versionNonce": 1055554421,
+			"version": 4,
+			"versionNonce": 466445765,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331658,
+			"updated": 1795274059540,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -8065,8 +8064,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					114.0,
-					366.9060999999997
+					119,
+					335.8601992307704
 				]
 			],
 			"startBinding": {
@@ -9349,9 +9348,9 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "ht3xFJ7b",
 			"type": "text",
-			"x": 1548.9735939472503,
+			"x": 1547.563590285141,
 			"y": 757.0544887273385,
-			"width": 322.5228271484375,
+			"width": 325.34283447265625,
 			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -9770,8 +9769,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "moz6SD8C",
 			"type": "text",
-			"x": 1795,
-			"y": 310.0,
+			"x": 1785,
+			"y": 310,
 			"width": 727.9188232421875,
 			"height": 70,
 			"angle": 0,
@@ -9789,11 +9788,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b2z",
 			"roundness": null,
 			"seed": 1457269742,
-			"version": 332,
-			"versionNonce": 152957893,
+			"version": 333,
+			"versionNonce": 561061861,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233492478,
+			"updated": 1795274059540,
 			"created": 1794943714989,
 			"locked": false,
 			"text": "Multi-mode (MMF): Ánh sáng đi nhiều đường trong sợi\n-> Khoảng cách ngắn, trong toà nhà",
@@ -9816,8 +9815,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"type": "rectangle",
 			"x": 1780,
 			"y": 417,
-			"width": 846.0,
-			"height": 96.0,
+			"width": 846,
+			"height": 96,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"strokeStyle": "solid",
@@ -9857,10 +9856,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "MEMUAlIM",
 			"type": "text",
-			"x": 1795,
-			"y": 430.0,
-			"width": 816.0,
-			"height": 70.0,
+			"x": 1785,
+			"y": 430,
+			"width": 713.7578735351562,
+			"height": 70,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -9876,11 +9875,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b31",
 			"roundness": null,
 			"seed": 741207986,
-			"version": 234,
-			"versionNonce": 1795269058,
+			"version": 235,
+			"versionNonce": 1886247749,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233492478,
+			"updated": 1795274059541,
 			"created": 1794943752916,
 			"locked": false,
 			"text": "Single-mode (SMF): Ánh sáng chỉ đi 1 đường (1 mode)\n-> Đi xa km, ISP backbone",
@@ -9903,8 +9902,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"type": "rectangle",
 			"x": 1930,
 			"y": 684.5,
-			"width": 434.0,
-			"height": 61.0,
+			"width": 434,
+			"height": 61,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"strokeStyle": "solid",
@@ -9944,10 +9943,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "gqnFgWtb",
 			"type": "text",
-			"x": 1955.0,
+			"x": 1967.4500427246094,
 			"y": 697.5,
-			"width": 384.0,
-			"height": 35.0,
+			"width": 359.09991455078125,
+			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -9990,8 +9989,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"type": "rectangle",
 			"x": 1930,
 			"y": 769.5,
-			"width": 638.0,
-			"height": 96.0,
+			"width": 638,
+			"height": 96,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"strokeStyle": "solid",
@@ -10031,10 +10030,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "AmmcdWTt",
 			"type": "text",
-			"x": 1945,
+			"x": 1935,
 			"y": 782.5,
-			"width": 608.0,
-			"height": 70.0,
+			"width": 558.4859008789062,
+			"height": 70,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -10050,11 +10049,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b35",
 			"roundness": null,
 			"seed": 927602862,
-			"version": 52,
-			"versionNonce": 927774551,
+			"version": 53,
+			"versionNonce": 1943242085,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233492478,
+			"updated": 1795274059541,
 			"created": 1794943859832,
 			"locked": false,
 			"text": "Cat6 - 10Gbps tới ~55m, 100m chỉ 1Gbps\n-> 10Gbps đủ 100m: dùng Cat6a",
@@ -10075,10 +10074,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "b6d06QGo",
 			"type": "rectangle",
-			"x": 232.0,
+			"x": 232,
 			"y": 659.5,
-			"width": 738.0,
-			"height": 61.0,
+			"width": 738,
+			"height": 61,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"strokeStyle": "solid",
@@ -10118,10 +10117,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "DyOEErJL",
 			"type": "text",
-			"x": 257.0,
+			"x": 289.6611328125,
 			"y": 672.5,
-			"width": 688.0,
-			"height": 35.0,
+			"width": 622.677734375,
+			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -10162,10 +10161,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "8ChQBiIu",
 			"type": "rectangle",
-			"x": 264.0,
+			"x": 264,
 			"y": 744.5,
-			"width": 706.0,
-			"height": 61.0,
+			"width": 706,
+			"height": 61,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"strokeStyle": "solid",
@@ -10205,10 +10204,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "VrTve7Zv",
 			"type": "text",
-			"x": 289.0,
+			"x": 320.82525634765625,
 			"y": 757.5,
-			"width": 656.0,
-			"height": 35.0,
+			"width": 592.3494873046875,
+			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -10561,8 +10560,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"type": "arrow",
 			"x": 1549.0399322509766,
 			"y": 405,
-			"width": 222.96006774902344,
-			"height": 60.00959999999998,
+			"width": 225.46006774902344,
+			"height": 58.58055296508718,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -10580,11 +10579,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 1935859107,
-			"version": 5,
-			"versionNonce": 443555163,
+			"version": 6,
+			"versionNonce": 1794910885,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233492478,
+			"updated": 1795274059541,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -10594,8 +10593,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					222.96006774902344,
-					60.00959999999998
+					225.46006774902344,
+					58.58055296508718
 				]
 			],
 			"startBinding": null,
@@ -10618,8 +10617,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"type": "arrow",
 			"x": 1818.5214614868164,
 			"y": 775,
-			"width": 103.4785385131836,
-			"height": 59.99390000000005,
+			"width": 105.9785385131836,
+			"height": 57.03398991864424,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -10637,11 +10636,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 769419670,
-			"version": 5,
-			"versionNonce": 724528395,
+			"version": 6,
+			"versionNonce": 1372163589,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233492478,
+			"updated": 1795274059541,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -10651,8 +10650,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					103.4785385131836,
-					-59.99390000000005
+					105.9785385131836,
+					-57.03398991864424
 				]
 			],
 			"startBinding": null,
@@ -10675,8 +10674,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"type": "arrow",
 			"x": 1818.5214614868164,
 			"y": 775,
-			"width": 103.4785385131836,
-			"height": 42.50959999999998,
+			"width": 105.9785385131836,
+			"height": 40.41231021563169,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -10694,11 +10693,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 730966804,
-			"version": 5,
-			"versionNonce": 281938565,
+			"version": 6,
+			"versionNonce": 1684508869,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233492478,
+			"updated": 1795274059541,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -10708,8 +10707,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					103.4785385131836,
-					42.50959999999998
+					105.9785385131836,
+					40.41231021563169
 				]
 			],
 			"startBinding": null,
@@ -10732,8 +10731,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"type": "arrow",
 			"x": 1158.290023803711,
 			"y": 775,
-			"width": 180.29002380371094,
-			"height": 84.99390000000005,
+			"width": 182.79002380371094,
+			"height": 82.51120633117705,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -10751,11 +10750,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 683845524,
-			"version": 5,
-			"versionNonce": 747402102,
+			"version": 6,
+			"versionNonce": 1898131493,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233492478,
+			"updated": 1795274059541,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -10765,8 +10764,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					-180.29002380371094,
-					-84.99390000000005
+					-182.79002380371094,
+					-82.51120633117705
 				]
 			],
 			"startBinding": null,
@@ -10789,8 +10788,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"type": "arrow",
 			"x": 1158.290023803711,
 			"y": 775,
-			"width": 180.29002380371094,
-			"height": 0.006099999999946704,
+			"width": 182.79002380371094,
+			"height": 0.005921817431840282,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -10808,11 +10807,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 638333389,
-			"version": 5,
-			"versionNonce": 1841318292,
+			"version": 6,
+			"versionNonce": 1475601285,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233492478,
+			"updated": 1795274059541,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -10822,8 +10821,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					-180.29002380371094,
-					0.006099999999946704
+					-182.79002380371094,
+					0.005921817431840282
 				]
 			],
 			"startBinding": null,
@@ -10846,8 +10845,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"type": "arrow",
 			"x": 1158.290023803711,
 			"y": 775,
-			"width": 180.29002380371094,
-			"height": 85.00609999999995,
+			"width": 182.79002380371094,
+			"height": 82.52304996604062,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -10865,11 +10864,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 1063334982,
-			"version": 5,
-			"versionNonce": 1610078250,
+			"version": 6,
+			"versionNonce": 1024928485,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233492478,
+			"updated": 1795274059542,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -10879,8 +10878,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					-180.29002380371094,
-					85.00609999999995
+					-182.79002380371094,
+					82.52304996604062
 				]
 			],
 			"startBinding": null,
@@ -10903,8 +10902,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"type": "rectangle",
 			"x": 2979.385035956268,
 			"y": 3867.9733036292428,
-			"width": 1102.0,
-			"height": 96.0,
+			"width": 1102,
+			"height": 96,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"strokeStyle": "solid",
@@ -10942,10 +10941,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "vIFShP88",
 			"type": "text",
-			"x": 2994.385035956268,
+			"x": 2984.385035956268,
 			"y": 3880.9733036292428,
-			"width": 1072.0,
-			"height": 70.0,
+			"width": 960.1728515625,
+			"height": 70,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -10959,11 +10958,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b3MW",
 			"roundness": null,
 			"seed": 664916995,
-			"version": 2,
-			"versionNonce": 83964537,
+			"version": 3,
+			"versionNonce": 1629128261,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331643,
+			"updated": 1795274059542,
 			"created": 1795037945178,
 			"locked": false,
 			"text": "Switch tự học: frame vào cổng X → ghi (Src MAC ↔ cổng X) vào table.\nĐây là cách MAC table được xây dựng.",
@@ -10984,10 +10983,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "DkJUvzFj",
 			"type": "arrow",
-			"x": 2857.385035956268,
-			"y": 3957.4804036292426,
-			"width": 114.0,
-			"height": 41.497499999999945,
+			"x": 2855.385035956268,
+			"y": 3955.5651343984737,
+			"width": 118.50000000000045,
+			"height": 37.82656730769304,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -11003,11 +11002,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 802767036,
-			"version": 2,
-			"versionNonce": 686701166,
+			"version": 3,
+			"versionNonce": 1816364357,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331640,
+			"updated": 1795274059535,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -11017,8 +11016,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					114.0,
-					-41.497499999999945
+					118.50000000000045,
+					-37.82656730769304
 				]
 			],
 			"startBinding": {
@@ -11048,8 +11047,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"type": "rectangle",
 			"x": 1840.813607384839,
 			"y": 3437.4733036292428,
-			"width": 558.0,
-			"height": 166.0,
+			"width": 558,
+			"height": 166,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"strokeStyle": "solid",
@@ -11087,10 +11086,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "RZ5QW8W5",
 			"type": "text",
-			"x": 1855.813607384839,
+			"x": 1845.813607384839,
 			"y": 3450.4733036292428,
-			"width": 528.0,
-			"height": 140.0,
+			"width": 476.00408935546875,
+			"height": 140,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -11104,11 +11103,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b3MZ",
 			"roundness": null,
 			"seed": 2045801959,
-			"version": 2,
-			"versionNonce": 1465576555,
+			"version": 3,
+			"versionNonce": 383481253,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331643,
+			"updated": 1795274059542,
 			"created": 1795037945178,
 			"locked": false,
 			"text": "ARP chỉ dùng trong cùng subnet.\nMáy đích ở mạng khác → ARP hỏi\nMAC của default gateway (router),\nrồi gửi frame tới router.",
@@ -11129,10 +11128,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		{
 			"id": "7j4IAsx9",
 			"type": "arrow",
-			"x": 2119.886493099125,
-			"y": 3355.4733036292428,
-			"width": 0.01708571428571304,
-			"height": 74.0,
+			"x": 2119.8853540515056,
+			"y": 3353.4733036292428,
+			"width": 0.014902539682680072,
+			"height": 78.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -11148,11 +11147,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 1938411634,
-			"version": 2,
-			"versionNonce": 157613992,
+			"version": 3,
+			"versionNonce": 1341933989,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795233331640,
+			"updated": 1795274059530,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -11162,8 +11161,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					-0.01708571428571304,
-					74.0
+					-0.014902539682680072,
+					78.5
 				]
 			],
 			"startBinding": {
@@ -11193,7 +11192,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"type": "text",
 			"x": 2654.2421788134106,
 			"y": 3405,
-			"width": 777.1428571428571,
+			"width": 697.9149169921875,
 			"height": 25,
 			"angle": 0,
 			"strokeColor": "#868e96",
@@ -11252,10 +11251,10 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 		"currentItemEndArrowhead": "arrow",
 		"currentItemArrowType": "round",
 		"currentItemFrameRole": null,
-		"scrollX": 176.24331564089175,
-		"scrollY": 291.9285158421301,
+		"scrollX": -1362.587140228732,
+		"scrollY": -1683.8120963128324,
 		"zoom": {
-			"value": 0.495963
+			"value": 0.395963
 		},
 		"currentItemRoundness": "round",
 		"gridSize": 20,
