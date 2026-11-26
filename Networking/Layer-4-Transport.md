@@ -23707,10 +23707,10 @@ UDP ^rtGLhBCu
 		"currentItemEndArrowhead": "arrow",
 		"currentItemArrowType": "round",
 		"currentItemFrameRole": null,
-		"scrollX": 1324.1395807542945,
-		"scrollY": -5544.378342426956,
+		"scrollX": 2085.4498599009694,
+		"scrollY": -712.2322511650027,
 		"zoom": {
-			"value": 0.531107
+			"value": 0.431107
 		},
 		"currentItemRoundness": "round",
 		"gridSize": 20,
