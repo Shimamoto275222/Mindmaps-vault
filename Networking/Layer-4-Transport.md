@@ -38,6 +38,8 @@ TCP ^WFc99Ji3
 
 4. Flow control — không "dìm chết" receiver ^1MipaSqD
 
+5. Congestion control — không "dìm chết" mạng ^AUtBdzvC
+
 Client ^FPDBUUqr
 
 Server ^nm1TTuh0
@@ -325,6 +327,128 @@ Server side: 1 server kết nối nhiều client
 -> Mọi client vào cùng 1 port (vd 443)
 -> Server phân biệt client bằng
 IP + Src port của client (5-tuple) ^ptgUzEjf
+
+Vì client-server đồng bộ thứ tự
+gói tin qua SEQ + ACK ^ihbShGPR
+
+RTO (Retransmission Timeout):
+Sender gửi 1 gói tin -> Đặt timeout
+-> Timeout hết mà chưa nhận ACK -> Gửi lại ^BopxIhho
+
+Fast Retransmit:
+Sender nhận 3 gói tin cùng ACK
+-> Gói tin thất lạc -> Gửi lại ^PcqzDRHI
+
+Nếu TCP gửi 1 segment → đợi ACK → gửi tiếp
+→ mỗi RTT chỉ gửi được 1 segment
+VD: RTT 100ms và segment 1KB → throughput 10 KB/s ^9QgSiNrc
+
+Gửi nhiều segment cùng lúc ^lSlQM1Ne
+
+Sliding Window ^Ga82NwNO
+
+rwnd — Receive Window (Receiver):
+Trong mỗi ACK packet, receiver gửi field Window Size:
+"tao còn X byte buffer trống, đừng gửi quá" ^0WRXYSlt
+
+cwnd — Congestion Window
+(Sender tự đoán network) ^hFQdrRAf
+
+Window thực tế = min(rwnd, cwnd) ^oahUxPAw
+
+Không bắt tay 3 bước, không đóng 4 bước
+→ có data là gửi luôn, không giữ trạng thái kết nối ^AT5wG0GX
+
+1. Connectionless — không bắt tay ^sAJ19dQV
+
+Không ACK, không gửi lại gói mất,
+không sắp xếp thứ tự, không flow control
+→ cần tin cậy thì ứng dụng tự lo (VD: TFTP tự ACK) ^EDV4pmE2
+
+2. Best-effort — mất thì thôi ^uXubxS9j
+
+Src port | Dst port | Length | Checksum
+(mỗi field 2 byte)
+TCP header ≥ 20 byte vì còn SEQ, ACK, Window, Flags... ^gw4ZinGC
+
+3. Header nhỏ — chỉ 8 byte ^gX7Zr5LI
+
+Real-time: VoIP, video call, game online
+→ gói đến trễ = vô dụng, gửi lại cũng không kịp
+→ thà mất vài gói còn hơn phải chờ ^uQlr1MUp
+
+Gói nhỏ, gửi lẻ tẻ — mở kết nối TCP thì phí:
+DNS, DHCP, NTP, SNMP, Syslog ^aGGZyDjW
+
+4. Nhanh, ít overhead — dùng khi nào? ^hUICxbmP
+
+TCP ^VpSJtqYH
+
+UDP ^n98wSRsC
+
+Kết nối ^Yaf7ICBn
+
+Connection-oriented
+(bắt tay 3 bước) ^XtZwJuWU
+
+Connectionless
+(không bắt tay, gửi luôn) ^pfNARRXJ
+
+Tin cậy ^r6iyA3rN
+
+Có: ACK + gửi lại gói mất ^9KhZOasj
+
+Không (best-effort) ^8PB4bjpd
+
+Thứ tự ^uV89ReL8
+
+Có (SEQ) ^sOyQhTcj
+
+Không ^oh1utmQf
+
+Flow / Congestion
+control ^A5UA6zIM
+
+Có (rwnd, cwnd) ^B9eZHerP
+
+Không ^TpJKQ2q0
+
+Header ^dQMB1cwG
+
+≥ 20 byte ^FaLzjCfA
+
+8 byte ^JtI6OehZ
+
+Tốc độ ^Hoa4zGD4
+
+Chậm hơn, overhead lớn ^5wvP7ndj
+
+Nhanh, overhead nhỏ ^J3ply9DD
+
+Dùng cho ^qXwIsMM3
+
+Cần đủ & đúng:
+web, email, SSH, tải file ^PD1oWymH
+
+Cần nhanh:
+VoIP, video, game, DNS, DHCP ^sKwYS772
+
+Port hay gặp ^LnGRzogG
+
+FTP 20/21 · SSH 22 · Telnet 23
+SMTP 25 · HTTP 80
+POP3 110 · HTTPS 443 ^5gyevmI6
+
+DNS 53 · DHCP 67/68 · TFTP 69
+NTP 123 · SNMP 161/162
+Syslog 514 ^M7Yr0GCy
+
+DNS dùng cả 2: truy vấn thường đi UDP 53,
+zone transfer / phản hồi lớn đi TCP 53 ^eZFxEBcX
+
+So sánh TCP vs UDP (CCNA) ^u08YLwYY
+
+UDP ^rtGLhBCu
 
 %%
 ## Drawing
@@ -2902,8 +3026,8 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "2MvQyGpl",
 			"type": "rectangle",
-			"x": -1141,
-			"y": 1319.5,
+			"x": -1126.471375,
+			"y": 5830,
 			"width": 150,
 			"height": 71,
 			"angle": 0,
@@ -2936,9 +3060,13 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				{
 					"id": "EdDYPIas",
 					"type": "arrow"
+				},
+				{
+					"id": "mZuAtRUU",
+					"type": "arrow"
 				}
 			],
-			"updated": 1795500000000,
+			"updated": 1795648307839,
 			"link": null,
 			"locked": false,
 			"backgroundColor": "#a5d8ff",
@@ -2946,8 +3074,8 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"strokeWidth": 2,
 			"roughness": 1,
 			"seed": 1062240842,
-			"versionNonce": 2034044486,
-			"version": 1,
+			"versionNonce": 852666445,
+			"version": 150,
 			"index": "b0l",
 			"created": null,
 			"hasTextLink": false
@@ -2955,8 +3083,8 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "WFc99Ji3",
 			"type": "text",
-			"x": -1105.3119888305664,
-			"y": 1332.5,
+			"x": -1090.7833638305665,
+			"y": 5843,
 			"width": 78.62397766113281,
 			"height": 45,
 			"angle": 0,
@@ -2972,11 +3100,11 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"index": "b0m",
 			"roundness": null,
 			"seed": 482527941,
-			"version": 73,
-			"versionNonce": 494158149,
+			"version": 222,
+			"versionNonce": 198143522,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795274358863,
+			"updated": 1795648307839,
 			"created": 1795273913339,
 			"locked": false,
 			"text": "TCP",
@@ -3085,7 +3213,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"id": "fcDOrHIP",
 			"type": "rectangle",
 			"x": -861,
-			"y": 1259,
+			"y": 5535.5,
 			"width": 562,
 			"height": 61,
 			"angle": 0,
@@ -3106,9 +3234,21 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				{
 					"id": "qMNYnVqj",
 					"type": "arrow"
+				},
+				{
+					"id": "hCNHuXUe",
+					"type": "arrow"
+				},
+				{
+					"id": "ZlxBiIby",
+					"type": "arrow"
+				},
+				{
+					"id": "86vveKDJ",
+					"type": "arrow"
 				}
 			],
-			"updated": 1795500000000,
+			"updated": 1795648116483,
 			"link": null,
 			"locked": false,
 			"backgroundColor": "#ffec99",
@@ -3116,8 +3256,8 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"strokeWidth": 2,
 			"roughness": 0,
 			"seed": 2023960738,
-			"versionNonce": 1472500626,
-			"version": 1,
+			"versionNonce": 1470248882,
+			"version": 152,
 			"index": "b0p",
 			"created": null,
 			"hasTextLink": false
@@ -3126,7 +3266,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"id": "cuOaOjA9",
 			"type": "text",
 			"x": -808.2160339355469,
-			"y": 1272,
+			"y": 5548.5,
 			"width": 456.43206787109375,
 			"height": 35,
 			"angle": 0,
@@ -3142,11 +3282,11 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"index": "b0q",
 			"roundness": null,
 			"seed": 1737566443,
-			"version": 25,
-			"versionNonce": 1664733221,
+			"version": 173,
+			"versionNonce": 828722664,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795273967656,
+			"updated": 1795648116483,
 			"created": 1795273940176,
 			"locked": false,
 			"text": "2. Reliable — không mất byte nào",
@@ -3168,7 +3308,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"id": "jRmeA6mO",
 			"type": "rectangle",
 			"x": -861,
-			"y": 1390,
+			"y": 5719.5,
 			"width": 434,
 			"height": 61,
 			"angle": 0,
@@ -3189,9 +3329,13 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				{
 					"id": "rai8sGLS",
 					"type": "arrow"
+				},
+				{
+					"id": "lenOVdow",
+					"type": "arrow"
 				}
 			],
-			"updated": 1795500000000,
+			"updated": 1795648116483,
 			"link": null,
 			"locked": false,
 			"backgroundColor": "#ffec99",
@@ -3199,8 +3343,8 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"strokeWidth": 2,
 			"roughness": 0,
 			"seed": 1894733234,
-			"versionNonce": 1186720233,
-			"version": 1,
+			"versionNonce": 1222379868,
+			"version": 150,
 			"index": "b0r",
 			"created": null,
 			"hasTextLink": false
@@ -3209,7 +3353,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"id": "g9B6z84R",
 			"type": "text",
 			"x": -824.4300842285156,
-			"y": 1403,
+			"y": 5732.5,
 			"width": 360.86016845703125,
 			"height": 35,
 			"angle": 0,
@@ -3225,11 +3369,11 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"index": "b0s",
 			"roundness": null,
 			"seed": 408096005,
-			"version": 6,
-			"versionNonce": 222301771,
+			"version": 154,
+			"versionNonce": 2014835715,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795273962339,
+			"updated": 1795648116483,
 			"created": 1795273943928,
 			"locked": false,
 			"text": "3. Ordered — đúng thứ tự",
@@ -3251,7 +3395,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"id": "lwBVLuOJ",
 			"type": "rectangle",
 			"x": -861,
-			"y": 1521,
+			"y": 5986,
 			"width": 738,
 			"height": 61,
 			"angle": 0,
@@ -3272,9 +3416,13 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				{
 					"id": "EdDYPIas",
 					"type": "arrow"
+				},
+				{
+					"id": "g9kzyFTI",
+					"type": "arrow"
 				}
 			],
-			"updated": 1795500000000,
+			"updated": 1795648116483,
 			"link": null,
 			"locked": false,
 			"backgroundColor": "#ffec99",
@@ -3282,8 +3430,8 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"strokeWidth": 2,
 			"roughness": 0,
 			"seed": 853462380,
-			"versionNonce": 1389568888,
-			"version": 1,
+			"versionNonce": 2036063891,
+			"version": 195,
 			"index": "b0t",
 			"created": null,
 			"hasTextLink": false
@@ -3292,7 +3440,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"id": "1MipaSqD",
 			"type": "text",
 			"x": -786.1000366210938,
-			"y": 1534,
+			"y": 5999,
 			"width": 588.2000732421875,
 			"height": 35,
 			"angle": 0,
@@ -3308,11 +3456,11 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"index": "b0u",
 			"roundness": null,
 			"seed": 705022571,
-			"version": 26,
-			"versionNonce": 1716481157,
+			"version": 219,
+			"versionNonce": 478186555,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795273966175,
+			"updated": 1795648116483,
 			"created": 1795273952744,
 			"locked": false,
 			"text": "4. Flow control — không \"dìm chết\" receiver",
@@ -3331,12 +3479,99 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"link": null
 		},
 		{
-			"id": "R1jbJu5e",
+			"id": "dqSmBh0Z",
+			"type": "rectangle",
+			"x": -861,
+			"y": 6134.5,
+			"width": 769,
+			"height": 61,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"strokeStyle": "solid",
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": {
+				"type": 3
+			},
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "AUtBdzvC"
+				},
+				{
+					"id": "mZuAtRUU",
+					"type": "arrow"
+				},
+				{
+					"id": "7zMkO6GF",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795648307839,
+			"link": null,
+			"locked": false,
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"roughness": 0,
+			"seed": 875216601,
+			"versionNonce": 1445540533,
+			"version": 2,
+			"index": "b0v",
+			"created": 1795648307839,
+			"hasTextLink": false
+		},
+		{
+			"id": "AUtBdzvC",
+			"type": "text",
+			"x": -795.5081481933594,
+			"y": 6147.5,
+			"width": 638.0162963867188,
+			"height": 35,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b0w",
+			"roundness": null,
+			"seed": 623612804,
+			"version": 2,
+			"versionNonce": 843754907,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648307839,
+			"created": 1795648307839,
+			"locked": false,
+			"text": "5. Congestion control — không \"dìm chết\" mạng",
+			"rawText": "5. Congestion control — không \"dìm chết\" mạng",
+			"fontSize": 28,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "dqSmBh0Z",
+			"originalText": "5. Congestion control — không \"dìm chết\" mạng",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"hasTextLink": false,
+			"link": null
+		},
+		{
+			"id": "mZuAtRUU",
 			"type": "arrow",
-			"x": -985,
-			"y": 1345.9378230769232,
-			"width": 118,
-			"height": 178.36244615384635,
+			"x": -970.4713750000002,
+			"y": 5881.069346487496,
+			"width": 103.4735232054511,
+			"height": 268.37998496744876,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3347,16 +3582,76 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b0v",
+			"index": "b0x",
 			"roundness": {
 				"type": 2
 			},
-			"seed": 936623659,
-			"version": 62,
-			"versionNonce": 754793611,
+			"seed": 1422308014,
+			"version": 3,
+			"versionNonce": 51437291,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795277342983,
+			"updated": 1795648667423,
+			"created": 1795648307839,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					103.4735232054511,
+					268.37998496744876
+				]
+			],
+			"startBinding": {
+				"elementId": "2MvQyGpl",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "dqSmBh0Z",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "R1jbJu5e",
+			"type": "arrow",
+			"x": -1051.456375,
+			"y": 5824,
+			"width": 184.45637499999998,
+			"height": 4665.5,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b0y",
+			"roundness": null,
+			"seed": 936623659,
+			"version": 212,
+			"versionNonce": 138669163,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667414,
 			"created": 1795273957203,
 			"link": null,
 			"locked": false,
@@ -3366,16 +3661,20 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 					0
 				],
 				[
-					118,
-					-178.36244615384635
+					0,
+					-4665.5
+				],
+				[
+					184.45637499999998,
+					-4665.494092169992
 				]
 			],
 			"startBinding": {
 				"elementId": "2MvQyGpl",
 				"mode": "orbit",
 				"fixedPoint": [
-					1,
-					0.5001
+					0.5001,
+					0
 				]
 			},
 			"endBinding": {
@@ -3395,10 +3694,10 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "qMNYnVqj",
 			"type": "arrow",
-			"x": -985,
-			"y": 1351.983976923077,
-			"width": 118,
-			"height": 59.45475384615406,
+			"x": -970.4713750000002,
+			"y": 5849.944749590646,
+			"width": 103.47361533164565,
+			"height": 268.3821008355899,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3409,16 +3708,16 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b0w",
+			"index": "b0z",
 			"roundness": {
 				"type": 2
 			},
 			"seed": 835216139,
-			"version": 58,
-			"versionNonce": 2061202219,
+			"version": 208,
+			"versionNonce": 1031874315,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795277342985,
+			"updated": 1795648667416,
 			"created": 1795273959259,
 			"link": null,
 			"locked": false,
@@ -3428,8 +3727,8 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 					0
 				],
 				[
-					118,
-					-59.45475384615406
+					103.47361533164565,
+					-268.3821008355899
 				]
 			],
 			"startBinding": {
@@ -3457,10 +3756,10 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "rai8sGLS",
 			"type": "arrow",
-			"x": -985,
-			"y": 1358.030130769231,
-			"width": 118,
-			"height": 59.452938461538224,
+			"x": -970.4713750000002,
+			"y": 5859.505560657458,
+			"width": 103.4713750000002,
+			"height": 103.4979213149154,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3471,16 +3770,16 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b0x",
+			"index": "b10",
 			"roundness": {
 				"type": 2
 			},
 			"seed": 222610091,
-			"version": 43,
-			"versionNonce": 1761203659,
+			"version": 193,
+			"versionNonce": 1484656043,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795277342987,
+			"updated": 1795648667418,
 			"created": 1795273961324,
 			"link": null,
 			"locked": false,
@@ -3490,8 +3789,8 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 					0
 				],
 				[
-					118,
-					59.452938461538224
+					103.4713750000002,
+					-103.4979213149154
 				]
 			],
 			"startBinding": {
@@ -3519,10 +3818,10 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "EdDYPIas",
 			"type": "arrow",
-			"x": -985,
-			"y": 1364.0762846153848,
-			"width": 118,
-			"height": 178.3606307692305,
+			"x": -970.4713750000002,
+			"y": 5873.353148425421,
+			"width": 103.4713750000002,
+			"height": 135.30690314915773,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3533,16 +3832,16 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b0y",
+			"index": "b11",
 			"roundness": {
 				"type": 2
 			},
 			"seed": 367660587,
-			"version": 72,
-			"versionNonce": 1450370155,
+			"version": 267,
+			"versionNonce": 1550131275,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795277342989,
+			"updated": 1795648667421,
 			"created": 1795273963397,
 			"link": null,
 			"locked": false,
@@ -3552,8 +3851,8 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 					0
 				],
 				[
-					118,
-					178.3606307692305
+					103.4713750000002,
+					135.30690314915773
 				]
 			],
 			"startBinding": {
@@ -3582,9 +3881,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"id": "vfGfQJJR",
 			"type": "arrow",
 			"x": -117,
-			"y": 1158.5058184615384,
+			"y": 1159.398414101193,
 			"width": 118.5,
-			"height": 0.005560384615364455,
+			"height": 17.623203498560542,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3595,16 +3894,16 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b0z",
+			"index": "b12",
 			"roundness": {
 				"type": 2
 			},
 			"seed": 462662693,
-			"version": 94,
-			"versionNonce": 1527848715,
+			"version": 95,
+			"versionNonce": 148308395,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795277342992,
+			"updated": 1795366172498,
 			"created": 1795274052726,
 			"link": null,
 			"locked": false,
@@ -3615,7 +3914,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				],
 				[
 					118.5,
-					-0.005560384615364455
+					17.623203498560542
 				]
 			],
 			"startBinding": {
@@ -3659,7 +3958,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b10",
+			"index": "b13",
 			"roundness": {
 				"type": 3
 			},
@@ -3698,7 +3997,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b11",
+			"index": "b14",
 			"roundness": {
 				"type": 3
 			},
@@ -3737,7 +4036,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b12",
+			"index": "b15",
 			"roundness": null,
 			"seed": 225035081,
 			"version": 1,
@@ -3785,7 +4084,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b13",
+			"index": "b16",
 			"roundness": null,
 			"seed": 240624395,
 			"version": 1,
@@ -3833,7 +4132,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b14",
+			"index": "b17",
 			"roundness": null,
 			"seed": 1098867204,
 			"version": 1,
@@ -3881,7 +4180,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b15",
+			"index": "b18",
 			"roundness": null,
 			"seed": 1869843938,
 			"version": 1,
@@ -3929,7 +4228,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b16",
+			"index": "b19",
 			"roundness": null,
 			"seed": 531910788,
 			"version": 1,
@@ -3977,7 +4276,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b17",
+			"index": "b1A",
 			"roundness": null,
 			"seed": 1209091506,
 			"version": 1,
@@ -4025,7 +4324,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b18",
+			"index": "b1B",
 			"roundness": null,
 			"seed": 1740968133,
 			"version": 1,
@@ -4073,7 +4372,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b19",
+			"index": "b1C",
 			"roundness": null,
 			"seed": 1729361096,
 			"version": 1,
@@ -4121,7 +4420,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1A",
+			"index": "b1D",
 			"roundness": null,
 			"seed": 1195822274,
 			"version": 1,
@@ -4169,7 +4468,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1B",
+			"index": "b1E",
 			"roundness": null,
 			"seed": 224760164,
 			"version": 1,
@@ -4217,7 +4516,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1C",
+			"index": "b1F",
 			"roundness": null,
 			"seed": 1453714460,
 			"version": 1,
@@ -4265,7 +4564,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1D",
+			"index": "b1G",
 			"roundness": null,
 			"seed": 1433570750,
 			"version": 1,
@@ -4313,7 +4612,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1E",
+			"index": "b1H",
 			"roundness": null,
 			"seed": 934217648,
 			"version": 1,
@@ -4361,7 +4660,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1F",
+			"index": "b1I",
 			"roundness": null,
 			"seed": 577205826,
 			"version": 1,
@@ -4409,7 +4708,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1G",
+			"index": "b1J",
 			"roundness": null,
 			"seed": 1410029052,
 			"version": 1,
@@ -4457,7 +4756,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1H",
+			"index": "b1K",
 			"roundness": null,
 			"seed": 1575715416,
 			"version": 1,
@@ -4505,7 +4804,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1I",
+			"index": "b1L",
 			"roundness": null,
 			"seed": 1456604580,
 			"version": 1,
@@ -4553,7 +4852,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1J",
+			"index": "b1M",
 			"roundness": null,
 			"seed": 588052114,
 			"version": 1,
@@ -4601,7 +4900,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1K",
+			"index": "b1N",
 			"roundness": null,
 			"seed": 302611122,
 			"version": 1,
@@ -4649,7 +4948,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1L",
+			"index": "b1O",
 			"roundness": null,
 			"seed": 786912276,
 			"version": 1,
@@ -4697,7 +4996,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1M",
+			"index": "b1P",
 			"roundness": null,
 			"seed": 2028909916,
 			"version": 1,
@@ -4745,7 +5044,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1N",
+			"index": "b1Q",
 			"roundness": null,
 			"seed": 622645655,
 			"version": 1,
@@ -4793,7 +5092,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1O",
+			"index": "b1R",
 			"roundness": null,
 			"seed": 216658462,
 			"version": 1,
@@ -4841,7 +5140,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1P",
+			"index": "b1S",
 			"roundness": null,
 			"seed": 510005031,
 			"version": 1,
@@ -4889,7 +5188,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1Q",
+			"index": "b1T",
 			"roundness": null,
 			"seed": 1973919669,
 			"version": 1,
@@ -4937,7 +5236,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1R",
+			"index": "b1U",
 			"roundness": null,
 			"seed": 731451233,
 			"version": 1,
@@ -4985,7 +5284,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1S",
+			"index": "b1V",
 			"roundness": null,
 			"seed": 1134198945,
 			"version": 1,
@@ -5033,7 +5332,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b1T",
+			"index": "b1W",
 			"roundness": null,
 			"seed": 1180364059,
 			"version": 1,
@@ -5081,7 +5380,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b1U",
+			"index": "b1X",
 			"roundness": null,
 			"seed": 311866167,
 			"version": 1,
@@ -5129,7 +5428,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b1V",
+			"index": "b1Y",
 			"roundness": null,
 			"seed": 1006369721,
 			"version": 1,
@@ -5177,7 +5476,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b1W",
+			"index": "b1Z",
 			"roundness": null,
 			"seed": 894407419,
 			"version": 1,
@@ -5225,7 +5524,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b1X",
+			"index": "b1a",
 			"roundness": null,
 			"seed": 1614358370,
 			"version": 1,
@@ -5273,7 +5572,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b1Y",
+			"index": "b1b",
 			"roundness": null,
 			"seed": 1210185622,
 			"version": 1,
@@ -5321,7 +5620,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b1Z",
+			"index": "b1c",
 			"roundness": null,
 			"seed": 1501122518,
 			"version": 1,
@@ -5369,7 +5668,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b1a",
+			"index": "b1d",
 			"roundness": null,
 			"seed": 442219019,
 			"version": 1,
@@ -5417,7 +5716,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b1b",
+			"index": "b1e",
 			"roundness": null,
 			"seed": 53681150,
 			"version": 1,
@@ -5465,7 +5764,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b1c",
+			"index": "b1f",
 			"roundness": null,
 			"seed": 458357714,
 			"version": 1,
@@ -5513,7 +5812,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b1d",
+			"index": "b1g",
 			"roundness": null,
 			"seed": 825728051,
 			"version": 1,
@@ -5561,7 +5860,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b1e",
+			"index": "b1h",
 			"roundness": null,
 			"seed": 466216751,
 			"version": 1,
@@ -5609,7 +5908,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b1f",
+			"index": "b1i",
 			"roundness": null,
 			"seed": 827720597,
 			"version": 1,
@@ -5657,7 +5956,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1g",
+			"index": "b1j",
 			"roundness": null,
 			"seed": 898684506,
 			"version": 1,
@@ -5705,7 +6004,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1h",
+			"index": "b1k",
 			"roundness": null,
 			"seed": 1340634780,
 			"version": 1,
@@ -5753,7 +6052,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1i",
+			"index": "b1l",
 			"roundness": null,
 			"seed": 1075805397,
 			"version": 1,
@@ -5801,7 +6100,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1j",
+			"index": "b1m",
 			"roundness": null,
 			"seed": 1255654554,
 			"version": 1,
@@ -5849,7 +6148,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1k",
+			"index": "b1n",
 			"roundness": null,
 			"seed": 1396202724,
 			"version": 1,
@@ -5897,7 +6196,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1l",
+			"index": "b1o",
 			"roundness": null,
 			"seed": 983986783,
 			"version": 1,
@@ -5945,7 +6244,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1m",
+			"index": "b1p",
 			"roundness": null,
 			"seed": 437200832,
 			"version": 1,
@@ -5993,7 +6292,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1n",
+			"index": "b1q",
 			"roundness": null,
 			"seed": 1321635915,
 			"version": 1,
@@ -6041,7 +6340,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1o",
+			"index": "b1r",
 			"roundness": null,
 			"seed": 1459574836,
 			"version": 1,
@@ -6089,7 +6388,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1p",
+			"index": "b1s",
 			"roundness": null,
 			"seed": 1302889857,
 			"version": 1,
@@ -6137,7 +6436,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1q",
+			"index": "b1t",
 			"roundness": null,
 			"seed": 698308398,
 			"version": 1,
@@ -6185,7 +6484,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1r",
+			"index": "b1u",
 			"roundness": null,
 			"seed": 845362194,
 			"version": 1,
@@ -6233,7 +6532,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1s",
+			"index": "b1v",
 			"roundness": null,
 			"seed": 1163161470,
 			"version": 1,
@@ -6281,7 +6580,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1t",
+			"index": "b1w",
 			"roundness": null,
 			"seed": 1241694621,
 			"version": 1,
@@ -6329,7 +6628,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1u",
+			"index": "b1x",
 			"roundness": null,
 			"seed": 1617520180,
 			"version": 1,
@@ -6377,7 +6676,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1v",
+			"index": "b1y",
 			"roundness": null,
 			"seed": 511029334,
 			"version": 1,
@@ -6425,7 +6724,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1w",
+			"index": "b1z",
 			"roundness": null,
 			"seed": 287496804,
 			"version": 1,
@@ -6473,7 +6772,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1x",
+			"index": "b20",
 			"roundness": null,
 			"seed": 2049065660,
 			"version": 1,
@@ -6521,7 +6820,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1y",
+			"index": "b21",
 			"roundness": null,
 			"seed": 1563017586,
 			"version": 1,
@@ -6569,7 +6868,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b1z",
+			"index": "b22",
 			"roundness": null,
 			"seed": 361826963,
 			"version": 1,
@@ -6617,7 +6916,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b20",
+			"index": "b23",
 			"roundness": null,
 			"seed": 1198308456,
 			"version": 1,
@@ -6665,7 +6964,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b21",
+			"index": "b24",
 			"roundness": null,
 			"seed": 412195234,
 			"version": 1,
@@ -6713,7 +7012,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b22",
+			"index": "b25",
 			"roundness": null,
 			"seed": 1987345066,
 			"version": 1,
@@ -6761,7 +7060,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b23",
+			"index": "b26",
 			"roundness": {
 				"type": 3
 			},
@@ -6784,9 +7083,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "FPDBUUqr",
 			"type": "text",
-			"x": 264.5,
+			"x": 269.00402069091797,
 			"y": 940,
-			"width": 85,
+			"width": 75.99195861816406,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -6800,7 +7099,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b24",
+			"index": "b27",
 			"roundness": null,
 			"seed": 522850852,
 			"version": 1,
@@ -6844,7 +7143,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b25",
+			"index": "b28",
 			"roundness": {
 				"type": 3
 			},
@@ -6867,9 +7166,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "nm1TTuh0",
 			"type": "text",
-			"x": 1064.5,
+			"x": 1064.3700103759766,
 			"y": 940,
-			"width": 85,
+			"width": 85.25997924804688,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -6883,7 +7182,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b26",
+			"index": "b29",
 			"roundness": null,
 			"seed": 707396103,
 			"version": 1,
@@ -6927,7 +7226,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b27",
+			"index": "b2A",
 			"roundness": {
 				"type": 3
 			},
@@ -6950,9 +7249,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "X6QYpr6K",
 			"type": "text",
-			"x": 252,
+			"x": 250.32801055908203,
 			"y": 1043,
-			"width": 110,
+			"width": 113.34397888183594,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -6966,7 +7265,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b28",
+			"index": "b2B",
 			"roundness": null,
 			"seed": 784267143,
 			"version": 1,
@@ -7010,7 +7309,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b29",
+			"index": "b2C",
 			"roundness": {
 				"type": 3
 			},
@@ -7033,9 +7332,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "GRg8pZXb",
 			"type": "text",
-			"x": 1052,
+			"x": 1052.316017150879,
 			"y": 1043,
-			"width": 110,
+			"width": 109.36796569824219,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7049,7 +7348,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2A",
+			"index": "b2D",
 			"roundness": null,
 			"seed": 284964912,
 			"version": 1,
@@ -7093,7 +7392,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2B",
+			"index": "b2E",
 			"roundness": {
 				"type": 3
 			},
@@ -7116,9 +7415,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "NQQBKR7Y",
 			"type": "text",
-			"x": 577.5,
+			"x": 570.5,
 			"y": 1047.5,
-			"width": 231,
+			"width": 237.6859893798828,
 			"height": 25,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -7132,14 +7431,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2C",
+			"index": "b2F",
 			"roundness": null,
 			"seed": 1068155374,
-			"version": 1,
-			"versionNonce": 1573983137,
+			"version": 2,
+			"versionNonce": 2105513035,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172503,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -7176,7 +7475,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2D",
+			"index": "b2G",
 			"roundness": {
 				"type": 3
 			},
@@ -7199,9 +7498,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "caSMk7Ts",
 			"type": "text",
-			"x": 237,
+			"x": 232.9960174560547,
 			"y": 1143,
-			"width": 140,
+			"width": 148.00796508789062,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7215,7 +7514,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2E",
+			"index": "b2H",
 			"roundness": null,
 			"seed": 699715764,
 			"version": 1,
@@ -7259,7 +7558,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2F",
+			"index": "b2I",
 			"roundness": null,
 			"seed": 49412875,
 			"version": 1,
@@ -7291,9 +7590,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "UG9NcZnl",
 			"type": "text",
-			"x": 589,
+			"x": 592.9840316772461,
 			"y": 1215,
-			"width": 236,
+			"width": 228.0319366455078,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7307,7 +7606,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2G",
+			"index": "b2J",
 			"roundness": null,
 			"seed": 636898674,
 			"version": 1,
@@ -7351,7 +7650,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2H",
+			"index": "b2K",
 			"roundness": {
 				"type": 3
 			},
@@ -7374,9 +7673,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "n3A7mxUY",
 			"type": "text",
-			"x": 565.5,
+			"x": 558.5,
 			"y": 1293,
-			"width": 252,
+			"width": 245.83242797851562,
 			"height": 50,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -7390,14 +7689,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2I",
+			"index": "b2L",
 			"roundness": null,
 			"seed": 705851491,
-			"version": 1,
-			"versionNonce": 2000152799,
+			"version": 2,
+			"versionNonce": 12374763,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172503,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -7434,7 +7733,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2J",
+			"index": "b2M",
 			"roundness": {
 				"type": 3
 			},
@@ -7457,9 +7756,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "Nztk0cOC",
 			"type": "text",
-			"x": 1000.5,
+			"x": 996.806037902832,
 			"y": 1313,
-			"width": 213,
+			"width": 220.38792419433594,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7473,7 +7772,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2K",
+			"index": "b2N",
 			"roundness": null,
 			"seed": 1451740063,
 			"version": 1,
@@ -7517,7 +7816,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2L",
+			"index": "b2O",
 			"roundness": null,
 			"seed": 1959377440,
 			"version": 1,
@@ -7549,9 +7848,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "sJyh9Mpy",
 			"type": "text",
-			"x": 486.5,
+			"x": 483.5880432128906,
 			"y": 1395,
-			"width": 441,
+			"width": 446.82391357421875,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7565,7 +7864,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2M",
+			"index": "b2P",
 			"roundness": null,
 			"seed": 1696703415,
 			"version": 1,
@@ -7609,7 +7908,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2N",
+			"index": "b2Q",
 			"roundness": {
 				"type": 3
 			},
@@ -7632,9 +7931,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "nTAw6p9r",
 			"type": "text",
-			"x": 537.5,
+			"x": 530.5,
 			"y": 1473,
-			"width": 302,
+			"width": 306.8323974609375,
 			"height": 50,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -7648,14 +7947,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2O",
+			"index": "b2R",
 			"roundness": null,
 			"seed": 1524649471,
-			"version": 1,
-			"versionNonce": 865875302,
+			"version": 2,
+			"versionNonce": 857292171,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172503,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -7692,7 +7991,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2P",
+			"index": "b2S",
 			"roundness": {
 				"type": 3
 			},
@@ -7715,9 +8014,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "E8wx3D3s",
 			"type": "text",
-			"x": 206.5,
+			"x": 205.73802947998047,
 			"y": 1493,
-			"width": 201,
+			"width": 202.52394104003906,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7731,7 +8030,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2Q",
+			"index": "b2T",
 			"roundness": null,
 			"seed": 437849448,
 			"version": 1,
@@ -7775,7 +8074,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2R",
+			"index": "b2U",
 			"roundness": null,
 			"seed": 1736804898,
 			"version": 1,
@@ -7807,9 +8106,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "5AJMMOPK",
 			"type": "text",
-			"x": 589,
+			"x": 590.0580368041992,
 			"y": 1575,
-			"width": 236,
+			"width": 233.88392639160156,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7823,7 +8122,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2S",
+			"index": "b2V",
 			"roundness": null,
 			"seed": 923875708,
 			"version": 1,
@@ -7867,7 +8166,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2T",
+			"index": "b2W",
 			"roundness": {
 				"type": 3
 			},
@@ -7890,9 +8189,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "Z7tPT2HC",
 			"type": "text",
-			"x": 565.5,
+			"x": 558.5,
 			"y": 1653,
-			"width": 252,
+			"width": 249.45242309570312,
 			"height": 50,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -7906,14 +8205,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2U",
+			"index": "b2X",
 			"roundness": null,
 			"seed": 1840760525,
-			"version": 1,
-			"versionNonce": 2042524963,
+			"version": 2,
+			"versionNonce": 1070552107,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172503,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -7950,7 +8249,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2V",
+			"index": "b2Y",
 			"roundness": {
 				"type": 3
 			},
@@ -7973,9 +8272,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "DbYGwqgA",
 			"type": "text",
-			"x": 1006.5,
+			"x": 1005.7380294799805,
 			"y": 1673,
-			"width": 201,
+			"width": 202.52394104003906,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7989,7 +8288,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2W",
+			"index": "b2Z",
 			"roundness": null,
 			"seed": 1039063295,
 			"version": 1,
@@ -8033,7 +8332,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2X",
+			"index": "b2a",
 			"roundness": {
 				"type": 3
 			},
@@ -8056,9 +8355,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "t7ksmSqT",
 			"type": "text",
-			"x": 501,
+			"x": 499.939453125,
 			"y": 1793,
-			"width": 412,
+			"width": 414.12109375,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -8072,7 +8371,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"McIFLpuch1HsXAPmEmpC"
 			],
 			"frameId": null,
-			"index": "b2Y",
+			"index": "b2b",
 			"roundness": null,
 			"seed": 1180705907,
 			"version": 1,
@@ -8116,7 +8415,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2Z",
+			"index": "b2c",
 			"roundness": {
 				"type": 3
 			},
@@ -8139,9 +8438,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "rz4AsU1S",
 			"type": "text",
-			"x": 1787,
+			"x": 1789.6860427856445,
 			"y": 940,
-			"width": 200,
+			"width": 194.62791442871094,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -8155,7 +8454,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2a",
+			"index": "b2d",
 			"roundness": null,
 			"seed": 393628095,
 			"version": 1,
@@ -8199,7 +8498,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2b",
+			"index": "b2e",
 			"roundness": {
 				"type": 3
 			},
@@ -8222,9 +8521,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "U2niZJ6C",
 			"type": "text",
-			"x": 2413.5,
+			"x": 2424.0640411376953,
 			"y": 940,
-			"width": 187,
+			"width": 165.87191772460938,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -8238,7 +8537,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2c",
+			"index": "b2f",
 			"roundness": null,
 			"seed": 438169549,
 			"version": 1,
@@ -8282,7 +8581,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2d",
+			"index": "b2g",
 			"roundness": {
 				"type": 3
 			},
@@ -8305,9 +8604,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "Zo0yA0lY",
 			"type": "text",
-			"x": 3213.5,
+			"x": 3219.430030822754,
 			"y": 940,
-			"width": 187,
+			"width": 175.1399383544922,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -8321,7 +8620,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2e",
+			"index": "b2h",
 			"roundness": null,
 			"seed": 1953388050,
 			"version": 1,
@@ -8365,7 +8664,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2f",
+			"index": "b2i",
 			"roundness": {
 				"type": 3
 			},
@@ -8388,9 +8687,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "6EDYNtw2",
 			"type": "text",
-			"x": 3807,
+			"x": 3805.052032470703,
 			"y": 940,
-			"width": 200,
+			"width": 203.89593505859375,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -8404,7 +8703,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2g",
+			"index": "b2j",
 			"roundness": null,
 			"seed": 1754989814,
 			"version": 1,
@@ -8448,7 +8747,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2h",
+			"index": "b2k",
 			"roundness": {
 				"type": 3
 			},
@@ -8471,9 +8770,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "15R7549L",
 			"type": "text",
-			"x": 2559.5,
+			"x": 2552.5,
 			"y": 1017,
-			"width": 620,
+			"width": 609.0530395507812,
 			"height": 50,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -8487,14 +8786,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2i",
+			"index": "b2l",
 			"roundness": null,
 			"seed": 1070005424,
-			"version": 1,
-			"versionNonce": 1060874288,
+			"version": 2,
+			"versionNonce": 113874635,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172504,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -8531,7 +8830,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2j",
+			"index": "b2m",
 			"roundness": null,
 			"seed": 1019355147,
 			"version": 1,
@@ -8563,9 +8862,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "UKVRDLPN",
 			"type": "text",
-			"x": 3383.5,
+			"x": 3390.4060668945312,
 			"y": 1057,
-			"width": 447,
+			"width": 433.1878662109375,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -8579,7 +8878,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2k",
+			"index": "b2n",
 			"roundness": null,
 			"seed": 694788651,
 			"version": 1,
@@ -8623,7 +8922,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2l",
+			"index": "b2o",
 			"roundness": {
 				"type": 3
 			},
@@ -8646,9 +8945,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "ifHbjf49",
 			"type": "text",
-			"x": 3252,
+			"x": 3252.316017150879,
 			"y": 1160,
-			"width": 110,
+			"width": 109.36796569824219,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -8662,7 +8961,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2m",
+			"index": "b2p",
 			"roundness": null,
 			"seed": 1725017304,
 			"version": 1,
@@ -8706,7 +9005,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2n",
+			"index": "b2q",
 			"roundness": {
 				"type": 3
 			},
@@ -8729,9 +9028,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "rMRolmfE",
 			"type": "text",
-			"x": 3097,
+			"x": 3093.5819091796875,
 			"y": 1241,
-			"width": 420,
+			"width": 426.836181640625,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -8745,7 +9044,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2o",
+			"index": "b2r",
 			"roundness": null,
 			"seed": 1531963172,
 			"version": 1,
@@ -8789,7 +9088,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2p",
+			"index": "b2s",
 			"roundness": {
 				"type": 3
 			},
@@ -8812,9 +9111,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "bwkVgeQH",
 			"type": "text",
-			"x": 2554.5,
+			"x": 2547.5,
 			"y": 1221,
-			"width": 404,
+			"width": 404.6180725097656,
 			"height": 75,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -8828,14 +9127,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2q",
+			"index": "b2t",
 			"roundness": null,
 			"seed": 2127228326,
-			"version": 1,
-			"versionNonce": 1196331628,
+			"version": 2,
+			"versionNonce": 111314283,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172504,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -8872,7 +9171,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2r",
+			"index": "b2u",
 			"roundness": null,
 			"seed": 854636384,
 			"version": 1,
@@ -8920,7 +9219,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2s",
+			"index": "b2v",
 			"roundness": null,
 			"seed": 1224888404,
 			"version": 1,
@@ -8952,9 +9251,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "vNkQwse0",
 			"type": "text",
-			"x": 3554.5,
+			"x": 3550.2440185546875,
 			"y": 1327,
-			"width": 105,
+			"width": 113.511962890625,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -8968,7 +9267,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2t",
+			"index": "b2w",
 			"roundness": null,
 			"seed": 1741237609,
 			"version": 1,
@@ -9012,7 +9311,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2u",
+			"index": "b2x",
 			"roundness": {
 				"type": 3
 			},
@@ -9035,9 +9334,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "ims0D0Pa",
 			"type": "text",
-			"x": 3735,
+			"x": 3727.369369506836,
 			"y": 1430,
-			"width": 344,
+			"width": 359.2612609863281,
 			"height": 70,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -9051,7 +9350,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2v",
+			"index": "b2y",
 			"roundness": null,
 			"seed": 1135102893,
 			"version": 1,
@@ -9095,7 +9394,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2w",
+			"index": "b2z",
 			"roundness": {
 				"type": 3
 			},
@@ -9118,9 +9417,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "Cn54Qfqt",
 			"type": "text",
-			"x": 3691,
+			"x": 3684,
 			"y": 1548,
-			"width": 385,
+			"width": 370.1461486816406,
 			"height": 50,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -9134,14 +9433,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2x",
+			"index": "b30",
 			"roundness": null,
 			"seed": 569866312,
-			"version": 1,
-			"versionNonce": 1662091582,
+			"version": 2,
+			"versionNonce": 111452171,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172504,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -9178,7 +9477,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2y",
+			"index": "b31",
 			"roundness": null,
 			"seed": 1250764876,
 			"version": 1,
@@ -9210,9 +9509,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "wo9gig8n",
 			"type": "text",
-			"x": 2017.5,
+			"x": 2011.3180541992188,
 			"y": 1567,
-			"width": 359,
+			"width": 371.3638916015625,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -9226,7 +9525,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b2z",
+			"index": "b32",
 			"roundness": null,
 			"seed": 80266070,
 			"version": 1,
@@ -9270,7 +9569,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b30",
+			"index": "b33",
 			"roundness": {
 				"type": 3
 			},
@@ -9293,9 +9592,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "dK8lZsKE",
 			"type": "text",
-			"x": 1813,
+			"x": 1812.8398971557617,
 			"y": 1670,
-			"width": 148,
+			"width": 148.32020568847656,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -9309,7 +9608,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b31",
+			"index": "b34",
 			"roundness": null,
 			"seed": 264685603,
 			"version": 1,
@@ -9353,7 +9652,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b32",
+			"index": "b35",
 			"roundness": {
 				"type": 3
 			},
@@ -9376,9 +9675,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "35KMAZea",
 			"type": "text",
-			"x": 2298.5,
+			"x": 2297.711944580078,
 			"y": 1670,
-			"width": 417,
+			"width": 418.57611083984375,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -9392,7 +9691,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b33",
+			"index": "b36",
 			"roundness": null,
 			"seed": 111400479,
 			"version": 1,
@@ -9436,7 +9735,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b34",
+			"index": "b37",
 			"roundness": {
 				"type": 3
 			},
@@ -9459,9 +9758,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "1K1U8cXy",
 			"type": "text",
-			"x": 2437,
+			"x": 2432.9960174560547,
 			"y": 1751,
-			"width": 140,
+			"width": 148.00796508789062,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -9475,7 +9774,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b35",
+			"index": "b38",
 			"roundness": null,
 			"seed": 45206197,
 			"version": 1,
@@ -9519,7 +9818,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b36",
+			"index": "b39",
 			"roundness": {
 				"type": 3
 			},
@@ -9542,9 +9841,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "jmKt2rKp",
 			"type": "text",
-			"x": 1675,
+			"x": 1668,
 			"y": 1753,
-			"width": 378,
+			"width": 358.8475341796875,
 			"height": 50,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -9558,14 +9857,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b37",
+			"index": "b3A",
 			"roundness": null,
 			"seed": 219877786,
-			"version": 1,
-			"versionNonce": 237072298,
+			"version": 2,
+			"versionNonce": 13264555,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172505,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -9602,7 +9901,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b38",
+			"index": "b3B",
 			"roundness": null,
 			"seed": 1183817937,
 			"version": 1,
@@ -9634,9 +9933,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "0uHEo1Ik",
 			"type": "text",
-			"x": 2813.5,
+			"x": 2814.390022277832,
 			"y": 1817,
-			"width": 187,
+			"width": 185.21995544433594,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -9650,7 +9949,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b39",
+			"index": "b3C",
 			"roundness": null,
 			"seed": 2033107066,
 			"version": 1,
@@ -9694,7 +9993,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3A",
+			"index": "b3D",
 			"roundness": {
 				"type": 3
 			},
@@ -9717,9 +10016,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "5GAsfeCe",
 			"type": "text",
-			"x": 3043,
+			"x": 3044.8016662597656,
 			"y": 1920,
-			"width": 528,
+			"width": 524.3966674804688,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -9733,7 +10032,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3B",
+			"index": "b3E",
 			"roundness": null,
 			"seed": 982912256,
 			"version": 1,
@@ -9777,7 +10076,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3C",
+			"index": "b3F",
 			"roundness": {
 				"type": 3
 			},
@@ -9800,9 +10099,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "MUBAzaXZ",
 			"type": "text",
-			"x": 3237,
+			"x": 3235.1520233154297,
 			"y": 2001,
-			"width": 140,
+			"width": 143.69595336914062,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -9816,7 +10115,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3D",
+			"index": "b3G",
 			"roundness": null,
 			"seed": 506974519,
 			"version": 1,
@@ -9860,7 +10159,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3E",
+			"index": "b3H",
 			"roundness": null,
 			"seed": 1423768316,
 			"version": 1,
@@ -9892,9 +10191,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "aoHGts7E",
 			"type": "text",
-			"x": 2719.5,
+			"x": 2720.800033569336,
 			"y": 2067,
-			"width": 375,
+			"width": 372.3999328613281,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -9908,7 +10207,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3F",
+			"index": "b3I",
 			"roundness": null,
 			"seed": 2020030481,
 			"version": 1,
@@ -9952,7 +10251,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3G",
+			"index": "b3J",
 			"roundness": {
 				"type": 3
 			},
@@ -9975,9 +10274,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "BnOtXd1s",
 			"type": "text",
-			"x": 2406.5,
+			"x": 2405.7380294799805,
 			"y": 2190,
-			"width": 201,
+			"width": 202.52394104003906,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -9991,7 +10290,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3H",
+			"index": "b3K",
 			"roundness": null,
 			"seed": 1180383209,
 			"version": 1,
@@ -10035,7 +10334,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3I",
+			"index": "b3L",
 			"roundness": {
 				"type": 3
 			},
@@ -10058,9 +10357,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "z9NdT7l1",
 			"type": "text",
-			"x": 2688,
+			"x": 2681,
 			"y": 2157.5,
-			"width": 355,
+			"width": 346.17236328125,
 			"height": 100,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -10074,14 +10373,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3J",
+			"index": "b3M",
 			"roundness": null,
 			"seed": 518427005,
-			"version": 1,
-			"versionNonce": 525083103,
+			"version": 2,
+			"versionNonce": 1270765899,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172505,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -10118,7 +10417,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3K",
+			"index": "b3N",
 			"roundness": null,
 			"seed": 606071293,
 			"version": 1,
@@ -10166,7 +10465,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3L",
+			"index": "b3O",
 			"roundness": null,
 			"seed": 889187029,
 			"version": 1,
@@ -10198,9 +10497,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "PhPtQyD4",
 			"type": "text",
-			"x": 2800.5,
+			"x": 2800.9500274658203,
 			"y": 2287,
-			"width": 213,
+			"width": 212.09994506835938,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -10214,7 +10513,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3M",
+			"index": "b3P",
 			"roundness": null,
 			"seed": 1202805354,
 			"version": 1,
@@ -10258,7 +10557,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3N",
+			"index": "b3Q",
 			"roundness": null,
 			"seed": 265235913,
 			"version": 1,
@@ -10290,9 +10589,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "G5cRojzM",
 			"type": "text",
-			"x": 2019.5,
+			"x": 2013.3699798583984,
 			"y": 2287,
-			"width": 355,
+			"width": 367.2600402832031,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -10306,7 +10605,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3O",
+			"index": "b3R",
 			"roundness": null,
 			"seed": 1758349879,
 			"version": 1,
@@ -10350,7 +10649,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3P",
+			"index": "b3S",
 			"roundness": {
 				"type": 3
 			},
@@ -10373,9 +10672,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "kL8qIgKX",
 			"type": "text",
-			"x": 1777.5,
+			"x": 1776.6739883422852,
 			"y": 2390,
-			"width": 219,
+			"width": 220.6520233154297,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -10389,7 +10688,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3Q",
+			"index": "b3T",
 			"roundness": null,
 			"seed": 1742313606,
 			"version": 1,
@@ -10433,7 +10732,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3R",
+			"index": "b3U",
 			"roundness": {
 				"type": 3
 			},
@@ -10456,9 +10755,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "XdVoaD2L",
 			"type": "text",
-			"x": 3119,
+			"x": 3116.810028076172,
 			"y": 2390,
-			"width": 376,
+			"width": 380.37994384765625,
 			"height": 70,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -10472,7 +10771,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3S",
+			"index": "b3V",
 			"roundness": null,
 			"seed": 1151692868,
 			"version": 1,
@@ -10516,7 +10815,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3T",
+			"index": "b3W",
 			"roundness": {
 				"type": 3
 			},
@@ -10539,9 +10838,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "u26TlM1R",
 			"type": "text",
-			"x": 3206.5,
+			"x": 3205.7380294799805,
 			"y": 2506,
-			"width": 201,
+			"width": 202.52394104003906,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -10555,7 +10854,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3U",
+			"index": "b3X",
 			"roundness": null,
 			"seed": 40884118,
 			"version": 1,
@@ -10599,7 +10898,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3V",
+			"index": "b3Y",
 			"roundness": {
 				"type": 3
 			},
@@ -10622,9 +10921,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "Ixup2K99",
 			"type": "text",
-			"x": 2607,
+			"x": 2600,
 			"y": 2375,
-			"width": 379,
+			"width": 388.765869140625,
 			"height": 100,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -10638,14 +10937,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3W",
+			"index": "b3Z",
 			"roundness": null,
 			"seed": 601619015,
-			"version": 1,
-			"versionNonce": 2110547267,
+			"version": 2,
+			"versionNonce": 81459179,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172506,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -10682,7 +10981,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3X",
+			"index": "b3a",
 			"roundness": null,
 			"seed": 2039405382,
 			"version": 1,
@@ -10730,7 +11029,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3Y",
+			"index": "b3b",
 			"roundness": {
 				"type": 3
 			},
@@ -10753,9 +11052,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "2nMKQG43",
 			"type": "text",
-			"x": 2577,
+			"x": 2570,
 			"y": 2525,
-			"width": 406,
+			"width": 386.3997497558594,
 			"height": 75,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -10769,14 +11068,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3Z",
+			"index": "b3c",
 			"roundness": null,
 			"seed": 228492571,
-			"version": 1,
-			"versionNonce": 527365058,
+			"version": 2,
+			"versionNonce": 975880843,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172506,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -10813,7 +11112,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3a",
+			"index": "b3d",
 			"roundness": null,
 			"seed": 826001986,
 			"version": 1,
@@ -10861,7 +11160,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3b",
+			"index": "b3e",
 			"roundness": null,
 			"seed": 459747905,
 			"version": 1,
@@ -10893,9 +11192,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "wxaNuPSr",
 			"type": "text",
-			"x": 3384.5,
+			"x": 3380.4331970214844,
 			"y": 2599,
-			"width": 445,
+			"width": 453.13360595703125,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -10909,7 +11208,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3c",
+			"index": "b3f",
 			"roundness": null,
 			"seed": 559899578,
 			"version": 1,
@@ -10953,7 +11252,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3d",
+			"index": "b3g",
 			"roundness": {
 				"type": 3
 			},
@@ -10976,9 +11275,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "CibyFN2K",
 			"type": "text",
-			"x": 3782,
+			"x": 3779.8812561035156,
 			"y": 2702,
-			"width": 250,
+			"width": 254.23748779296875,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -10992,7 +11291,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3e",
+			"index": "b3h",
 			"roundness": null,
 			"seed": 1663776780,
 			"version": 1,
@@ -11036,7 +11335,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3f",
+			"index": "b3i",
 			"roundness": {
 				"type": 3
 			},
@@ -11059,9 +11358,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "E6seVsgD",
 			"type": "text",
-			"x": 3603,
+			"x": 3596,
 			"y": 2785,
-			"width": 542,
+			"width": 517.0209350585938,
 			"height": 100,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -11075,14 +11374,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"W79hlPER4VoNY1Qt27Sz"
 			],
 			"frameId": null,
-			"index": "b3g",
+			"index": "b3j",
 			"roundness": null,
 			"seed": 2056615025,
-			"version": 1,
-			"versionNonce": 238877669,
+			"version": 2,
+			"versionNonce": 1416116523,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172506,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -11119,7 +11418,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3h",
+			"index": "b3k",
 			"roundness": {
 				"type": 3
 			},
@@ -11142,9 +11441,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "oEk4d9eJ",
 			"type": "text",
-			"x": 264.5,
+			"x": 269.00402069091797,
 			"y": 3300,
-			"width": 85,
+			"width": 75.99195861816406,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -11158,7 +11457,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3i",
+			"index": "b3l",
 			"roundness": null,
 			"seed": 316849022,
 			"version": 1,
@@ -11202,7 +11501,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3j",
+			"index": "b3m",
 			"roundness": {
 				"type": 3
 			},
@@ -11225,9 +11524,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "3XZzWLAg",
 			"type": "text",
-			"x": 1064.5,
+			"x": 1064.3700103759766,
 			"y": 3300,
-			"width": 85,
+			"width": 85.25997924804688,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -11241,7 +11540,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3k",
+			"index": "b3n",
 			"roundness": null,
 			"seed": 2033280122,
 			"version": 1,
@@ -11285,7 +11584,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3l",
+			"index": "b3o",
 			"roundness": {
 				"type": 3
 			},
@@ -11308,9 +11607,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "tZ8ueA11",
 			"type": "text",
-			"x": 206.5,
+			"x": 205.73802947998047,
 			"y": 3403,
-			"width": 201,
+			"width": 202.52394104003906,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -11324,7 +11623,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3m",
+			"index": "b3p",
 			"roundness": null,
 			"seed": 1059759230,
 			"version": 1,
@@ -11368,7 +11667,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3n",
+			"index": "b3q",
 			"roundness": {
 				"type": 3
 			},
@@ -11391,9 +11690,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "TPxxHSD0",
 			"type": "text",
-			"x": 1006.5,
+			"x": 1005.7380294799805,
 			"y": 3403,
-			"width": 201,
+			"width": 202.52394104003906,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -11407,7 +11706,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3o",
+			"index": "b3r",
 			"roundness": null,
 			"seed": 667326874,
 			"version": 1,
@@ -11451,7 +11750,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3p",
+			"index": "b3s",
 			"roundness": {
 				"type": 3
 			},
@@ -11474,9 +11773,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "olPGtccE",
 			"type": "text",
-			"x": 589.5,
+			"x": 582.5,
 			"y": 3407.5,
-			"width": 209,
+			"width": 226.14292907714844,
 			"height": 25,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -11490,14 +11789,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3q",
+			"index": "b3t",
 			"roundness": null,
 			"seed": 916428555,
-			"version": 1,
-			"versionNonce": 1196290546,
+			"version": 2,
+			"versionNonce": 1090378699,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172506,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -11534,7 +11833,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3r",
+			"index": "b3u",
 			"roundness": {
 				"type": 3
 			},
@@ -11557,9 +11856,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "qGkBIjSD",
 			"type": "text",
-			"x": 223.5,
+			"x": 218.11402893066406,
 			"y": 3523,
-			"width": 167,
+			"width": 177.77194213867188,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -11573,7 +11872,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3s",
+			"index": "b3v",
 			"roundness": null,
 			"seed": 1873224602,
 			"version": 1,
@@ -11617,7 +11916,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3t",
+			"index": "b3w",
 			"roundness": {
 				"type": 3
 			},
@@ -11640,9 +11939,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "I3ElNIhv",
 			"type": "text",
-			"x": 472,
+			"x": 465,
 			"y": 3515.5,
-			"width": 388,
+			"width": 370.04669189453125,
 			"height": 50,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -11656,14 +11955,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3u",
+			"index": "b3x",
 			"roundness": null,
 			"seed": 75647558,
-			"version": 1,
-			"versionNonce": 1946706724,
+			"version": 2,
+			"versionNonce": 1543907947,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172506,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -11700,7 +11999,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3v",
+			"index": "b3y",
 			"roundness": null,
 			"seed": 717757514,
 			"version": 1,
@@ -11748,7 +12047,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3w",
+			"index": "b3z",
 			"roundness": null,
 			"seed": 1790162647,
 			"version": 1,
@@ -11780,9 +12079,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "PqKmeNwI",
 			"type": "text",
-			"x": 589,
+			"x": 588.6020355224609,
 			"y": 3613,
-			"width": 236,
+			"width": 236.79592895507812,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -11796,7 +12095,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3x",
+			"index": "b40",
 			"roundness": null,
 			"seed": 1852678452,
 			"version": 1,
@@ -11840,7 +12139,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3y",
+			"index": "b41",
 			"roundness": {
 				"type": 3
 			},
@@ -11863,9 +12162,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "dLkIzCO0",
 			"type": "text",
-			"x": 536,
+			"x": 529,
 			"y": 3691,
-			"width": 305,
+			"width": 297.91851806640625,
 			"height": 50,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -11879,14 +12178,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b3z",
+			"index": "b42",
 			"roundness": null,
 			"seed": 765295543,
-			"version": 1,
-			"versionNonce": 460679610,
+			"version": 2,
+			"versionNonce": 441165067,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172506,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -11923,7 +12222,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b40",
+			"index": "b43",
 			"roundness": {
 				"type": 3
 			},
@@ -11946,9 +12245,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "t6rUrGsK",
 			"type": "text",
-			"x": 1018.5,
+			"x": 1013.4520263671875,
 			"y": 3787,
-			"width": 177,
+			"width": 187.095947265625,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -11962,7 +12261,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b41",
+			"index": "b44",
 			"roundness": null,
 			"seed": 399232946,
 			"version": 1,
@@ -12006,7 +12305,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b42",
+			"index": "b45",
 			"roundness": null,
 			"seed": 239374790,
 			"version": 1,
@@ -12038,9 +12337,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "yxkt6GXA",
 			"type": "text",
-			"x": 589,
+			"x": 587.6220397949219,
 			"y": 3853,
-			"width": 236,
+			"width": 238.75592041015625,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -12054,7 +12353,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b43",
+			"index": "b46",
 			"roundness": null,
 			"seed": 258384511,
 			"version": 1,
@@ -12098,7 +12397,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b44",
+			"index": "b47",
 			"roundness": {
 				"type": 3
 			},
@@ -12121,9 +12420,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "mpaPdVRy",
 			"type": "text",
-			"x": 507.5,
+			"x": 500.5,
 			"y": 3931,
-			"width": 356,
+			"width": 347.36981201171875,
 			"height": 75,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -12137,14 +12436,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b45",
+			"index": "b48",
 			"roundness": null,
 			"seed": 634714332,
-			"version": 1,
-			"versionNonce": 1137199900,
+			"version": 2,
+			"versionNonce": 1934150571,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172506,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -12181,7 +12480,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b46",
+			"index": "b49",
 			"roundness": {
 				"type": 3
 			},
@@ -12204,9 +12503,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "HQVB19r2",
 			"type": "text",
-			"x": 223.5,
+			"x": 214.29203033447266,
 			"y": 4066,
-			"width": 167,
+			"width": 185.4159393310547,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -12220,7 +12519,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b47",
+			"index": "b4A",
 			"roundness": null,
 			"seed": 703395333,
 			"version": 1,
@@ -12264,7 +12563,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b48",
+			"index": "b4B",
 			"roundness": {
 				"type": 3
 			},
@@ -12287,9 +12586,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "p8z3XRRU",
 			"type": "text",
-			"x": 486.5,
+			"x": 479.5,
 			"y": 4061,
-			"width": 465,
+			"width": 471.0306091308594,
 			"height": 75,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -12303,14 +12602,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b49",
+			"index": "b4C",
 			"roundness": null,
 			"seed": 972647784,
-			"version": 1,
-			"versionNonce": 1007897945,
+			"version": 2,
+			"versionNonce": 187178571,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172507,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -12347,7 +12646,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4A",
+			"index": "b4D",
 			"roundness": null,
 			"seed": 111131307,
 			"version": 1,
@@ -12379,9 +12678,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "QqHs4TfM",
 			"type": "text",
-			"x": 560.5,
+			"x": 566.0997924804688,
 			"y": 4183,
-			"width": 293,
+			"width": 281.8004150390625,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -12395,7 +12694,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4B",
+			"index": "b4E",
 			"roundness": null,
 			"seed": 1381998358,
 			"version": 1,
@@ -12439,7 +12738,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4C",
+			"index": "b4F",
 			"roundness": {
 				"type": 3
 			},
@@ -12462,9 +12761,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "UqEncVOE",
 			"type": "text",
-			"x": 1037,
+			"x": 1032.9960250854492,
 			"y": 4286,
-			"width": 140,
+			"width": 148.00794982910156,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -12478,7 +12777,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4D",
+			"index": "b4G",
 			"roundness": null,
 			"seed": 131436712,
 			"version": 1,
@@ -12522,7 +12821,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4E",
+			"index": "b4H",
 			"roundness": {
 				"type": 3
 			},
@@ -12545,9 +12844,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "DF2UXLtK",
 			"type": "text",
-			"x": 689,
+			"x": 682,
 			"y": 4291,
-			"width": 225,
+			"width": 217.3228759765625,
 			"height": 25,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -12561,14 +12860,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4F",
+			"index": "b4I",
 			"roundness": null,
 			"seed": 454085024,
-			"version": 1,
-			"versionNonce": 1225508495,
+			"version": 2,
+			"versionNonce": 482614507,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172507,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -12605,7 +12904,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4G",
+			"index": "b4J",
 			"roundness": null,
 			"seed": 2016035405,
 			"version": 1,
@@ -12653,7 +12952,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4H",
+			"index": "b4K",
 			"roundness": null,
 			"seed": 899140701,
 			"version": 1,
@@ -12685,9 +12984,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "qzt3x9yu",
 			"type": "text",
-			"x": 589,
+			"x": 588.056037902832,
 			"y": 4353,
-			"width": 236,
+			"width": 237.88792419433594,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -12701,7 +13000,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4I",
+			"index": "b4L",
 			"roundness": null,
 			"seed": 1504328131,
 			"version": 1,
@@ -12745,7 +13044,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4J",
+			"index": "b4M",
 			"roundness": {
 				"type": 3
 			},
@@ -12768,9 +13067,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "M0OuRJXi",
 			"type": "text",
-			"x": 536.5,
+			"x": 529.5,
 			"y": 4431,
-			"width": 304,
+			"width": 288.702880859375,
 			"height": 50,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -12784,14 +13083,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4K",
+			"index": "b4N",
 			"roundness": null,
 			"seed": 1017542551,
-			"version": 1,
-			"versionNonce": 819062679,
+			"version": 2,
+			"versionNonce": 598165387,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172507,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -12828,7 +13127,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4L",
+			"index": "b4O",
 			"roundness": {
 				"type": 3
 			},
@@ -12851,9 +13150,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "Wo1HKIxv",
 			"type": "text",
-			"x": 227.5,
+			"x": 218.95403289794922,
 			"y": 4527,
-			"width": 159,
+			"width": 176.09193420410156,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -12867,7 +13166,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4M",
+			"index": "b4P",
 			"roundness": null,
 			"seed": 1518547130,
 			"version": 1,
@@ -12911,7 +13210,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4N",
+			"index": "b4Q",
 			"roundness": null,
 			"seed": 2069389269,
 			"version": 1,
@@ -12943,9 +13242,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "GUTZJlZ5",
 			"type": "text",
-			"x": 589,
+			"x": 591.2200393676758,
 			"y": 4593,
-			"width": 236,
+			"width": 231.55992126464844,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -12959,7 +13258,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4O",
+			"index": "b4R",
 			"roundness": null,
 			"seed": 2092155004,
 			"version": 1,
@@ -13003,7 +13302,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4P",
+			"index": "b4S",
 			"roundness": {
 				"type": 3
 			},
@@ -13026,9 +13325,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "yRYIR5FU",
 			"type": "text",
-			"x": 486,
+			"x": 479,
 			"y": 4671,
-			"width": 394,
+			"width": 381.20977783203125,
 			"height": 25,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -13042,14 +13341,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4Q",
+			"index": "b4T",
 			"roundness": null,
 			"seed": 1455584238,
-			"version": 1,
-			"versionNonce": 880723601,
+			"version": 2,
+			"versionNonce": 1175199275,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172507,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -13086,7 +13385,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4R",
+			"index": "b4U",
 			"roundness": {
 				"type": 3
 			},
@@ -13109,9 +13408,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "s13x0sI9",
 			"type": "text",
-			"x": 1052,
+			"x": 1050.328010559082,
 			"y": 4742,
-			"width": 110,
+			"width": 113.34397888183594,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -13125,7 +13424,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4S",
+			"index": "b4V",
 			"roundness": null,
 			"seed": 644721808,
 			"version": 1,
@@ -13169,7 +13468,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4T",
+			"index": "b4W",
 			"roundness": {
 				"type": 3
 			},
@@ -13192,9 +13491,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "u1AFj5hS",
 			"type": "text",
-			"x": 196.5,
+			"x": 190.13136291503906,
 			"y": 4742,
-			"width": 221,
+			"width": 233.73727416992188,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -13208,7 +13507,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4U",
+			"index": "b4X",
 			"roundness": null,
 			"seed": 2045240887,
 			"version": 1,
@@ -13252,7 +13551,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4V",
+			"index": "b4Y",
 			"roundness": {
 				"type": 3
 			},
@@ -13275,9 +13574,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "99aNLHnP",
 			"type": "text",
-			"x": 495,
+			"x": 488,
 			"y": 4742,
-			"width": 389,
+			"width": 392.2422790527344,
 			"height": 125,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -13291,14 +13590,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4W",
+			"index": "b4Z",
 			"roundness": null,
 			"seed": 1305390336,
-			"version": 1,
-			"versionNonce": 1143887660,
+			"version": 2,
+			"versionNonce": 2128421067,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172507,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -13335,7 +13634,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4X",
+			"index": "b4a",
 			"roundness": null,
 			"seed": 1836674358,
 			"version": 1,
@@ -13383,7 +13682,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4Y",
+			"index": "b4b",
 			"roundness": {
 				"type": 3
 			},
@@ -13406,9 +13705,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "4jZRJDPw",
 			"type": "text",
-			"x": 252,
+			"x": 250.32801055908203,
 			"y": 4913,
-			"width": 110,
+			"width": 113.34397888183594,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -13422,7 +13721,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"fhIlqAkW"
 			],
 			"frameId": null,
-			"index": "b4Z",
+			"index": "b4c",
 			"roundness": null,
 			"seed": 977055875,
 			"version": 1,
@@ -13466,7 +13765,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4a",
+			"index": "b4d",
 			"roundness": {
 				"type": 3
 			},
@@ -13489,9 +13788,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "CQGUya7w",
 			"type": "text",
-			"x": 1787,
+			"x": 1789.6860427856445,
 			"y": 3300,
-			"width": 200,
+			"width": 194.62791442871094,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -13505,7 +13804,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4b",
+			"index": "b4e",
 			"roundness": null,
 			"seed": 1927568345,
 			"version": 1,
@@ -13549,7 +13848,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4c",
+			"index": "b4f",
 			"roundness": {
 				"type": 3
 			},
@@ -13572,9 +13871,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "KATgwo5q",
 			"type": "text",
-			"x": 2413.5,
+			"x": 2424.0640411376953,
 			"y": 3300,
-			"width": 187,
+			"width": 165.87191772460938,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -13588,7 +13887,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4d",
+			"index": "b4g",
 			"roundness": null,
 			"seed": 1155017686,
 			"version": 1,
@@ -13632,7 +13931,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4e",
+			"index": "b4h",
 			"roundness": {
 				"type": 3
 			},
@@ -13655,9 +13954,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "3fJ4jdlG",
 			"type": "text",
-			"x": 3213.5,
+			"x": 3219.430030822754,
 			"y": 3300,
-			"width": 187,
+			"width": 175.1399383544922,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -13671,7 +13970,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4f",
+			"index": "b4i",
 			"roundness": null,
 			"seed": 420704436,
 			"version": 1,
@@ -13715,7 +14014,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4g",
+			"index": "b4j",
 			"roundness": {
 				"type": 3
 			},
@@ -13738,9 +14037,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "RCOj64a4",
 			"type": "text",
-			"x": 3807,
+			"x": 3805.052032470703,
 			"y": 3300,
-			"width": 200,
+			"width": 203.89593505859375,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -13754,7 +14053,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4h",
+			"index": "b4k",
 			"roundness": null,
 			"seed": 697558743,
 			"version": 1,
@@ -13798,7 +14097,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4i",
+			"index": "b4l",
 			"roundness": {
 				"type": 3
 			},
@@ -13821,9 +14120,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "4XeDwpQS",
 			"type": "text",
-			"x": 2406.5,
+			"x": 2405.7380294799805,
 			"y": 3403,
-			"width": 201,
+			"width": 202.52394104003906,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -13837,7 +14136,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4j",
+			"index": "b4m",
 			"roundness": null,
 			"seed": 476785001,
 			"version": 1,
@@ -13881,7 +14180,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4k",
+			"index": "b4n",
 			"roundness": {
 				"type": 3
 			},
@@ -13904,9 +14203,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "PPhn0iXy",
 			"type": "text",
-			"x": 3206.5,
+			"x": 3205.7380294799805,
 			"y": 3403,
-			"width": 201,
+			"width": 202.52394104003906,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -13920,7 +14219,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4l",
+			"index": "b4o",
 			"roundness": null,
 			"seed": 560398320,
 			"version": 1,
@@ -13964,7 +14263,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4m",
+			"index": "b4p",
 			"roundness": {
 				"type": 3
 			},
@@ -13987,9 +14286,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "OvQKzJKS",
 			"type": "text",
-			"x": 3797.5,
+			"x": 3794.493911743164,
 			"y": 3403,
-			"width": 219,
+			"width": 225.01217651367188,
 			"height": 70,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -14003,7 +14302,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4n",
+			"index": "b4q",
 			"roundness": null,
 			"seed": 1810860471,
 			"version": 1,
@@ -14047,7 +14346,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4o",
+			"index": "b4r",
 			"roundness": null,
 			"seed": 507375507,
 			"version": 1,
@@ -14079,9 +14378,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "nQjbtwma",
 			"type": "text",
-			"x": 2138,
+			"x": 2136.04402923584,
 			"y": 3533,
-			"width": 118,
+			"width": 121.91194152832031,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -14095,7 +14394,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4p",
+			"index": "b4s",
 			"roundness": null,
 			"seed": 1355352659,
 			"version": 1,
@@ -14139,7 +14438,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4q",
+			"index": "b4t",
 			"roundness": {
 				"type": 3
 			},
@@ -14162,9 +14461,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "oNOAV5sC",
 			"type": "text",
-			"x": 1725.5,
+			"x": 1734.52392578125,
 			"y": 3636,
-			"width": 323,
+			"width": 304.9521484375,
 			"height": 70,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -14178,7 +14477,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4r",
+			"index": "b4u",
 			"roundness": null,
 			"seed": 766153704,
 			"version": 1,
@@ -14222,7 +14521,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4s",
+			"index": "b4v",
 			"roundness": {
 				"type": 3
 			},
@@ -14245,9 +14544,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "epBqAhlD",
 			"type": "text",
-			"x": 1740.5,
+			"x": 1733.5,
 			"y": 3754,
-			"width": 261,
+			"width": 261.41156005859375,
 			"height": 50,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -14261,14 +14560,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4t",
+			"index": "b4w",
 			"roundness": null,
 			"seed": 1790917955,
-			"version": 1,
-			"versionNonce": 1050677159,
+			"version": 2,
+			"versionNonce": 129290091,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172508,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -14305,7 +14604,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4u",
+			"index": "b4x",
 			"roundness": {
 				"type": 3
 			},
@@ -14328,9 +14627,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "jlY5IPfT",
 			"type": "text",
-			"x": 2298,
+			"x": 2293.8418579101562,
 			"y": 3636,
-			"width": 418,
+			"width": 426.3162841796875,
 			"height": 70,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -14344,7 +14643,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4v",
+			"index": "b4y",
 			"roundness": null,
 			"seed": 698353792,
 			"version": 1,
@@ -14388,7 +14687,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4w",
+			"index": "b4z",
 			"roundness": {
 				"type": 3
 			},
@@ -14411,9 +14710,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "Z1OMS8kL",
 			"type": "text",
-			"x": 2423.5,
+			"x": 2418.114028930664,
 			"y": 3752,
-			"width": 167,
+			"width": 177.77194213867188,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -14427,7 +14726,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4x",
+			"index": "b50",
 			"roundness": null,
 			"seed": 1074478650,
 			"version": 1,
@@ -14471,7 +14770,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4y",
+			"index": "b51",
 			"roundness": null,
 			"seed": 1043044155,
 			"version": 1,
@@ -14503,9 +14802,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "uHpa7Y6f",
 			"type": "text",
-			"x": 2813.5,
+			"x": 2814.4320220947266,
 			"y": 3818,
-			"width": 187,
+			"width": 185.13595581054688,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -14519,7 +14818,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b4z",
+			"index": "b52",
 			"roundness": null,
 			"seed": 991325958,
 			"version": 1,
@@ -14563,7 +14862,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b50",
+			"index": "b53",
 			"roundness": {
 				"type": 3
 			},
@@ -14586,9 +14885,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "9khO0Pu0",
 			"type": "text",
-			"x": 3091.5,
+			"x": 3089.8278198242188,
 			"y": 3921,
-			"width": 431,
+			"width": 434.3443603515625,
 			"height": 70,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -14602,7 +14901,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b51",
+			"index": "b54",
 			"roundness": null,
 			"seed": 1491174570,
 			"version": 1,
@@ -14646,7 +14945,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b52",
+			"index": "b55",
 			"roundness": {
 				"type": 3
 			},
@@ -14669,9 +14968,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "SXF64jFQ",
 			"type": "text",
-			"x": 3218.5,
+			"x": 3213.4520263671875,
 			"y": 4037,
-			"width": 177,
+			"width": 187.095947265625,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -14685,7 +14984,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b53",
+			"index": "b56",
 			"roundness": null,
 			"seed": 1603778025,
 			"version": 1,
@@ -14729,7 +15028,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b54",
+			"index": "b57",
 			"roundness": null,
 			"seed": 288401713,
 			"version": 1,
@@ -14761,9 +15060,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "aN8sw7xd",
 			"type": "text",
-			"x": 2800.5,
+			"x": 2800.698028564453,
 			"y": 4103,
-			"width": 213,
+			"width": 212.60394287109375,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -14777,7 +15076,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b55",
+			"index": "b58",
 			"roundness": null,
 			"seed": 1161812031,
 			"version": 1,
@@ -14821,7 +15120,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b56",
+			"index": "b59",
 			"roundness": null,
 			"seed": 719081524,
 			"version": 1,
@@ -14853,9 +15152,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "TlkQkC1A",
 			"type": "text",
-			"x": 3432.5,
+			"x": 3429.4578552246094,
 			"y": 4103,
-			"width": 349,
+			"width": 355.08428955078125,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -14869,7 +15168,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b57",
+			"index": "b5A",
 			"roundness": null,
 			"seed": 437229800,
 			"version": 1,
@@ -14913,7 +15212,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b58",
+			"index": "b5B",
 			"roundness": {
 				"type": 3
 			},
@@ -14936,9 +15235,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "E5vIf43P",
 			"type": "text",
-			"x": 2423.5,
+			"x": 2414.2920303344727,
 			"y": 4206,
-			"width": 167,
+			"width": 185.4159393310547,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -14952,7 +15251,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b59",
+			"index": "b5C",
 			"roundness": null,
 			"seed": 550478054,
 			"version": 1,
@@ -14996,7 +15295,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5A",
+			"index": "b5D",
 			"roundness": {
 				"type": 3
 			},
@@ -15019,9 +15318,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "Lbmkrg80",
 			"type": "text",
-			"x": 2672,
+			"x": 2665,
 			"y": 4186,
-			"width": 383,
+			"width": 373.2780456542969,
 			"height": 75,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -15035,14 +15334,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5B",
+			"index": "b5E",
 			"roundness": null,
 			"seed": 880560457,
-			"version": 1,
-			"versionNonce": 722050791,
+			"version": 2,
+			"versionNonce": 48081419,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172509,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -15079,7 +15378,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5C",
+			"index": "b5F",
 			"roundness": null,
 			"seed": 2052326980,
 			"version": 1,
@@ -15127,7 +15426,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5D",
+			"index": "b5G",
 			"roundness": {
 				"type": 3
 			},
@@ -15150,9 +15449,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "qkMI41Hy",
 			"type": "text",
-			"x": 3676,
+			"x": 3684.7059326171875,
 			"y": 4206,
-			"width": 462,
+			"width": 444.588134765625,
 			"height": 70,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -15166,7 +15465,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5E",
+			"index": "b5H",
 			"roundness": null,
 			"seed": 457520583,
 			"version": 1,
@@ -15210,7 +15509,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5F",
+			"index": "b5I",
 			"roundness": {
 				"type": 3
 			},
@@ -15233,9 +15532,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "RnIMHjCZ",
 			"type": "text",
-			"x": 3689.5,
+			"x": 3682.5,
 			"y": 4324,
-			"width": 388,
+			"width": 377.1102294921875,
 			"height": 75,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -15249,14 +15548,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5G",
+			"index": "b5J",
 			"roundness": null,
 			"seed": 648856877,
-			"version": 1,
-			"versionNonce": 830181957,
+			"version": 2,
+			"versionNonce": 1699885227,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172509,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -15293,7 +15592,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5H",
+			"index": "b5K",
 			"roundness": null,
 			"seed": 1617719327,
 			"version": 1,
@@ -15325,9 +15624,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "u7jCG7fg",
 			"type": "text",
-			"x": 3548,
+			"x": 3546.04402923584,
 			"y": 4473,
-			"width": 118,
+			"width": 121.91194152832031,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -15341,7 +15640,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5I",
+			"index": "b5L",
 			"roundness": null,
 			"seed": 538003268,
 			"version": 1,
@@ -15385,7 +15684,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5J",
+			"index": "b5M",
 			"roundness": {
 				"type": 3
 			},
@@ -15408,9 +15707,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "reNEdF8n",
 			"type": "text",
-			"x": 3251,
+			"x": 3255.10994720459,
 			"y": 4576,
-			"width": 112,
+			"width": 103.78010559082031,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -15424,7 +15723,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5K",
+			"index": "b5N",
 			"roundness": null,
 			"seed": 2012403380,
 			"version": 1,
@@ -15468,7 +15767,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5L",
+			"index": "b5O",
 			"roundness": {
 				"type": 3
 			},
@@ -15491,9 +15790,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "0efg5Yl0",
 			"type": "text",
-			"x": 3237,
+			"x": 3232.996025085449,
 			"y": 4657,
-			"width": 140,
+			"width": 148.00794982910156,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -15507,7 +15806,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5M",
+			"index": "b5P",
 			"roundness": null,
 			"seed": 978786352,
 			"version": 1,
@@ -15551,7 +15850,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5N",
+			"index": "b5Q",
 			"roundness": null,
 			"seed": 1754623014,
 			"version": 1,
@@ -15583,9 +15882,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "OE1tir1F",
 			"type": "text",
-			"x": 2813.5,
+			"x": 2812.4020233154297,
 			"y": 4723,
-			"width": 187,
+			"width": 189.19595336914062,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -15599,7 +15898,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5O",
+			"index": "b5R",
 			"roundness": null,
 			"seed": 2001512227,
 			"version": 1,
@@ -15643,7 +15942,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5P",
+			"index": "b5S",
 			"roundness": {
 				"type": 3
 			},
@@ -15666,9 +15965,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "FtzLvX1o",
 			"type": "text",
-			"x": 2427.5,
+			"x": 2418.954032897949,
 			"y": 4826,
-			"width": 159,
+			"width": 176.09193420410156,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -15682,7 +15981,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5Q",
+			"index": "b5T",
 			"roundness": null,
 			"seed": 1141507835,
 			"version": 1,
@@ -15726,7 +16025,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5R",
+			"index": "b5U",
 			"roundness": null,
 			"seed": 1202671363,
 			"version": 1,
@@ -15758,9 +16057,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "RtFyM5dp",
 			"type": "text",
-			"x": 2800.5,
+			"x": 2798.6680297851562,
 			"y": 4893,
-			"width": 213,
+			"width": 216.6639404296875,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -15774,7 +16073,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5S",
+			"index": "b5V",
 			"roundness": null,
 			"seed": 2109764905,
 			"version": 1,
@@ -15818,7 +16117,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5T",
+			"index": "b5W",
 			"roundness": {
 				"type": 3
 			},
@@ -15841,9 +16140,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "BmSWxTgP",
 			"type": "text",
-			"x": 3190,
+			"x": 3189.187919616699,
 			"y": 4996,
-			"width": 234,
+			"width": 235.62416076660156,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -15857,7 +16156,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5U",
+			"index": "b5X",
 			"roundness": null,
 			"seed": 1739601928,
 			"version": 1,
@@ -15901,7 +16200,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5V",
+			"index": "b5Y",
 			"roundness": {
 				"type": 3
 			},
@@ -15924,9 +16223,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "0qRgcwHF",
 			"type": "text",
-			"x": 3252,
+			"x": 3250.328010559082,
 			"y": 5077,
-			"width": 110,
+			"width": 113.34397888183594,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -15940,7 +16239,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5W",
+			"index": "b5Z",
 			"roundness": null,
 			"seed": 1888660203,
 			"version": 1,
@@ -15984,7 +16283,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5X",
+			"index": "b5a",
 			"roundness": {
 				"type": 3
 			},
@@ -16007,9 +16306,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "Zj2JZc8u",
 			"type": "text",
-			"x": 2348,
+			"x": 2342.3679809570312,
 			"y": 4996,
-			"width": 318,
+			"width": 329.2640380859375,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -16023,7 +16322,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5Y",
+			"index": "b5b",
 			"roundness": null,
 			"seed": 2023349687,
 			"version": 1,
@@ -16067,7 +16366,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5Z",
+			"index": "b5c",
 			"roundness": {
 				"type": 3
 			},
@@ -16090,9 +16389,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "aFH1jURw",
 			"type": "text",
-			"x": 2749.5,
+			"x": 2742.5,
 			"y": 4991,
-			"width": 293,
+			"width": 303.4197998046875,
 			"height": 100,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -16106,14 +16405,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5a",
+			"index": "b5d",
 			"roundness": null,
 			"seed": 1592671036,
-			"version": 1,
-			"versionNonce": 752818722,
+			"version": 2,
+			"versionNonce": 549249867,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172510,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -16150,7 +16449,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5b",
+			"index": "b5e",
 			"roundness": null,
 			"seed": 1332439354,
 			"version": 1,
@@ -16198,7 +16497,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5c",
+			"index": "b5f",
 			"roundness": {
 				"type": 3
 			},
@@ -16221,9 +16520,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "jJmT6rok",
 			"type": "text",
-			"x": 2452,
+			"x": 2450.328010559082,
 			"y": 5137,
-			"width": 110,
+			"width": 113.34397888183594,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -16237,7 +16536,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"LsakxcMw"
 			],
 			"frameId": null,
-			"index": "b5d",
+			"index": "b5g",
 			"roundness": null,
 			"seed": 908140893,
 			"version": 1,
@@ -16279,7 +16578,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b5e",
+			"index": "b5h",
 			"roundness": {
 				"type": 3
 			},
@@ -16310,9 +16609,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "mmHgxoDt",
 			"type": "text",
-			"x": 483,
+			"x": 466.44720458984375,
 			"y": 741,
-			"width": 448,
+			"width": 481.1055908203125,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -16324,7 +16623,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b5f",
+			"index": "b5i",
 			"roundness": null,
 			"seed": 1236993057,
 			"version": 1,
@@ -16366,7 +16665,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b5g",
+			"index": "b5j",
 			"roundness": {
 				"type": 3
 			},
@@ -16397,9 +16696,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "wAerWWyV",
 			"type": "text",
-			"x": 2564,
+			"x": 2570.8072509765625,
 			"y": 741,
-			"width": 726,
+			"width": 712.385498046875,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -16411,7 +16710,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b5h",
+			"index": "b5k",
 			"roundness": null,
 			"seed": 1708444748,
 			"version": 1,
@@ -16453,7 +16752,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b5i",
+			"index": "b5l",
 			"roundness": {
 				"type": 3
 			},
@@ -16488,9 +16787,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "DTqgo2pf",
 			"type": "text",
-			"x": 474.5,
+			"x": 471.63909912109375,
 			"y": 3101,
-			"width": 465,
+			"width": 470.7218017578125,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -16502,7 +16801,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b5j",
+			"index": "b5m",
 			"roundness": null,
 			"seed": 1422485378,
 			"version": 1,
@@ -16544,7 +16843,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b5k",
+			"index": "b5n",
 			"roundness": {
 				"type": 3
 			},
@@ -16575,9 +16874,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "7MGCwJgv",
 			"type": "text",
-			"x": 2586,
+			"x": 2591.7393798828125,
 			"y": 3101,
-			"width": 682,
+			"width": 670.521240234375,
 			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -16589,7 +16888,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b5l",
+			"index": "b5o",
 			"roundness": null,
 			"seed": 199645778,
 			"version": 1,
@@ -16619,7 +16918,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"type": "text",
 			"x": 3424,
 			"y": 748,
-			"width": 101,
+			"width": 96.0599365234375,
 			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -16633,7 +16932,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"Y0ljElMf"
 			],
 			"frameId": null,
-			"index": "b5m",
+			"index": "b5p",
 			"roundness": null,
 			"seed": 171827325,
 			"version": 1,
@@ -16677,7 +16976,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"Y0ljElMf"
 			],
 			"frameId": null,
-			"index": "b5n",
+			"index": "b5q",
 			"roundness": {
 				"type": 3
 			},
@@ -16700,9 +16999,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "Rzzcbs69",
 			"type": "text",
-			"x": 3571,
+			"x": 3568.398506164551,
 			"y": 746,
-			"width": 92,
+			"width": 97.20298767089844,
 			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -16716,7 +17015,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"Y0ljElMf"
 			],
 			"frameId": null,
-			"index": "b5o",
+			"index": "b5r",
 			"roundness": null,
 			"seed": 711329094,
 			"version": 1,
@@ -16760,7 +17059,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"Y0ljElMf"
 			],
 			"frameId": null,
-			"index": "b5p",
+			"index": "b5s",
 			"roundness": {
 				"type": 3
 			},
@@ -16783,9 +17082,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "mG0CWU5d",
 			"type": "text",
-			"x": 3726.5,
+			"x": 3725.8385162353516,
 			"y": 746,
-			"width": 153,
+			"width": 154.32296752929688,
 			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -16799,7 +17098,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"Y0ljElMf"
 			],
 			"frameId": null,
-			"index": "b5q",
+			"index": "b5t",
 			"roundness": null,
 			"seed": 1468403005,
 			"version": 1,
@@ -16843,7 +17142,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"Y0ljElMf"
 			],
 			"frameId": null,
-			"index": "b5r",
+			"index": "b5u",
 			"roundness": {
 				"type": 3
 			},
@@ -16866,9 +17165,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "DsAkKI3u",
 			"type": "text",
-			"x": 3933,
+			"x": 3926,
 			"y": 746,
-			"width": 102,
+			"width": 93.1829833984375,
 			"height": 25,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -16882,14 +17181,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"Y0ljElMf"
 			],
 			"frameId": null,
-			"index": "b5s",
+			"index": "b5v",
 			"roundness": null,
 			"seed": 1302525628,
-			"version": 1,
-			"versionNonce": 1983016886,
+			"version": 2,
+			"versionNonce": 1903994955,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172524,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -16912,7 +17211,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"type": "text",
 			"x": 3399,
 			"y": 3108,
-			"width": 101,
+			"width": 96.0599365234375,
 			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -16926,7 +17225,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"qTmzCuAv"
 			],
 			"frameId": null,
-			"index": "b5t",
+			"index": "b5w",
 			"roundness": null,
 			"seed": 1315864532,
 			"version": 1,
@@ -16970,7 +17269,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"qTmzCuAv"
 			],
 			"frameId": null,
-			"index": "b5u",
+			"index": "b5x",
 			"roundness": {
 				"type": 3
 			},
@@ -16993,9 +17292,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "ANtcpYCn",
 			"type": "text",
-			"x": 3546,
+			"x": 3543.398506164551,
 			"y": 3106,
-			"width": 92,
+			"width": 97.20298767089844,
 			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -17009,7 +17308,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"qTmzCuAv"
 			],
 			"frameId": null,
-			"index": "b5v",
+			"index": "b5y",
 			"roundness": null,
 			"seed": 876028864,
 			"version": 1,
@@ -17053,7 +17352,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"qTmzCuAv"
 			],
 			"frameId": null,
-			"index": "b5w",
+			"index": "b5z",
 			"roundness": {
 				"type": 3
 			},
@@ -17076,9 +17375,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "eq8Yti2K",
 			"type": "text",
-			"x": 3701.5,
+			"x": 3700.8385162353516,
 			"y": 3106,
-			"width": 153,
+			"width": 154.32296752929688,
 			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -17092,7 +17391,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"qTmzCuAv"
 			],
 			"frameId": null,
-			"index": "b5x",
+			"index": "b60",
 			"roundness": null,
 			"seed": 838456725,
 			"version": 1,
@@ -17136,7 +17435,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"qTmzCuAv"
 			],
 			"frameId": null,
-			"index": "b5y",
+			"index": "b61",
 			"roundness": {
 				"type": 3
 			},
@@ -17159,9 +17458,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "4aGMZpxi",
 			"type": "text",
-			"x": 3908,
+			"x": 3901,
 			"y": 3106,
-			"width": 102,
+			"width": 93.1829833984375,
 			"height": 25,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -17175,14 +17474,14 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 				"qTmzCuAv"
 			],
 			"frameId": null,
-			"index": "b5z",
+			"index": "b62",
 			"roundness": null,
 			"seed": 1835823775,
-			"version": 1,
-			"versionNonce": 1966724030,
+			"version": 2,
+			"versionNonce": 469198571,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172525,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -17203,10 +17502,10 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "ICC9TpLm",
 			"type": "arrow",
-			"x": 707.0562,
-			"y": 789,
-			"width": 0.08379999999999654,
-			"height": 99,
+			"x": 707.0612787878788,
+			"y": 795,
+			"width": 0.07406565656572184,
+			"height": 87.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -17217,16 +17516,16 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b60",
+			"index": "b63",
 			"roundness": {
 				"type": 2
 			},
 			"seed": 126473600,
-			"version": 1,
-			"versionNonce": 1986584387,
+			"version": 2,
+			"versionNonce": 225985003,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172512,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -17237,8 +17536,8 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 					0
 				],
 				[
-					0.08379999999999654,
-					99
+					0.07406565656572184,
+					87.5
 				]
 			],
 			"startBinding": {
@@ -17265,10 +17564,10 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "FqRQ4yEP",
 			"type": "arrow",
-			"x": 2927.0874,
-			"y": 789,
-			"width": 0.176600000000235,
-			"height": 99,
+			"x": 2927.098103030303,
+			"y": 795,
+			"width": 0.1560858585862661,
+			"height": 87.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -17279,16 +17578,16 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b61",
+			"index": "b64",
 			"roundness": {
 				"type": 2
 			},
 			"seed": 888449080,
-			"version": 1,
-			"versionNonce": 1840328432,
+			"version": 2,
+			"versionNonce": 431686443,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172517,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -17299,8 +17598,8 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 					0
 				],
 				[
-					0.176600000000235,
-					99
+					0.1560858585862661,
+					87.5
 				]
 			],
 			"startBinding": {
@@ -17327,10 +17626,10 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "DUAPGn2u",
 			"type": "arrow",
-			"x": 707.0581,
-			"y": 3149,
-			"width": 0.08190000000001874,
-			"height": 99,
+			"x": 707.0630636363638,
+			"y": 3155,
+			"width": 0.072386363636042,
+			"height": 87.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -17341,16 +17640,16 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b62",
+			"index": "b65",
 			"roundness": {
 				"type": 2
 			},
 			"seed": 1789717173,
-			"version": 1,
-			"versionNonce": 1295064304,
+			"version": 2,
+			"versionNonce": 627533259,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172520,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -17361,8 +17660,8 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 					0
 				],
 				[
-					0.08190000000001874,
-					99
+					0.072386363636042,
+					87.5
 				]
 			],
 			"startBinding": {
@@ -17389,10 +17688,10 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "clnSkIJn",
 			"type": "arrow",
-			"x": 2927.0824000000002,
-			"y": 3149,
-			"width": 0.1815999999998894,
-			"height": 99,
+			"x": 2927.0934060606064,
+			"y": 3155,
+			"width": 0.16050505050498032,
+			"height": 87.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -17403,16 +17702,16 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b63",
+			"index": "b66",
 			"roundness": {
 				"type": 2
 			},
 			"seed": 763981786,
-			"version": 1,
-			"versionNonce": 2053486347,
+			"version": 2,
+			"versionNonce": 1541838251,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172523,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -17423,8 +17722,8 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 					0
 				],
 				[
-					0.1815999999998894,
-					99
+					0.16050505050498032,
+					87.5
 				]
 			],
 			"startBinding": {
@@ -17451,9 +17750,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "OXCwDeB7",
 			"type": "arrow",
-			"x": 988,
+			"x": 994,
 			"y": 758.5061,
-			"width": 1502,
+			"width": 1490,
 			"height": 0,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -17465,16 +17764,16 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b64",
+			"index": "b67",
 			"roundness": {
 				"type": 2
 			},
 			"seed": 855362454,
-			"version": 1,
-			"versionNonce": 241880974,
+			"version": 2,
+			"versionNonce": 344902795,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172514,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -17485,7 +17784,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 					0
 				],
 				[
-					1502,
+					1490,
 					0
 				]
 			],
@@ -17513,9 +17812,9 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "tT9UpEDC",
 			"type": "arrow",
-			"x": 997.5,
-			"y": 3118.5061,
-			"width": 1517.5,
+			"x": 1003.5,
+			"y": 3118.5060999999996,
+			"width": 1505.5,
 			"height": 0,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -17527,16 +17826,16 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b65",
+			"index": "b68",
 			"roundness": {
 				"type": 2
 			},
 			"seed": 1632750278,
-			"version": 1,
-			"versionNonce": 1410132067,
+			"version": 2,
+			"versionNonce": 1320055915,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172521,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -17547,7 +17846,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 					0
 				],
 				[
-					1517.5,
+					1505.5,
 					0
 				]
 			],
@@ -17575,10 +17874,10 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		{
 			"id": "9LeqMd8l",
 			"type": "arrow",
-			"x": 707.14,
-			"y": 1888,
-			"width": 0.08190000000001874,
-			"height": 1200,
+			"x": 707.1396246249999,
+			"y": 1893.5,
+			"width": 0.08111512499999662,
+			"height": 1188.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -17589,16 +17888,16 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b66",
+			"index": "b69",
 			"roundness": {
 				"type": 2
 			},
 			"seed": 195047287,
-			"version": 1,
-			"versionNonce": 1738400835,
+			"version": 2,
+			"versionNonce": 1700441867,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795366172156,
+			"updated": 1795366172522,
 			"created": 1795366172156,
 			"link": null,
 			"locked": false,
@@ -17609,8 +17908,8 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 					0
 				],
 				[
-					-0.08190000000001874,
-					1200
+					-0.08111512499999662,
+					1188.5
 				]
 			],
 			"startBinding": {
@@ -17671,7 +17970,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"seed": 656741838,
 			"versionNonce": 1762773470,
 			"version": 1,
-			"index": "b67",
+			"index": "b6A",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -17692,7 +17991,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b68",
+			"index": "b6B",
 			"roundness": null,
 			"seed": 285680178,
 			"version": 2,
@@ -17734,7 +18033,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b69",
+			"index": "b6C",
 			"roundness": {
 				"type": 2
 			},
@@ -17822,7 +18121,7 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"seed": 1837545614,
 			"versionNonce": 1107366033,
 			"version": 2,
-			"index": "b6A",
+			"index": "b6D",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -17861,9 +18160,5532 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 			"seed": 1578903914,
 			"versionNonce": 1162973687,
 			"version": 3,
-			"index": "b6B",
+			"index": "b6E",
 			"created": null,
 			"hasTextLink": false
+		},
+		{
+			"id": "kWKaCxIg",
+			"type": "rectangle",
+			"x": -43,
+			"y": 5712,
+			"width": 373,
+			"height": 76,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6F",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 581043169,
+			"version": 1,
+			"versionNonce": 1816033563,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "ihbShGPR"
+				},
+				{
+					"id": "hCNHuXUe",
+					"type": "arrow"
+				},
+				{
+					"id": "lenOVdow",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795648116483,
+			"created": 1795648116483,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "ihbShGPR",
+			"type": "text",
+			"x": -38,
+			"y": 5725,
+			"width": 303.54327392578125,
+			"height": 50,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6G",
+			"roundness": null,
+			"seed": 1111116907,
+			"version": 331,
+			"versionNonce": 56091979,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667468,
+			"created": 1795647192703,
+			"locked": false,
+			"text": "Vì client-server đồng bộ thứ tự\ngói tin qua SEQ + ACK",
+			"rawText": "Vì client-server đồng bộ thứ tự\ngói tin qua SEQ + ACK",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "kWKaCxIg",
+			"originalText": "Vì client-server đồng bộ thứ tự\ngói tin qua SEQ + ACK",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"hasTextLink": false,
+			"link": null
+		},
+		{
+			"id": "hCNHuXUe",
+			"type": "arrow",
+			"x": -293,
+			"y": 5570.318635156249,
+			"width": 244.5,
+			"height": 175.73580761718858,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6H",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1738540043,
+			"version": 161,
+			"versionNonce": 1728825739,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667428,
+			"created": 1795647229416,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					244.5,
+					175.73580761718858
+				]
+			],
+			"startBinding": {
+				"elementId": "fcDOrHIP",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "kWKaCxIg",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "lenOVdow",
+			"type": "arrow",
+			"x": -421,
+			"y": 5750.006123437499,
+			"width": 372.5,
+			"height": 0.001455078124308784,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6I",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 485791947,
+			"version": 166,
+			"versionNonce": 680563051,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667434,
+			"created": 1795647231986,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					372.5,
+					0.001455078124308784
+				]
+			],
+			"startBinding": {
+				"elementId": "jRmeA6mO",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "kWKaCxIg",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "6brMen2O",
+			"type": "rectangle",
+			"x": -43,
+			"y": 5450,
+			"width": 515,
+			"height": 101,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6J",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1761321012,
+			"version": 1,
+			"versionNonce": 717816510,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "BopxIhho"
+				},
+				{
+					"id": "ZlxBiIby",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795648116483,
+			"created": 1795648116483,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "BopxIhho",
+			"type": "text",
+			"x": -38,
+			"y": 5463,
+			"width": 431.26629638671875,
+			"height": 75,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6K",
+			"roundness": null,
+			"seed": 1741492395,
+			"version": 276,
+			"versionNonce": 694354923,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667471,
+			"created": 1795647320219,
+			"locked": false,
+			"text": "RTO (Retransmission Timeout):\nSender gửi 1 gói tin -> Đặt timeout\n-> Timeout hết mà chưa nhận ACK -> Gửi lại",
+			"rawText": "RTO (Retransmission Timeout):\nSender gửi 1 gói tin -> Đặt timeout\n-> Timeout hết mà chưa nhận ACK -> Gửi lại",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "6brMen2O",
+			"originalText": "RTO (Retransmission Timeout):\nSender gửi 1 gói tin -> Đặt timeout\n-> Timeout hết mà chưa nhận ACK -> Gửi lại",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"hasTextLink": false,
+			"link": null
+		},
+		{
+			"id": "HnM5SJyR",
+			"type": "rectangle",
+			"x": -43,
+			"y": 5581,
+			"width": 378,
+			"height": 101,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6L",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 840030972,
+			"version": 1,
+			"versionNonce": 197267514,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "PcqzDRHI"
+				},
+				{
+					"id": "86vveKDJ",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795648116483,
+			"created": 1795648116483,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "PcqzDRHI",
+			"type": "text",
+			"x": -38,
+			"y": 5594,
+			"width": 302.32281494140625,
+			"height": 75,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6M",
+			"roundness": null,
+			"seed": 1242643531,
+			"version": 215,
+			"versionNonce": 701582987,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667472,
+			"created": 1795647406234,
+			"locked": false,
+			"text": "Fast Retransmit:\nSender nhận 3 gói tin cùng ACK\n-> Gói tin thất lạc -> Gửi lại",
+			"rawText": "Fast Retransmit:\nSender nhận 3 gói tin cùng ACK\n-> Gói tin thất lạc -> Gửi lại",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "HnM5SJyR",
+			"originalText": "Fast Retransmit:\nSender nhận 3 gói tin cùng ACK\n-> Gói tin thất lạc -> Gửi lại",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"hasTextLink": false,
+			"link": null
+		},
+		{
+			"id": "ZlxBiIby",
+			"type": "arrow",
+			"x": -293,
+			"y": 5564.4710374999995,
+			"width": 244.5,
+			"height": 62.553796874999534,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6N",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1804398917,
+			"version": 48,
+			"versionNonce": 1838178347,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667430,
+			"created": 1795647473700,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					244.5,
+					-62.553796874999534
+				]
+			],
+			"startBinding": {
+				"elementId": "fcDOrHIP",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "6brMen2O",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"hasTextLink": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "86vveKDJ",
+			"type": "arrow",
+			"x": -293,
+			"y": 5567.5413499999995,
+			"width": 244.5,
+			"height": 62.561437500000466,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6O",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1447772837,
+			"version": 38,
+			"versionNonce": 1888035531,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667432,
+			"created": 1795647475807,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					244.5,
+					62.561437500000466
+				]
+			],
+			"startBinding": {
+				"elementId": "fcDOrHIP",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "HnM5SJyR",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"hasTextLink": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "zj464kkm",
+			"type": "rectangle",
+			"x": -43,
+			"y": 5966,
+			"width": 620,
+			"height": 101,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6P",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1276434320,
+			"version": 1,
+			"versionNonce": 1974122477,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "9QgSiNrc"
+				},
+				{
+					"id": "g9kzyFTI",
+					"type": "arrow"
+				},
+				{
+					"id": "fgOk7Z6s",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795648116483,
+			"created": 1795648116483,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "9QgSiNrc",
+			"type": "text",
+			"x": -38,
+			"y": 5979,
+			"width": 548.1597290039062,
+			"height": 75,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6Q",
+			"roundness": null,
+			"seed": 433275627,
+			"version": 103,
+			"versionNonce": 660423979,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667473,
+			"created": 1795647487266,
+			"locked": false,
+			"text": "Nếu TCP gửi 1 segment → đợi ACK → gửi tiếp\n→ mỗi RTT chỉ gửi được 1 segment\nVD: RTT 100ms và segment 1KB → throughput 10 KB/s",
+			"rawText": "Nếu TCP gửi 1 segment → đợi ACK → gửi tiếp\n→ mỗi RTT chỉ gửi được 1 segment\nVD: RTT 100ms và segment 1KB → throughput 10 KB/s",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "zj464kkm",
+			"originalText": "Nếu TCP gửi 1 segment → đợi ACK → gửi tiếp\n→ mỗi RTT chỉ gửi được 1 segment\nVD: RTT 100ms và segment 1KB → throughput 10 KB/s",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"hasTextLink": false,
+			"link": null
+		},
+		{
+			"id": "g9kzyFTI",
+			"type": "arrow",
+			"x": -117,
+			"y": 6016.506399999999,
+			"width": 68.5,
+			"height": 0.003425000000788714,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6R",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1649626949,
+			"version": 45,
+			"versionNonce": 1458646027,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667437,
+			"created": 1795647541809,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					68.5,
+					0.003425000000788714
+				]
+			],
+			"startBinding": {
+				"elementId": "lwBVLuOJ",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "zj464kkm",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "UuUcvYDq",
+			"type": "rectangle",
+			"x": 657,
+			"y": 5991,
+			"width": 317,
+			"height": 51,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6S",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 260040636,
+			"version": 1,
+			"versionNonce": 1608405775,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "lSlQM1Ne"
+				},
+				{
+					"id": "fgOk7Z6s",
+					"type": "arrow"
+				},
+				{
+					"id": "YPjeE8TV",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795648116483,
+			"created": 1795648116483,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "lSlQM1Ne",
+			"type": "text",
+			"x": 662,
+			"y": 6004,
+			"width": 259.571533203125,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6T",
+			"roundness": null,
+			"seed": 1451596331,
+			"version": 110,
+			"versionNonce": 1713911403,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667476,
+			"created": 1795647569971,
+			"locked": false,
+			"text": "Gửi nhiều segment cùng lúc",
+			"rawText": "Gửi nhiều segment cùng lúc",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "UuUcvYDq",
+			"originalText": "Gửi nhiều segment cùng lúc",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"hasTextLink": false,
+			"link": null
+		},
+		{
+			"id": "fgOk7Z6s",
+			"type": "arrow",
+			"x": 582.5,
+			"y": 6016.50975625,
+			"width": 69,
+			"height": 0.004312499999286956,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6U",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1899286027,
+			"version": 63,
+			"versionNonce": 158427083,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667476,
+			"created": 1795647577939,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					69,
+					-0.004312499999286956
+				]
+			],
+			"startBinding": {
+				"elementId": "zj464kkm",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "UuUcvYDq",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "2iYVGmHo",
+			"type": "rectangle",
+			"x": 1054,
+			"y": 5991,
+			"width": 185,
+			"height": 51,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6V",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 934228694,
+			"version": 1,
+			"versionNonce": 1038182877,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "Ga82NwNO"
+				},
+				{
+					"id": "YPjeE8TV",
+					"type": "arrow"
+				},
+				{
+					"id": "BBehEGrJ",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795648116483,
+			"created": 1795648116483,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "Ga82NwNO",
+			"type": "text",
+			"x": 1059,
+			"y": 6004,
+			"width": 137.4998779296875,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6W",
+			"roundness": null,
+			"seed": 123603019,
+			"version": 50,
+			"versionNonce": 223860651,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667479,
+			"created": 1795647585619,
+			"locked": false,
+			"text": "Sliding Window",
+			"rawText": "Sliding Window",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "2iYVGmHo",
+			"originalText": "Sliding Window",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"hasTextLink": false,
+			"link": null
+		},
+		{
+			"id": "YPjeE8TV",
+			"type": "arrow",
+			"x": 979.5,
+			"y": 6016.5051,
+			"width": 69,
+			"height": 0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6X",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1953318757,
+			"version": 46,
+			"versionNonce": 743190795,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667479,
+			"created": 1795647594927,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					69,
+					0
+				]
+			],
+			"startBinding": {
+				"elementId": "UuUcvYDq",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "2iYVGmHo",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "sk86VwCh",
+			"type": "rectangle",
+			"x": 1339,
+			"y": 5966,
+			"width": 635,
+			"height": 101,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6Y",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 773846748,
+			"version": 2,
+			"versionNonce": 70523840,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "0WRXYSlt"
+				},
+				{
+					"id": "BBehEGrJ",
+					"type": "arrow"
+				},
+				{
+					"id": "8N2boDh6",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795648307839,
+			"created": 1795648116483,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "0WRXYSlt",
+			"type": "text",
+			"x": 1344,
+			"y": 5979,
+			"width": 518.1113891601562,
+			"height": 75,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6Z",
+			"roundness": null,
+			"seed": 1200373125,
+			"version": 65,
+			"versionNonce": 1870670059,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667482,
+			"created": 1795647638315,
+			"locked": false,
+			"text": "rwnd — Receive Window (Receiver):\nTrong mỗi ACK packet, receiver gửi field Window Size:\n\"tao còn X byte buffer trống, đừng gửi quá\"",
+			"rawText": "rwnd — Receive Window (Receiver):\nTrong mỗi ACK packet, receiver gửi field Window Size:\n\"tao còn X byte buffer trống, đừng gửi quá\"",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "sk86VwCh",
+			"originalText": "rwnd — Receive Window (Receiver):\nTrong mỗi ACK packet, receiver gửi field Window Size:\n\"tao còn X byte buffer trống, đừng gửi quá\"",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"hasTextLink": false,
+			"link": null
+		},
+		{
+			"id": "BBehEGrJ",
+			"type": "arrow",
+			"x": 1244.5,
+			"y": 6016.505375,
+			"width": 89,
+			"height": 0.004449999999451393,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6a",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 880159493,
+			"version": 55,
+			"versionNonce": 662022731,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667482,
+			"created": 1795647664066,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					89,
+					0.004449999999451393
+				]
+			],
+			"startBinding": {
+				"elementId": "2iYVGmHo",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "sk86VwCh",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"hasTextLink": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "kMJaJFfz",
+			"type": "rectangle",
+			"x": 1339,
+			"y": 6127,
+			"width": 302,
+			"height": 76,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6b",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 434441824,
+			"version": 2,
+			"versionNonce": 556498008,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "hFQdrRAf"
+				},
+				{
+					"id": "7zMkO6GF",
+					"type": "arrow"
+				},
+				{
+					"id": "eXeg4pOv",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795648307839,
+			"created": 1795648116483,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "hFQdrRAf",
+			"type": "text",
+			"x": 1344,
+			"y": 6140,
+			"width": 264.59979248046875,
+			"height": 50,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6c",
+			"roundness": null,
+			"seed": 1857491013,
+			"version": 18,
+			"versionNonce": 1244998187,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667486,
+			"created": 1795647699891,
+			"locked": false,
+			"text": "cwnd — Congestion Window\n(Sender tự đoán network)",
+			"rawText": "cwnd — Congestion Window\n(Sender tự đoán network)",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "kMJaJFfz",
+			"originalText": "cwnd — Congestion Window\n(Sender tự đoán network)",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"hasTextLink": false,
+			"link": null
+		},
+		{
+			"id": "7zMkO6GF",
+			"type": "arrow",
+			"x": -86,
+			"y": 6165.006106289309,
+			"width": 1419.5,
+			"height": 0.0014879454911351786,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6d",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 42271531,
+			"version": 37,
+			"versionNonce": 799371947,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667440,
+			"created": 1795647724905,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					1419.5,
+					0.0014879454911351786
+				]
+			],
+			"startBinding": {
+				"elementId": "dqSmBh0Z",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "kMJaJFfz",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"hasTextLink": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "o9rejE79",
+			"type": "rectangle",
+			"x": 2074,
+			"y": 6065.25,
+			"width": 381,
+			"height": 51,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6e",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 974817916,
+			"version": 2,
+			"versionNonce": 1010824266,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "oahUxPAw"
+				},
+				{
+					"id": "8N2boDh6",
+					"type": "arrow"
+				},
+				{
+					"id": "eXeg4pOv",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795648307839,
+			"created": 1795648116483,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "oahUxPAw",
+			"type": "text",
+			"x": 2079,
+			"y": 6078.25,
+			"width": 330.0715026855469,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6f",
+			"roundness": null,
+			"seed": 1151975115,
+			"version": 9,
+			"versionNonce": 101374827,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667489,
+			"created": 1795647736959,
+			"locked": false,
+			"text": "Window thực tế = min(rwnd, cwnd)",
+			"rawText": "Window thực tế = min(rwnd, cwnd)",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "o9rejE79",
+			"originalText": "Window thực tế = min(rwnd, cwnd)",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"hasTextLink": false,
+			"link": null
+		},
+		{
+			"id": "8N2boDh6",
+			"type": "arrow",
+			"x": 1979.5,
+			"y": 6020.593575,
+			"width": 89,
+			"height": 66.07805000000008,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6g",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1235361771,
+			"version": 36,
+			"versionNonce": 1526846347,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667486,
+			"created": 1795647738793,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					89,
+					66.07805000000008
+				]
+			],
+			"startBinding": {
+				"elementId": "sk86VwCh",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "o9rejE79",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"hasTextLink": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "eXeg4pOv",
+			"type": "arrow",
+			"x": 1646.5,
+			"y": 6164.06443891455,
+			"width": 422,
+			"height": 72.3661778290998,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b6h",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1473635947,
+			"version": 51,
+			"versionNonce": 839167179,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795648667489,
+			"created": 1795647741770,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					422,
+					-72.3661778290998
+				]
+			],
+			"startBinding": {
+				"elementId": "kMJaJFfz",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "o9rejE79",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"hasTextLink": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "1QbX4LNj",
+			"type": "rectangle",
+			"x": -1126.471375,
+			"y": 6784.249942539681,
+			"width": 150,
+			"height": 71,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#a5d8ff",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6i",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 155372212,
+			"version": 30,
+			"versionNonce": 791350629,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "rtGLhBCu"
+				},
+				{
+					"id": "DQJG8lYF",
+					"type": "arrow"
+				},
+				{
+					"id": "sE6CnXLY",
+					"type": "arrow"
+				},
+				{
+					"id": "GTbJ1Rth",
+					"type": "arrow"
+				},
+				{
+					"id": "TngdyVVJ",
+					"type": "arrow"
+				},
+				{
+					"id": "9CbYNzON",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "rtGLhBCu",
+			"type": "text",
+			"x": -1091.2153630371095,
+			"y": 6797.249942539681,
+			"width": 79.48797607421875,
+			"height": 45,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6j",
+			"roundness": null,
+			"seed": 328911340,
+			"version": 30,
+			"versionNonce": 1536039109,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "UDP",
+			"rawText": "UDP",
+			"originalText": "UDP",
+			"fontSize": 36,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "1QbX4LNj",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "a6El0tmB",
+			"type": "rectangle",
+			"x": -43,
+			"y": 6422.999942539681,
+			"width": 609,
+			"height": 76,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6k",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 640774376,
+			"version": 20,
+			"versionNonce": 1379448869,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "AT5wG0GX"
+				},
+				{
+					"id": "TNxPTlTj",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "AT5wG0GX",
+			"type": "text",
+			"x": -38,
+			"y": 6435.999942539681,
+			"width": 496.28619384765625,
+			"height": 50,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6l",
+			"roundness": null,
+			"seed": 813336869,
+			"version": 21,
+			"versionNonce": 219704197,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Không bắt tay 3 bước, không đóng 4 bước\n→ có data là gửi luôn, không giữ trạng thái kết nối",
+			"rawText": "Không bắt tay 3 bước, không đóng 4 bước\n→ có data là gửi luôn, không giữ trạng thái kết nối",
+			"originalText": "Không bắt tay 3 bước, không đóng 4 bước\n→ có data là gửi luôn, không giữ trạng thái kết nối",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "a6El0tmB",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "ndUHALWh",
+			"type": "rectangle",
+			"x": -861,
+			"y": 6430.499942539681,
+			"width": 585,
+			"height": 61,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6m",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1979947838,
+			"version": 21,
+			"versionNonce": 1818931941,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "sAJ19dQV"
+				},
+				{
+					"id": "TNxPTlTj",
+					"type": "arrow"
+				},
+				{
+					"id": "DQJG8lYF",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "sAJ19dQV",
+			"type": "text",
+			"x": -803.6180419921875,
+			"y": 6443.499942539681,
+			"width": 470.236083984375,
+			"height": 35,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6n",
+			"roundness": null,
+			"seed": 435544617,
+			"version": 20,
+			"versionNonce": 1824329285,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "1. Connectionless — không bắt tay",
+			"rawText": "1. Connectionless — không bắt tay",
+			"originalText": "1. Connectionless — không bắt tay",
+			"fontSize": 28,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "ndUHALWh",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "TNxPTlTj",
+			"type": "arrow",
+			"x": -270,
+			"y": 6461.006081166292,
+			"width": 221.5,
+			"height": 0.00142596566456632,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6o",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1555047012,
+			"version": 22,
+			"versionNonce": 485293477,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					221.5,
+					0.00142596566456632
+				]
+			],
+			"startBinding": {
+				"elementId": "ndUHALWh",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "a6El0tmB",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "ZzegahrE",
+			"type": "rectangle",
+			"x": -43,
+			"y": 6558.999942539681,
+			"width": 636,
+			"height": 101,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6p",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 2091574110,
+			"version": 20,
+			"versionNonce": 1411907845,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "EDV4pmE2"
+				},
+				{
+					"id": "vX1HPFBs",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "EDV4pmE2",
+			"type": "text",
+			"x": -38,
+			"y": 6571.999942539681,
+			"width": 527.9149169921875,
+			"height": 75,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6q",
+			"roundness": null,
+			"seed": 1651186191,
+			"version": 21,
+			"versionNonce": 669751397,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Không ACK, không gửi lại gói mất,\nkhông sắp xếp thứ tự, không flow control\n→ cần tin cậy thì ứng dụng tự lo (VD: TFTP tự ACK)",
+			"rawText": "Không ACK, không gửi lại gói mất,\nkhông sắp xếp thứ tự, không flow control\n→ cần tin cậy thì ứng dụng tự lo (VD: TFTP tự ACK)",
+			"originalText": "Không ACK, không gửi lại gói mất,\nkhông sắp xếp thứ tự, không flow control\n→ cần tin cậy thì ứng dụng tự lo (VD: TFTP tự ACK)",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "ZzegahrE",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "tGXbRSVk",
+			"type": "rectangle",
+			"x": -861,
+			"y": 6578.999942539681,
+			"width": 524,
+			"height": 61,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6r",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 340667110,
+			"version": 21,
+			"versionNonce": 570770373,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "uXubxS9j"
+				},
+				{
+					"id": "vX1HPFBs",
+					"type": "arrow"
+				},
+				{
+					"id": "sE6CnXLY",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "uXubxS9j",
+			"type": "text",
+			"x": -806.342041015625,
+			"y": 6591.999942539681,
+			"width": 414.68408203125,
+			"height": 35,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6s",
+			"roundness": null,
+			"seed": 39649897,
+			"version": 20,
+			"versionNonce": 915571493,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "2. Best-effort — mất thì thôi",
+			"rawText": "2. Best-effort — mất thì thôi",
+			"originalText": "2. Best-effort — mất thì thôi",
+			"fontSize": 28,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "tGXbRSVk",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "vX1HPFBs",
+			"type": "arrow",
+			"x": -331,
+			"y": 6609.506124172333,
+			"width": 282.5,
+			"height": 0.0038435374162872904,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6t",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1954530138,
+			"version": 22,
+			"versionNonce": 2046875269,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					282.5,
+					0.0038435374162872904
+				]
+			],
+			"startBinding": {
+				"elementId": "tGXbRSVk",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "ZzegahrE",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "yghoGc8f",
+			"type": "rectangle",
+			"x": -43,
+			"y": 6719.999942539681,
+			"width": 672,
+			"height": 101,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6u",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1538503119,
+			"version": 20,
+			"versionNonce": 386776549,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "gw4ZinGC"
+				},
+				{
+					"id": "WAlC98up",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "gw4ZinGC",
+			"type": "text",
+			"x": -38,
+			"y": 6732.999942539681,
+			"width": 548.9561767578125,
+			"height": 75,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6v",
+			"roundness": null,
+			"seed": 804101198,
+			"version": 21,
+			"versionNonce": 80132421,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Src port | Dst port | Length | Checksum\n(mỗi field 2 byte)\nTCP header ≥ 20 byte vì còn SEQ, ACK, Window, Flags...",
+			"rawText": "Src port | Dst port | Length | Checksum\n(mỗi field 2 byte)\nTCP header ≥ 20 byte vì còn SEQ, ACK, Window, Flags...",
+			"originalText": "Src port | Dst port | Length | Checksum\n(mỗi field 2 byte)\nTCP header ≥ 20 byte vì còn SEQ, ACK, Window, Flags...",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "yghoGc8f",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "Xdfiyz6D",
+			"type": "rectangle",
+			"x": -861,
+			"y": 6739.999942539681,
+			"width": 486,
+			"height": 61,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6w",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1568265604,
+			"version": 21,
+			"versionNonce": 2089371813,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "gX7Zr5LI"
+				},
+				{
+					"id": "WAlC98up",
+					"type": "arrow"
+				},
+				{
+					"id": "GTbJ1Rth",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "gX7Zr5LI",
+			"type": "text",
+			"x": -802.9444274902344,
+			"y": 6752.999942539681,
+			"width": 369.88885498046875,
+			"height": 35,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6x",
+			"roundness": null,
+			"seed": 384725054,
+			"version": 20,
+			"versionNonce": 805497861,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "3. Header nhỏ — chỉ 8 byte",
+			"rawText": "3. Header nhỏ — chỉ 8 byte",
+			"originalText": "3. Header nhỏ — chỉ 8 byte",
+			"fontSize": 28,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "Xdfiyz6D",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "WAlC98up",
+			"type": "arrow",
+			"x": -369,
+			"y": 6770.506114828838,
+			"width": 320.5,
+			"height": 0.0038614457835137728,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6y",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 811184244,
+			"version": 22,
+			"versionNonce": 1060184933,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					320.5,
+					0.0038614457835137728
+				]
+			],
+			"startBinding": {
+				"elementId": "Xdfiyz6D",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "yghoGc8f",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "KuCUj1gW",
+			"type": "rectangle",
+			"x": -43,
+			"y": 6880.999942539681,
+			"width": 567,
+			"height": 101,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b6z",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 723279503,
+			"version": 20,
+			"versionNonce": 1851879109,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "uQlr1MUp"
+				},
+				{
+					"id": "aTOtIUml",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "uQlr1MUp",
+			"type": "text",
+			"x": -38,
+			"y": 6893.999942539681,
+			"width": 454.6839599609375,
+			"height": 75,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b70",
+			"roundness": null,
+			"seed": 740158630,
+			"version": 21,
+			"versionNonce": 472993317,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Real-time: VoIP, video call, game online\n→ gói đến trễ = vô dụng, gửi lại cũng không kịp\n→ thà mất vài gói còn hơn phải chờ",
+			"rawText": "Real-time: VoIP, video call, game online\n→ gói đến trễ = vô dụng, gửi lại cũng không kịp\n→ thà mất vài gói còn hơn phải chờ",
+			"originalText": "Real-time: VoIP, video call, game online\n→ gói đến trễ = vô dụng, gửi lại cũng không kịp\n→ thà mất vài gói còn hơn phải chờ",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "KuCUj1gW",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "ZZtNTHZO",
+			"type": "rectangle",
+			"x": -43,
+			"y": 7011.999942539681,
+			"width": 545,
+			"height": 76,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b71",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1911877054,
+			"version": 20,
+			"versionNonce": 2005811589,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "aGGZyDjW"
+				},
+				{
+					"id": "34VRb6bH",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "aGGZyDjW",
+			"type": "text",
+			"x": -38,
+			"y": 7024.999942539681,
+			"width": 432.63897705078125,
+			"height": 50,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b72",
+			"roundness": null,
+			"seed": 1727253252,
+			"version": 21,
+			"versionNonce": 1974847717,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Gói nhỏ, gửi lẻ tẻ — mở kết nối TCP thì phí:\nDNS, DHCP, NTP, SNMP, Syslog",
+			"rawText": "Gói nhỏ, gửi lẻ tẻ — mở kết nối TCP thì phí:\nDNS, DHCP, NTP, SNMP, Syslog",
+			"originalText": "Gói nhỏ, gửi lẻ tẻ — mở kết nối TCP thì phí:\nDNS, DHCP, NTP, SNMP, Syslog",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "ZZtNTHZO",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "LpOd11cu",
+			"type": "rectangle",
+			"x": -861,
+			"y": 6953.999942539681,
+			"width": 651,
+			"height": 61,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b73",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1569180275,
+			"version": 21,
+			"versionNonce": 137716805,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "hUICxbmP"
+				},
+				{
+					"id": "aTOtIUml",
+					"type": "arrow"
+				},
+				{
+					"id": "34VRb6bH",
+					"type": "arrow"
+				},
+				{
+					"id": "TngdyVVJ",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "hUICxbmP",
+			"type": "text",
+			"x": -795.1578674316406,
+			"y": 6966.999942539681,
+			"width": 519.3157348632812,
+			"height": 35,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b74",
+			"roundness": null,
+			"seed": 699838157,
+			"version": 20,
+			"versionNonce": 317363109,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "4. Nhanh, ít overhead — dùng khi nào?",
+			"rawText": "4. Nhanh, ít overhead — dùng khi nào?",
+			"originalText": "4. Nhanh, ít overhead — dùng khi nào?",
+			"fontSize": 28,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "LpOd11cu",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "aTOtIUml",
+			"type": "arrow",
+			"x": -204,
+			"y": 6982.601994635488,
+			"width": 155.5,
+			"height": 49.34657485029675,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b75",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1501443465,
+			"version": 22,
+			"versionNonce": 570611461,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					155.5,
+					-49.34657485029675
+				]
+			],
+			"startBinding": {
+				"elementId": "LpOd11cu",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "KuCUj1gW",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "34VRb6bH",
+			"type": "arrow",
+			"x": -204,
+			"y": 6986.85938984507,
+			"width": 155.5,
+			"height": 60.99091766467154,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b76",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 831530509,
+			"version": 22,
+			"versionNonce": 1610329701,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					155.5,
+					60.99091766467154
+				]
+			],
+			"startBinding": {
+				"elementId": "LpOd11cu",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "ZZtNTHZO",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "jurXc9dD",
+			"type": "rectangle",
+			"x": -43,
+			"y": 7147.999942539681,
+			"width": 218,
+			"height": 61,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b77",
+			"roundness": null,
+			"seed": 1395899596,
+			"version": 22,
+			"versionNonce": 1268947397,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"id": "tvBb8TZx",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "jLSq8yQd",
+			"type": "rectangle",
+			"x": 175,
+			"y": 7147.999942539681,
+			"width": 401,
+			"height": 61,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#a5d8ff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b78",
+			"roundness": null,
+			"seed": 867058743,
+			"version": 22,
+			"versionNonce": 773134629,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "VpSJtqYH"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "VpSJtqYH",
+			"type": "text",
+			"x": 344.92401123046875,
+			"y": 7160.999942539681,
+			"width": 61.1519775390625,
+			"height": 35,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b79",
+			"roundness": null,
+			"seed": 1145286387,
+			"version": 22,
+			"versionNonce": 1354804357,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "TCP",
+			"rawText": "TCP",
+			"originalText": "TCP",
+			"fontSize": 28,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "jLSq8yQd",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "ovtnPxnz",
+			"type": "rectangle",
+			"x": 576,
+			"y": 7147.999942539681,
+			"width": 401,
+			"height": 61,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#a5d8ff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7A",
+			"roundness": null,
+			"seed": 122663037,
+			"version": 22,
+			"versionNonce": 1935856613,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "n98wSRsC"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "n98wSRsC",
+			"type": "text",
+			"x": 745.5880126953125,
+			"y": 7160.999942539681,
+			"width": 61.823974609375,
+			"height": 35,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7B",
+			"roundness": null,
+			"seed": 1854905954,
+			"version": 22,
+			"versionNonce": 34148165,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "UDP",
+			"rawText": "UDP",
+			"originalText": "UDP",
+			"fontSize": 28,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "ovtnPxnz",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "NtHLwNhi",
+			"type": "rectangle",
+			"x": -43,
+			"y": 7208.999942539681,
+			"width": 218,
+			"height": 76,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7C",
+			"roundness": null,
+			"seed": 2006307051,
+			"version": 22,
+			"versionNonce": 185654949,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "Yaf7ICBn"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "Yaf7ICBn",
+			"type": "text",
+			"x": -38,
+			"y": 7234.499942539681,
+			"width": 68.966064453125,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7D",
+			"roundness": null,
+			"seed": 721863155,
+			"version": 23,
+			"versionNonce": 1965539845,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Kết nối",
+			"rawText": "Kết nối",
+			"originalText": "Kết nối",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "NtHLwNhi",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "pHIUIIhV",
+			"type": "rectangle",
+			"x": 175,
+			"y": 7208.999942539681,
+			"width": 401,
+			"height": 76,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7E",
+			"roundness": null,
+			"seed": 1634516242,
+			"version": 22,
+			"versionNonce": 1967864165,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "XtZwJuWU"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "XtZwJuWU",
+			"type": "text",
+			"x": 180,
+			"y": 7221.999942539681,
+			"width": 193.79983520507812,
+			"height": 50,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7F",
+			"roundness": null,
+			"seed": 467584319,
+			"version": 23,
+			"versionNonce": 1154008261,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Connection-oriented\n(bắt tay 3 bước)",
+			"rawText": "Connection-oriented\n(bắt tay 3 bước)",
+			"originalText": "Connection-oriented\n(bắt tay 3 bước)",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "pHIUIIhV",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "V4idzw1D",
+			"type": "rectangle",
+			"x": 576,
+			"y": 7208.999942539681,
+			"width": 401,
+			"height": 76,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7G",
+			"roundness": null,
+			"seed": 1372867698,
+			"version": 22,
+			"versionNonce": 389932069,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "pfNARRXJ"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "pfNARRXJ",
+			"type": "text",
+			"x": 581,
+			"y": 7221.999942539681,
+			"width": 241.87156677246094,
+			"height": 50,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7H",
+			"roundness": null,
+			"seed": 920797995,
+			"version": 23,
+			"versionNonce": 1352144773,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Connectionless\n(không bắt tay, gửi luôn)",
+			"rawText": "Connectionless\n(không bắt tay, gửi luôn)",
+			"originalText": "Connectionless\n(không bắt tay, gửi luôn)",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "V4idzw1D",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "YwJXpnEF",
+			"type": "rectangle",
+			"x": -43,
+			"y": 7284.999942539681,
+			"width": 218,
+			"height": 51,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7I",
+			"roundness": null,
+			"seed": 1483901621,
+			"version": 22,
+			"versionNonce": 2064965349,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "r6iyA3rN"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "r6iyA3rN",
+			"type": "text",
+			"x": -38,
+			"y": 7297.999942539681,
+			"width": 72.94300842285156,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7J",
+			"roundness": null,
+			"seed": 442636976,
+			"version": 23,
+			"versionNonce": 2101459525,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Tin cậy",
+			"rawText": "Tin cậy",
+			"originalText": "Tin cậy",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "YwJXpnEF",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "5YVripzr",
+			"type": "rectangle",
+			"x": 175,
+			"y": 7284.999942539681,
+			"width": 401,
+			"height": 51,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7K",
+			"roundness": null,
+			"seed": 1788176306,
+			"version": 22,
+			"versionNonce": 268183973,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "9KhZOasj"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "9KhZOasj",
+			"type": "text",
+			"x": 180,
+			"y": 7297.999942539681,
+			"width": 238.9546356201172,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7L",
+			"roundness": null,
+			"seed": 561612648,
+			"version": 23,
+			"versionNonce": 1953606917,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Có: ACK + gửi lại gói mất",
+			"rawText": "Có: ACK + gửi lại gói mất",
+			"originalText": "Có: ACK + gửi lại gói mất",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "5YVripzr",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "NSOBY4fA",
+			"type": "rectangle",
+			"x": 576,
+			"y": 7284.999942539681,
+			"width": 401,
+			"height": 51,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7M",
+			"roundness": null,
+			"seed": 1999365740,
+			"version": 22,
+			"versionNonce": 1780466789,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "8PB4bjpd"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "8PB4bjpd",
+			"type": "text",
+			"x": 581,
+			"y": 7297.999942539681,
+			"width": 193.9798583984375,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7N",
+			"roundness": null,
+			"seed": 1476391295,
+			"version": 23,
+			"versionNonce": 1691611077,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Không (best-effort)",
+			"rawText": "Không (best-effort)",
+			"originalText": "Không (best-effort)",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "NSOBY4fA",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "hMjXZac3",
+			"type": "rectangle",
+			"x": -43,
+			"y": 7335.999942539681,
+			"width": 218,
+			"height": 51,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7O",
+			"roundness": null,
+			"seed": 177401732,
+			"version": 22,
+			"versionNonce": 44805925,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "uV89ReL8"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "uV89ReL8",
+			"type": "text",
+			"x": -38,
+			"y": 7348.999942539681,
+			"width": 74.31733703613281,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7P",
+			"roundness": null,
+			"seed": 1018143148,
+			"version": 23,
+			"versionNonce": 1108640389,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Thứ tự",
+			"rawText": "Thứ tự",
+			"originalText": "Thứ tự",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "hMjXZac3",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "IRvcaknt",
+			"type": "rectangle",
+			"x": 175,
+			"y": 7335.999942539681,
+			"width": 401,
+			"height": 51,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7Q",
+			"roundness": null,
+			"seed": 238004995,
+			"version": 22,
+			"versionNonce": 2009852389,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "sOyQhTcj"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "sOyQhTcj",
+			"type": "text",
+			"x": 180,
+			"y": 7348.999942539681,
+			"width": 90.59992980957031,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7R",
+			"roundness": null,
+			"seed": 1573290333,
+			"version": 23,
+			"versionNonce": 81749317,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Có (SEQ)",
+			"rawText": "Có (SEQ)",
+			"originalText": "Có (SEQ)",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "IRvcaknt",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "KUjdPzP3",
+			"type": "rectangle",
+			"x": 576,
+			"y": 7335.999942539681,
+			"width": 401,
+			"height": 51,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7S",
+			"roundness": null,
+			"seed": 993165011,
+			"version": 22,
+			"versionNonce": 1286370469,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "oh1utmQf"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "oh1utmQf",
+			"type": "text",
+			"x": 581,
+			"y": 7348.999942539681,
+			"width": 56.43995666503906,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7T",
+			"roundness": null,
+			"seed": 1792068887,
+			"version": 23,
+			"versionNonce": 1793103877,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Không",
+			"rawText": "Không",
+			"originalText": "Không",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "KUjdPzP3",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "oZ9WYvk5",
+			"type": "rectangle",
+			"x": -43,
+			"y": 7386.999942539681,
+			"width": 218,
+			"height": 76,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7U",
+			"roundness": null,
+			"seed": 1652962481,
+			"version": 22,
+			"versionNonce": 695816037,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "A5UA6zIM"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "A5UA6zIM",
+			"type": "text",
+			"x": -38,
+			"y": 7399.999942539681,
+			"width": 177.05987548828125,
+			"height": 50,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7V",
+			"roundness": null,
+			"seed": 1630884561,
+			"version": 23,
+			"versionNonce": 918821573,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Flow / Congestion\ncontrol",
+			"rawText": "Flow / Congestion\ncontrol",
+			"originalText": "Flow / Congestion\ncontrol",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "oZ9WYvk5",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "BzeWvaoL",
+			"type": "rectangle",
+			"x": 175,
+			"y": 7386.999942539681,
+			"width": 401,
+			"height": 76,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7W",
+			"roundness": null,
+			"seed": 845021423,
+			"version": 22,
+			"versionNonce": 459176485,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "B9eZHerP"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "B9eZHerP",
+			"type": "text",
+			"x": 180,
+			"y": 7412.499942539681,
+			"width": 153.07986450195312,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7X",
+			"roundness": null,
+			"seed": 1940251412,
+			"version": 23,
+			"versionNonce": 1882582405,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Có (rwnd, cwnd)",
+			"rawText": "Có (rwnd, cwnd)",
+			"originalText": "Có (rwnd, cwnd)",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "BzeWvaoL",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "yDJwLdEo",
+			"type": "rectangle",
+			"x": 576,
+			"y": 7386.999942539681,
+			"width": 401,
+			"height": 76,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7Y",
+			"roundness": null,
+			"seed": 767687407,
+			"version": 22,
+			"versionNonce": 1418196197,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "TpJKQ2q0"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "TpJKQ2q0",
+			"type": "text",
+			"x": 581,
+			"y": 7412.499942539681,
+			"width": 56.43995666503906,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7Z",
+			"roundness": null,
+			"seed": 1026408451,
+			"version": 23,
+			"versionNonce": 602017861,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Không",
+			"rawText": "Không",
+			"originalText": "Không",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "yDJwLdEo",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "1uzjQJxZ",
+			"type": "rectangle",
+			"x": -43,
+			"y": 7462.999942539681,
+			"width": 218,
+			"height": 51,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7a",
+			"roundness": null,
+			"seed": 1296500535,
+			"version": 22,
+			"versionNonce": 1814151077,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "dQMB1cwG"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "dQMB1cwG",
+			"type": "text",
+			"x": -38,
+			"y": 7475.999942539681,
+			"width": 64.79994201660156,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7b",
+			"roundness": null,
+			"seed": 865266874,
+			"version": 23,
+			"versionNonce": 594838277,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Header",
+			"rawText": "Header",
+			"originalText": "Header",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "1uzjQJxZ",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "3Gz8h65y",
+			"type": "rectangle",
+			"x": 175,
+			"y": 7462.999942539681,
+			"width": 401,
+			"height": 51,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7c",
+			"roundness": null,
+			"seed": 540902523,
+			"version": 22,
+			"versionNonce": 509074021,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "FaLzjCfA"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "FaLzjCfA",
+			"type": "text",
+			"x": 180,
+			"y": 7475.999942539681,
+			"width": 97.75653076171875,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7d",
+			"roundness": null,
+			"seed": 842852583,
+			"version": 23,
+			"versionNonce": 1167672773,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "≥ 20 byte",
+			"rawText": "≥ 20 byte",
+			"originalText": "≥ 20 byte",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "3Gz8h65y",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "HY4FsxP4",
+			"type": "rectangle",
+			"x": 576,
+			"y": 7462.999942539681,
+			"width": 401,
+			"height": 51,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7e",
+			"roundness": null,
+			"seed": 911075285,
+			"version": 22,
+			"versionNonce": 206980389,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "JtI6OehZ"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "JtI6OehZ",
+			"type": "text",
+			"x": 581,
+			"y": 7475.999942539681,
+			"width": 64.21995544433594,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7f",
+			"roundness": null,
+			"seed": 1734822432,
+			"version": 23,
+			"versionNonce": 637294725,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "8 byte",
+			"rawText": "8 byte",
+			"originalText": "8 byte",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "HY4FsxP4",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "dmnRMiA7",
+			"type": "rectangle",
+			"x": -43,
+			"y": 7513.999942539681,
+			"width": 218,
+			"height": 51,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7g",
+			"roundness": null,
+			"seed": 1028850828,
+			"version": 36,
+			"versionNonce": 2085158885,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "Hoa4zGD4"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "Hoa4zGD4",
+			"type": "text",
+			"x": -38,
+			"y": 7526.999942539681,
+			"width": 69.76606750488281,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7h",
+			"roundness": null,
+			"seed": 584304290,
+			"version": 28,
+			"versionNonce": 1699330885,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Tốc độ",
+			"rawText": "Tốc độ",
+			"originalText": "Tốc độ",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "dmnRMiA7",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "VTtznazG",
+			"type": "rectangle",
+			"x": 175,
+			"y": 7513.999942539681,
+			"width": 401,
+			"height": 51,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7i",
+			"roundness": null,
+			"seed": 981566906,
+			"version": 22,
+			"versionNonce": 425462437,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "5wvP7ndj"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "5wvP7ndj",
+			"type": "text",
+			"x": 180,
+			"y": 7526.999942539681,
+			"width": 227.73341369628906,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7j",
+			"roundness": null,
+			"seed": 446883806,
+			"version": 23,
+			"versionNonce": 1764584965,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Chậm hơn, overhead lớn",
+			"rawText": "Chậm hơn, overhead lớn",
+			"originalText": "Chậm hơn, overhead lớn",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "VTtznazG",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "AvdSw4xi",
+			"type": "rectangle",
+			"x": 576,
+			"y": 7513.999942539681,
+			"width": 401,
+			"height": 51,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7k",
+			"roundness": null,
+			"seed": 756825375,
+			"version": 22,
+			"versionNonce": 867919205,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "J3ply9DD"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "J3ply9DD",
+			"type": "text",
+			"x": 581,
+			"y": 7526.999942539681,
+			"width": 198.66294860839844,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7l",
+			"roundness": null,
+			"seed": 2005064431,
+			"version": 23,
+			"versionNonce": 475230405,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Nhanh, overhead nhỏ",
+			"rawText": "Nhanh, overhead nhỏ",
+			"originalText": "Nhanh, overhead nhỏ",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "AvdSw4xi",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "IRYQyMUj",
+			"type": "rectangle",
+			"x": -43,
+			"y": 7564.999942539681,
+			"width": 218,
+			"height": 76,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7m",
+			"roundness": null,
+			"seed": 1448959595,
+			"version": 22,
+			"versionNonce": 9637925,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "qXwIsMM3"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "qXwIsMM3",
+			"type": "text",
+			"x": -38,
+			"y": 7590.499942539681,
+			"width": 88.79994201660156,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7n",
+			"roundness": null,
+			"seed": 2125636399,
+			"version": 23,
+			"versionNonce": 778552197,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Dùng cho",
+			"rawText": "Dùng cho",
+			"originalText": "Dùng cho",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "IRYQyMUj",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "SBLRgYG6",
+			"type": "rectangle",
+			"x": 175,
+			"y": 7564.999942539681,
+			"width": 401,
+			"height": 76,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7o",
+			"roundness": null,
+			"seed": 296124872,
+			"version": 22,
+			"versionNonce": 1510935269,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "PD1oWymH"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "PD1oWymH",
+			"type": "text",
+			"x": 180,
+			"y": 7577.999942539681,
+			"width": 221.48289489746094,
+			"height": 50,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7p",
+			"roundness": null,
+			"seed": 1996568942,
+			"version": 23,
+			"versionNonce": 1410754117,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Cần đủ & đúng:\nweb, email, SSH, tải file",
+			"rawText": "Cần đủ & đúng:\nweb, email, SSH, tải file",
+			"originalText": "Cần đủ & đúng:\nweb, email, SSH, tải file",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "SBLRgYG6",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "DAOWyXPD",
+			"type": "rectangle",
+			"x": 576,
+			"y": 7564.999942539681,
+			"width": 401,
+			"height": 76,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7q",
+			"roundness": null,
+			"seed": 1075712688,
+			"version": 22,
+			"versionNonce": 2136692133,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "sKwYS772"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "sKwYS772",
+			"type": "text",
+			"x": 581,
+			"y": 7577.999942539681,
+			"width": 289.77984619140625,
+			"height": 50,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7r",
+			"roundness": null,
+			"seed": 934160761,
+			"version": 23,
+			"versionNonce": 118184197,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Cần nhanh:\nVoIP, video, game, DNS, DHCP",
+			"rawText": "Cần nhanh:\nVoIP, video, game, DNS, DHCP",
+			"originalText": "Cần nhanh:\nVoIP, video, game, DNS, DHCP",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "DAOWyXPD",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "3FPxpIRg",
+			"type": "rectangle",
+			"x": -43,
+			"y": 7640.999942539681,
+			"width": 218,
+			"height": 101,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7s",
+			"roundness": null,
+			"seed": 796607891,
+			"version": 22,
+			"versionNonce": 1420030053,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "LnGRzogG"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "LnGRzogG",
+			"type": "text",
+			"x": -38,
+			"y": 7678.999942539681,
+			"width": 127.6829833984375,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7t",
+			"roundness": null,
+			"seed": 1530995244,
+			"version": 23,
+			"versionNonce": 1173527493,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Port hay gặp",
+			"rawText": "Port hay gặp",
+			"originalText": "Port hay gặp",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "3FPxpIRg",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "fn35V0Fa",
+			"type": "rectangle",
+			"x": 175,
+			"y": 7640.999942539681,
+			"width": 401,
+			"height": 101,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7u",
+			"roundness": null,
+			"seed": 1700622771,
+			"version": 22,
+			"versionNonce": 588569381,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "5gyevmI6"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "5gyevmI6",
+			"type": "text",
+			"x": 180,
+			"y": 7653.999942539681,
+			"width": 322.9598388671875,
+			"height": 75,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7v",
+			"roundness": null,
+			"seed": 860153271,
+			"version": 23,
+			"versionNonce": 1417162373,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "FTP 20/21 · SSH 22 · Telnet 23\nSMTP 25 · HTTP 80\nPOP3 110 · HTTPS 443",
+			"rawText": "FTP 20/21 · SSH 22 · Telnet 23\nSMTP 25 · HTTP 80\nPOP3 110 · HTTPS 443",
+			"originalText": "FTP 20/21 · SSH 22 · Telnet 23\nSMTP 25 · HTTP 80\nPOP3 110 · HTTPS 443",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "fn35V0Fa",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "ic2H74Lc",
+			"type": "rectangle",
+			"x": 576,
+			"y": 7640.999942539681,
+			"width": 401,
+			"height": 101,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7w",
+			"roundness": null,
+			"seed": 852447805,
+			"version": 22,
+			"versionNonce": 1490687461,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "M7Yr0GCy"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "M7Yr0GCy",
+			"type": "text",
+			"x": 581,
+			"y": 7653.999942539681,
+			"width": 330.3398132324219,
+			"height": 75,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"459YAiNT",
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7x",
+			"roundness": null,
+			"seed": 430028265,
+			"version": 23,
+			"versionNonce": 2068320581,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "DNS 53 · DHCP 67/68 · TFTP 69\nNTP 123 · SNMP 161/162\nSyslog 514",
+			"rawText": "DNS 53 · DHCP 67/68 · TFTP 69\nNTP 123 · SNMP 161/162\nSyslog 514",
+			"originalText": "DNS 53 · DHCP 67/68 · TFTP 69\nNTP 123 · SNMP 161/162\nSyslog 514",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "ic2H74Lc",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "BmXoqdEb",
+			"type": "rectangle",
+			"x": -43,
+			"y": 7761.999942539681,
+			"width": 512,
+			"height": 76,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "#f1f3f5",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7y",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 488275268,
+			"version": 20,
+			"versionNonce": 1226809509,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "eZFxEBcX"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "eZFxEBcX",
+			"type": "text",
+			"x": -38,
+			"y": 7774.999942539681,
+			"width": 431.56976318359375,
+			"height": 50,
+			"angle": 0,
+			"strokeColor": "#495057",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b7z",
+			"roundness": null,
+			"seed": 1859326664,
+			"version": 21,
+			"versionNonce": 1208894469,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "DNS dùng cả 2: truy vấn thường đi UDP 53,\nzone transfer / phản hồi lớn đi TCP 53",
+			"rawText": "DNS dùng cả 2: truy vấn thường đi UDP 53,\nzone transfer / phản hồi lớn đi TCP 53",
+			"originalText": "DNS dùng cả 2: truy vấn thường đi UDP 53,\nzone transfer / phản hồi lớn đi TCP 53",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "BmXoqdEb",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "ZI4sjDyD",
+			"type": "rectangle",
+			"x": -861,
+			"y": 7147.999942539681,
+			"width": 513,
+			"height": 61,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b80",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1066724514,
+			"version": 22,
+			"versionNonce": 1813085029,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "u08YLwYY"
+				},
+				{
+					"id": "tvBb8TZx",
+					"type": "arrow"
+				},
+				{
+					"id": "9CbYNzON",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "u08YLwYY",
+			"type": "text",
+			"x": -802.4459381103516,
+			"y": 7160.999942539681,
+			"width": 395.8918762207031,
+			"height": 35,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b81",
+			"roundness": null,
+			"seed": 1564807866,
+			"version": 20,
+			"versionNonce": 1299629765,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "So sánh TCP vs UDP (CCNA)",
+			"rawText": "So sánh TCP vs UDP (CCNA)",
+			"originalText": "So sánh TCP vs UDP (CCNA)",
+			"fontSize": 28,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "ZI4sjDyD",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null
+		},
+		{
+			"id": "tvBb8TZx",
+			"type": "arrow",
+			"x": -342,
+			"y": 7178.5060425396805,
+			"width": 293.5,
+			"height": 0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b82",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 126809769,
+			"version": 24,
+			"versionNonce": 517711397,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					293.5,
+					0
+				]
+			],
+			"startBinding": {
+				"elementId": "ZI4sjDyD",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "jurXc9dD",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "DQJG8lYF",
+			"type": "arrow",
+			"x": -970.4804544443037,
+			"y": 6801.139685353839,
+			"width": 103.61204886668759,
+			"height": 321.8992955310787,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b83",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 125807998,
+			"version": 34,
+			"versionNonce": 1663932805,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					103.61204886668759,
+					-321.8992955310787
+				]
+			],
+			"startBinding": {
+				"elementId": "1QbX4LNj",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "ndUHALWh",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "sE6CnXLY",
+			"type": "arrow",
+			"x": -970.4713750000002,
+			"y": 6808.832205107027,
+			"width": 103.4713750000002,
+			"height": 188.40132513469234,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b84",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 756342796,
+			"version": 34,
+			"versionNonce": 1672093925,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					103.4713750000002,
+					-188.40132513469234
+				]
+			],
+			"startBinding": {
+				"elementId": "1QbX4LNj",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "tGXbRSVk",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "GTbJ1Rth",
+			"type": "arrow",
+			"x": -970.4713750000002,
+			"y": 6817.1979147904885,
+			"width": 103.4713750000002,
+			"height": 44.13274450161498,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b85",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 923877980,
+			"version": 34,
+			"versionNonce": 1709096005,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					103.4713750000002,
+					-44.13274450161498
+				]
+			],
+			"startBinding": {
+				"elementId": "1QbX4LNj",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "Xdfiyz6D",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "TngdyVVJ",
+			"type": "arrow",
+			"x": -970.4713750000002,
+			"y": 6828.3175537486295,
+			"width": 103.4713750000002,
+			"height": 147.627977582104,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b86",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1912572316,
+			"version": 34,
+			"versionNonce": 564718501,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					103.4713750000002,
+					147.627977582104
+				]
+			],
+			"startBinding": {
+				"elementId": "1QbX4LNj",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "LpOd11cu",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "9CbYNzON",
+			"type": "arrow",
+			"x": -970.4807324429939,
+			"y": 6838.373127195582,
+			"width": 103.6114662714258,
+			"height": 321.8958097476652,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"bss2jdFdkI5cJQdatey0r",
+				"mhcHQq2LNgHVfYb4JKiF4"
+			],
+			"frameId": null,
+			"index": "b87",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 401341476,
+			"version": 34,
+			"versionNonce": 2000039685,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795704280674,
+			"created": 1795648648201,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					103.6114662714258,
+					321.8958097476652
+				]
+			],
+			"startBinding": {
+				"elementId": "1QbX4LNj",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "ZI4sjDyD",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
 		}
 	],
 	"appState": {
@@ -17885,10 +23707,10 @@ IP + Src port của client (5-tuple) ^ptgUzEjf
 		"currentItemEndArrowhead": "arrow",
 		"currentItemArrowType": "round",
 		"currentItemFrameRole": null,
-		"scrollX": 263.09555249674304,
-		"scrollY": -731.9854821826623,
+		"scrollX": 1324.1395807542945,
+		"scrollY": -5544.378342426956,
 		"zoom": {
-			"value": 0.534247
+			"value": 0.531107
 		},
 		"currentItemRoundness": "round",
 		"gridSize": 20,
