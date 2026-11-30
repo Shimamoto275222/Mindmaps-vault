@@ -199,6 +199,17 @@ Rò tín hiệu yếu ra ngoài cáp
 
 Không rò tín hiệu ^n2olmWRC
 
+📖 Viết tắt
+UTP = Unshielded Twisted Pair (cáp đồng xoắn đôi, không có lớp chống nhiễu)
+TX = Transmit (gửi) · RX = Receive (nhận)
+MDI = Medium Dependent Interface → Router, Firewall, PC
+MDI-X = MDI Crossover → Switch
+T568A / T568B = 2 chuẩn thứ tự màu dây (TIA/EIA-568)
+BASE-T = BASEband signaling + Twisted pair (vd 1000BASE-T)
+RJ45 = Registered Jack 45 (đầu cắm cáp UTP)
+SFP = Small Form-factor Pluggable (module cắm cáp quang)
+EMI = Electromagnetic Interference (nhiễu điện từ) ^c7C6QNJy
+
 %%
 ## Drawing
 ```json
@@ -7791,6 +7802,83 @@ Không rò tín hiệu ^n2olmWRC
 			"endArrowhead": "arrow",
 			"elbowed": false,
 			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "oCCxKr1v",
+			"type": "rectangle",
+			"x": 66.83000000000004,
+			"y": 152.25,
+			"width": 706.04,
+			"height": 257.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#e7f5ff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2p",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1154668781,
+			"version": 1,
+			"versionNonce": 1615587082,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "c7C6QNJy"
+				}
+			],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "c7C6QNJy",
+			"type": "text",
+			"x": 88.83000000000004,
+			"y": 168.25,
+			"width": 662.04,
+			"height": 225.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2q",
+			"roundness": null,
+			"seed": 1291695972,
+			"version": 1,
+			"versionNonce": 620550686,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "📖 Viết tắt\nUTP = Unshielded Twisted Pair (cáp đồng xoắn đôi, không có lớp chống nhiễu)\nTX = Transmit (gửi) · RX = Receive (nhận)\nMDI = Medium Dependent Interface → Router, Firewall, PC\nMDI-X = MDI Crossover → Switch\nT568A / T568B = 2 chuẩn thứ tự màu dây (TIA/EIA-568)\nBASE-T = BASEband signaling + Twisted pair (vd 1000BASE-T)\nRJ45 = Registered Jack 45 (đầu cắm cáp UTP)\nSFP = Small Form-factor Pluggable (module cắm cáp quang)\nEMI = Electromagnetic Interference (nhiễu điện từ)",
+			"rawText": "📖 Viết tắt\nUTP = Unshielded Twisted Pair (cáp đồng xoắn đôi, không có lớp chống nhiễu)\nTX = Transmit (gửi) · RX = Receive (nhận)\nMDI = Medium Dependent Interface → Router, Firewall, PC\nMDI-X = MDI Crossover → Switch\nT568A / T568B = 2 chuẩn thứ tự màu dây (TIA/EIA-568)\nBASE-T = BASEband signaling + Twisted pair (vd 1000BASE-T)\nRJ45 = Registered Jack 45 (đầu cắm cáp UTP)\nSFP = Small Form-factor Pluggable (module cắm cáp quang)\nEMI = Electromagnetic Interference (nhiễu điện từ)",
+			"originalText": "📖 Viết tắt\nUTP = Unshielded Twisted Pair (cáp đồng xoắn đôi, không có lớp chống nhiễu)\nTX = Transmit (gửi) · RX = Receive (nhận)\nMDI = Medium Dependent Interface → Router, Firewall, PC\nMDI-X = MDI Crossover → Switch\nT568A / T568B = 2 chuẩn thứ tự màu dây (TIA/EIA-568)\nBASE-T = BASEband signaling + Twisted pair (vd 1000BASE-T)\nRJ45 = Registered Jack 45 (đầu cắm cáp UTP)\nSFP = Small Form-factor Pluggable (module cắm cáp quang)\nEMI = Electromagnetic Interference (nhiễu điện từ)",
+			"fontSize": 18,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "oCCxKr1v",
+			"autoResize": true,
+			"lineHeight": 1.25
 		}
 	],
 	"appState": {
