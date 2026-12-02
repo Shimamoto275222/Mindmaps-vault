@@ -1,18 +1,16 @@
-# Mindmaps-vault
-
-## Style chung cho sơ đồ Excalidraw
+# Style chung cho sơ đồ Excalidraw
 
 Chuẩn lấy theo các sơ đồ trong `Networking/Layer-4-Transport.md` và `Networking/Layer-5-Application-HTTP-TLS.md`.
 Mọi mindmap / sơ đồ mới (hoặc khi sửa sơ đồ cũ) đều theo bộ style này.
 
-### Chung
+## Chung
 
 - Font **Excalifont** (fontFamily 5). Cỡ chữ: **36** node gốc · **28** nội dung chính · **20** giải thích, chú thích phụ.
 - Roughness 0 (riêng node gốc roughness 1). Chữ `#1e1e1e`, chữ phụ `#495057`.
 - Box bo góc, viền `#1e1e1e` nét 1. Nét 2 chỉ dùng cho node gốc, node nhánh, box tiêu đề, box trạng thái.
 - Mũi tên nối node: nét 1, `#1e1e1e`, đầu mũi tên thường, gắn (bind) vào cả 2 đầu.
 
-### Cây mindmap
+## Cây mindmap
 
 | Thành phần              | Nền                  | Viền                | Chữ                  |
 | ----------------------- | -------------------- | ------------------- | -------------------- |
@@ -24,7 +22,7 @@ Mọi mindmap / sơ đồ mới (hoặc khi sửa sơ đồ cũ) đều theo b�
 | Bảng — ô dữ liệu        | `#ffffff`            | nét 1, góc vuông    | 20, căn trái         |
 | Code / ví dụ thô        | `#e9ecef`            | nét 1               | 20, căn trái         |
 
-### Sơ đồ (tuần tự, luồng, cấu trúc…)
+## Sơ đồ (tuần tự, luồng, cấu trúc…)
 
 - Đặt trong **khung**: nền trong suốt, viền `#868e96` nét 1 liền, bo góc. Node cha nối mũi tên vào khung.
 - **Box tiêu đề** (`#ffec99`, nét 2, chữ 28) nằm phía trên khung, mũi tên xuống khung.
