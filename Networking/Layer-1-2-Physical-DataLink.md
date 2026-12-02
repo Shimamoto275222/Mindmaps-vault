@@ -20,10 +20,6 @@ How to know Dst MAC ??? ^gvpRVlnm
 
 ARP - Address resolution protocol ^7gt7G8pm
 
-① ARP Request: Máy bạn gửi 1 Ethernet frame với Dst MAC = FF:FF:FF:FF:FF:FF
-(broadcast — ai cũng nhận). Trong payload:
-"Ai có IP 192.168.1.5? Trả MAC về cho aa:aa:aa". ^DP7Fpyh1
-
 3 types of sending Frame ^vDwxXs2z
 
 Unicast ^MPTZbwF0
@@ -77,19 +73,6 @@ Payload - min 46 bytes, MAX 1500 bytes ^Xi23t13n
 
 FCS - 4 bytes - Checksum CRC32 — phát hiện lỗi truyền ^lXtI3bM6
 
-② Tất cả máy LAN nhận, nhưng chỉ máy có IP 192.168.1.5 mới trả lời.
-Các máy khác bỏ qua. ^hRRKN79U
-
-③ ARP Reply: Máy bố gửi unicast về máy bạn:
-"Tao là 192.168.1.5, MAC = bb:bb:bb". ^PI1uZpzf
-
-④ Máy bạn cache cặp này vào ARP table, không cần hỏi lại lần sau.
-Thời gian lưu tùy OS: Windows ~15–45 giây, Linux vài chục giây → vài phút,
-router Cisco 4 giờ. ^QramohEB
-
-⑤ Bây giờ máy bạn có thể gói IP packet vào Ethernet frame
-với Dst MAC đúng và gửi. ^m4NOINxe
-
 Nếu Dst MAC chưa có → flood ra tất cả cổng còn lại (giống Hub)
 — gọi là unknown unicast flooding. ^qvAghVLO
 
@@ -97,31 +80,6 @@ Nếu Dst MAC = FF:FF:FF:FF:FF:FF (broadcast) → flood ra mọi cổng
 trừ cổng nhận vào (chỉ trong cùng VLAN). ^xw66v8GM
 
 DHCP discover ^se1Sommr
-
-Máy bạn
-192.168.1.10
-MAC aa:aa:aa ^S1HAKulq
-
-Broadcast
-FF:FF:FF:FF:FF:FF ^nhX1JyGF
-
-Máy bố
-192.168.1.5
-MAC bb:bb:bb ^Ymi6nW2J
-
-① ARP Request (broadcast)
-"Ai có 192.168.1.5? Trả MAC về aa:aa:aa" ^totArZGV
-
-② Tất cả máy LAN đều nhận ^wfPh0chZ
-
-③ ARP Reply (unicast)
-"Tao là 192.168.1.5, MAC = bb:bb:bb" ^o1zbQjsD
-
-④ Lưu vào ARP cache
-192.168.1.5 → bb:bb:bb ^k9b7Nwws
-
-⑤ Bây giờ gửi được Ethernet frame
-Dst MAC = bb:bb:bb ^N3Jui71d
 
 cloud ^kC6vcjBf
 
@@ -162,7 +120,56 @@ Máy đích ở mạng khác → ARP hỏi
 MAC của default gateway (router),
 rồi gửi frame tới router. ^RZ5QW8W5
 
-* MAC viết tắt cho gọn — MAC thật có 6 cặp hex, vd aa:aa:aa:aa:aa:aa ^Fyrb1fkT
+Máy bạn
+192.168.1.10
+MAC aa:aa:aa ^Z1OLzCt5
+
+Máy bố
+192.168.1.5
+MAC bb:bb:bb ^vlFhn6cL
+
+Các máy khác
+trong LAN ^hakVNWtE
+
+1. ARP Request (broadcast) ^I9MDswL0
+
+Dst MAC = FF:FF:FF:FF:FF:FF → cả LAN đều nhận
+Payload: "Ai có IP 192.168.1.5? Trả MAC về cho aa:aa:aa" ^HXmv0xh9
+
+đúng IP 192.168.1.5
+→ trả lời ^FeJXN969
+
+không phải IP của mình
+→ bỏ qua ^Bg32rum9
+
+2. ARP Reply (unicast) ^7Oow3ulH
+
+Unicast: gửi thẳng về máy bạn (aa:aa:aa)
+Payload: "Tao là 192.168.1.5, MAC = bb:bb:bb" ^wbx1YwmQ
+
+lưu vào ARP cache
+192.168.1.5 → bb:bb:bb ^J9vY2AL8
+
+Lần sau không cần hỏi lại.
+Thời gian lưu tùy OS: Windows ~15–45 giây,
+Linux vài chục giây → vài phút, router Cisco 4 giờ ^vE0hZ4Sy
+
+3. Ethernet frame (Dst MAC = bb:bb:bb) ^1JotsqY4
+
+Giờ mới gói IP packet vào Ethernet frame
+với Dst MAC đúng và gửi đi ^YykRLk2E
+
+* MAC viết tắt cho gọn — MAC thật có 6 cặp hex, vd aa:aa:aa:aa:aa:aa ^7FyKO2RA
+
+Quy trình ARP — hỏi MAC từ IP (cùng LAN) ^XYwdoM3G
+
+Chú thích: ^JO8XGKXI
+
+Hành động ^Xuv0eOzz
+
+Giải thích ^vPU955fC
+
+Nét liền = gửi đi, nét đứt = trả lời ^8tyPEm6n
 
 ## Element Links
 bnFNCFld: [[Collision-domain-broadcast-domain]]
@@ -1817,8 +1824,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"type": "arrow",
 			"x": 2490.2421788134106,
 			"y": 3294.8386990138583,
-			"width": 118.49999999999955,
-			"height": 338.54866615384617,
+			"width": 124.0,
+			"height": 361.86539538461557,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1834,11 +1841,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 1378393266,
-			"version": 44,
-			"versionNonce": 647823077,
+			"version": 46,
+			"versionNonce": 1262827823,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795274059530,
+			"updated": 1796500000000,
 			"created": 1795036635799,
 			"link": null,
 			"locked": false,
@@ -1848,8 +1855,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					0
 				],
 				[
-					118.49999999999955,
-					-338.54866615384617
+					124.0,
+					-361.86539538461557
 				]
 			],
 			"startBinding": {
@@ -1890,7 +1897,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"roundness": {
 				"type": 3
 			},
-			"isDeleted": false,
+			"isDeleted": true,
 			"boundElements": [
 				{
 					"type": "text",
@@ -1901,7 +1908,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					"type": "arrow"
 				}
 			],
-			"updated": 1795400000000,
+			"updated": 1796400000000,
 			"created": 1795400000000,
 			"link": null,
 			"locked": false,
@@ -1910,8 +1917,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"strokeWidth": 1,
 			"roughness": 0,
 			"seed": 944395462,
-			"versionNonce": 28665673,
-			"version": 1,
+			"versionNonce": 324601683,
+			"version": 6,
 			"index": "b0N",
 			"hasTextLink": false
 		},
@@ -1935,11 +1942,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b0O",
 			"roundness": null,
 			"seed": 1209248818,
-			"version": 82,
-			"versionNonce": 2137902341,
-			"isDeleted": false,
+			"version": 87,
+			"versionNonce": 1392510657,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795274059530,
+			"updated": 1796400000000,
 			"created": 1795036716614,
 			"locked": false,
 			"text": "① ARP Request: Máy bạn gửi 1 Ethernet frame với Dst MAC = FF:FF:FF:FF:FF:FF\n(broadcast — ai cũng nhận). Trong payload:\n\"Ai có IP 192.168.1.5? Trả MAC về cho aa:aa:aa\".",
@@ -6067,7 +6074,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"roundness": {
 				"type": 3
 			},
-			"isDeleted": false,
+			"isDeleted": true,
 			"boundElements": [
 				{
 					"type": "text",
@@ -6078,7 +6085,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					"type": "arrow"
 				}
 			],
-			"updated": 1795400000000,
+			"updated": 1796400000000,
 			"created": 1795400000000,
 			"link": null,
 			"locked": false,
@@ -6087,8 +6094,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"strokeWidth": 1,
 			"roughness": 0,
 			"seed": 1446243629,
-			"versionNonce": 1819126346,
-			"version": 1,
+			"versionNonce": 270700154,
+			"version": 6,
 			"index": "b1i",
 			"hasTextLink": false
 		},
@@ -6112,11 +6119,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b1j",
 			"roundness": null,
 			"seed": 120548042,
-			"version": 3,
-			"versionNonce": 1076795941,
-			"isDeleted": false,
+			"version": 8,
+			"versionNonce": 465978163,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795274059538,
+			"updated": 1796400000000,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "② Tất cả máy LAN nhận, nhưng chỉ máy có IP 192.168.1.5 mới trả lời.\nCác máy khác bỏ qua.",
@@ -6150,7 +6157,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"roundness": {
 				"type": 3
 			},
-			"isDeleted": false,
+			"isDeleted": true,
 			"boundElements": [
 				{
 					"type": "text",
@@ -6161,7 +6168,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					"type": "arrow"
 				}
 			],
-			"updated": 1795400000000,
+			"updated": 1796400000000,
 			"created": 1795400000000,
 			"link": null,
 			"locked": false,
@@ -6170,8 +6177,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"strokeWidth": 1,
 			"roughness": 0,
 			"seed": 2085537142,
-			"versionNonce": 587118422,
-			"version": 1,
+			"versionNonce": 304815370,
+			"version": 6,
 			"index": "b1k",
 			"hasTextLink": false
 		},
@@ -6195,11 +6202,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b1l",
 			"roundness": null,
 			"seed": 1448806887,
-			"version": 3,
-			"versionNonce": 1540363493,
-			"isDeleted": false,
+			"version": 8,
+			"versionNonce": 594970203,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795274059539,
+			"updated": 1796400000000,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "③ ARP Reply: Máy bố gửi unicast về máy bạn:\n\"Tao là 192.168.1.5, MAC = bb:bb:bb\".",
@@ -6233,7 +6240,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"roundness": {
 				"type": 3
 			},
-			"isDeleted": false,
+			"isDeleted": true,
 			"boundElements": [
 				{
 					"type": "text",
@@ -6244,7 +6251,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					"type": "arrow"
 				}
 			],
-			"updated": 1795400000000,
+			"updated": 1796400000000,
 			"created": 1795400000000,
 			"link": null,
 			"locked": false,
@@ -6253,8 +6260,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"strokeWidth": 1,
 			"roughness": 0,
 			"seed": 2083033266,
-			"versionNonce": 181829235,
-			"version": 2,
+			"versionNonce": 700678480,
+			"version": 7,
 			"index": "b1m",
 			"hasTextLink": false
 		},
@@ -6278,11 +6285,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b1n",
 			"roundness": null,
 			"seed": 1460713391,
-			"version": 4,
-			"versionNonce": 400678821,
-			"isDeleted": false,
+			"version": 9,
+			"versionNonce": 1546887971,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795274059539,
+			"updated": 1796400000000,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "④ Máy bạn cache cặp này vào ARP table, không cần hỏi lại lần sau.\nThời gian lưu tùy OS: Windows ~15–45 giây, Linux vài chục giây → vài phút,\nrouter Cisco 4 giờ.",
@@ -6316,7 +6323,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"roundness": {
 				"type": 3
 			},
-			"isDeleted": false,
+			"isDeleted": true,
 			"boundElements": [
 				{
 					"type": "text",
@@ -6327,7 +6334,7 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					"type": "arrow"
 				}
 			],
-			"updated": 1795400000000,
+			"updated": 1796400000000,
 			"created": 1795400000000,
 			"link": null,
 			"locked": false,
@@ -6336,8 +6343,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"strokeWidth": 1,
 			"roughness": 0,
 			"seed": 1891272522,
-			"versionNonce": 1198509584,
-			"version": 1,
+			"versionNonce": 967021053,
+			"version": 6,
 			"index": "b1o",
 			"hasTextLink": false
 		},
@@ -6361,11 +6368,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b1p",
 			"roundness": null,
 			"seed": 990034320,
-			"version": 3,
-			"versionNonce": 814742117,
-			"isDeleted": false,
+			"version": 8,
+			"versionNonce": 1786628939,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795274059540,
+			"updated": 1796400000000,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "⑤ Bây giờ máy bạn có thể gói IP packet vào Ethernet frame\nvới Dst MAC đúng và gửi.",
@@ -6884,9 +6891,9 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"id": "QYsyR9s5",
 			"type": "rectangle",
 			"x": 2614.2421788134106,
-			"y": 2422.9733036292428,
-			"width": 2140,
-			"height": 1035,
+			"y": 2498.9733036292428,
+			"width": 2354.0,
+			"height": 868.0,
 			"angle": 0,
 			"strokeColor": "#868e96",
 			"backgroundColor": "transparent",
@@ -6909,33 +6916,17 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 					"type": "arrow"
 				},
 				{
-					"id": "99eNlVB0",
-					"type": "arrow"
-				},
-				{
-					"id": "XcBo6xuv",
-					"type": "arrow"
-				},
-				{
-					"id": "QSE5n3oN",
-					"type": "arrow"
-				},
-				{
-					"id": "QEF5Z7kG",
-					"type": "arrow"
-				},
-				{
-					"id": "IXyTvm26",
-					"type": "arrow"
+					"type": "arrow",
+					"id": "C4vDFk3T"
 				}
 			],
-			"updated": 1795400000000,
+			"updated": 1796500000000,
 			"created": 1795400000000,
 			"link": null,
 			"locked": false,
 			"seed": 2064956324,
-			"versionNonce": 1365592782,
-			"version": 2,
+			"versionNonce": 2106143563,
+			"version": 4,
 			"index": "b20",
 			"hasTextLink": false
 		},
@@ -6957,14 +6948,14 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"roundness": {
 				"type": 3
 			},
-			"isDeleted": false,
+			"isDeleted": true,
 			"boundElements": [
 				{
 					"type": "text",
 					"id": "S1HAKulq"
 				}
 			],
-			"updated": 1795400000000,
+			"updated": 1796400000000,
 			"created": 1795400000000,
 			"link": null,
 			"locked": false,
@@ -6973,8 +6964,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"strokeWidth": 1,
 			"roughness": 0,
 			"seed": 1055085016,
-			"versionNonce": 680745267,
-			"version": 1,
+			"versionNonce": 1662480773,
+			"version": 6,
 			"index": "b21",
 			"hasTextLink": false
 		},
@@ -7000,11 +6991,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b22",
 			"roundness": null,
 			"seed": 1815228262,
-			"version": 1,
-			"versionNonce": 1777329993,
-			"isDeleted": false,
+			"version": 6,
+			"versionNonce": 1476034236,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795098545771,
+			"updated": 1796400000000,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "Máy bạn\n192.168.1.10\nMAC aa:aa:aa",
@@ -7040,14 +7031,14 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"roundness": {
 				"type": 3
 			},
-			"isDeleted": false,
+			"isDeleted": true,
 			"boundElements": [
 				{
 					"type": "text",
 					"id": "nhX1JyGF"
 				}
 			],
-			"updated": 1795400000000,
+			"updated": 1796400000000,
 			"created": 1795400000000,
 			"link": null,
 			"locked": false,
@@ -7056,8 +7047,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"strokeWidth": 1,
 			"roughness": 0,
 			"seed": 1101220250,
-			"versionNonce": 1576461662,
-			"version": 1,
+			"versionNonce": 1700066872,
+			"version": 6,
 			"index": "b23",
 			"hasTextLink": false
 		},
@@ -7083,11 +7074,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b24",
 			"roundness": null,
 			"seed": 1320560060,
-			"version": 1,
-			"versionNonce": 400073240,
-			"isDeleted": false,
+			"version": 6,
+			"versionNonce": 1840056699,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795098545771,
+			"updated": 1796400000000,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "Broadcast\nFF:FF:FF:FF:FF:FF",
@@ -7123,14 +7114,14 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"roundness": {
 				"type": 3
 			},
-			"isDeleted": false,
+			"isDeleted": true,
 			"boundElements": [
 				{
 					"type": "text",
 					"id": "Ymi6nW2J"
 				}
 			],
-			"updated": 1795400000000,
+			"updated": 1796400000000,
 			"created": 1795400000000,
 			"link": null,
 			"locked": false,
@@ -7139,8 +7130,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"strokeWidth": 1,
 			"roughness": 0,
 			"seed": 796100149,
-			"versionNonce": 248412760,
-			"version": 1,
+			"versionNonce": 1687122311,
+			"version": 6,
 			"index": "b25",
 			"hasTextLink": false
 		},
@@ -7166,11 +7157,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b26",
 			"roundness": null,
 			"seed": 465186501,
-			"version": 1,
-			"versionNonce": 1026740255,
-			"isDeleted": false,
+			"version": 6,
+			"versionNonce": 212783496,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795098545771,
+			"updated": 1796400000000,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "Máy bố\n192.168.1.5\nMAC bb:bb:bb",
@@ -7210,11 +7201,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b27",
 			"roundness": null,
 			"seed": 364996565,
-			"version": 1,
-			"versionNonce": 333715877,
-			"isDeleted": false,
+			"version": 6,
+			"versionNonce": 1095118128,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795036623881,
+			"updated": 1796400000000,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -7257,11 +7248,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b28",
 			"roundness": null,
 			"seed": 1716405931,
-			"version": 1,
-			"versionNonce": 34844362,
-			"isDeleted": false,
+			"version": 6,
+			"versionNonce": 925596274,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795036623881,
+			"updated": 1796400000000,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -7304,11 +7295,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b29",
 			"roundness": null,
 			"seed": 312083768,
-			"version": 1,
-			"versionNonce": 1189391321,
-			"isDeleted": false,
+			"version": 6,
+			"versionNonce": 869139883,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795036623881,
+			"updated": 1796400000000,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -7351,11 +7342,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b2A",
 			"roundness": null,
 			"seed": 1690894047,
-			"version": 1,
-			"versionNonce": 346962417,
-			"isDeleted": false,
+			"version": 6,
+			"versionNonce": 1606034835,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795098545771,
+			"updated": 1796400000000,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "① ARP Request (broadcast)\n\"Ai có 192.168.1.5? Trả MAC về aa:aa:aa\"",
@@ -7395,11 +7386,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b2B",
 			"roundness": null,
 			"seed": 1560297017,
-			"version": 1,
-			"versionNonce": 1231755596,
-			"isDeleted": false,
+			"version": 6,
+			"versionNonce": 1375722857,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795036623881,
+			"updated": 1796400000000,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -7443,11 +7434,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b2C",
 			"roundness": null,
 			"seed": 604353288,
-			"version": 1,
-			"versionNonce": 275003273,
-			"isDeleted": false,
+			"version": 6,
+			"versionNonce": 1763083173,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795098545771,
+			"updated": 1796400000000,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "② Tất cả máy LAN đều nhận",
@@ -7487,11 +7478,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b2D",
 			"roundness": null,
 			"seed": 760420866,
-			"version": 1,
-			"versionNonce": 1516854282,
-			"isDeleted": false,
+			"version": 6,
+			"versionNonce": 1976687735,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795036623881,
+			"updated": 1796400000000,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -7535,11 +7526,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b2E",
 			"roundness": null,
 			"seed": 1957214933,
-			"version": 1,
-			"versionNonce": 1400920561,
-			"isDeleted": false,
+			"version": 6,
+			"versionNonce": 1623901741,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795098545771,
+			"updated": 1796400000000,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "③ ARP Reply (unicast)\n\"Tao là 192.168.1.5, MAC = bb:bb:bb\"",
@@ -7579,11 +7570,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b2F",
 			"roundness": null,
 			"seed": 1862671726,
-			"version": 1,
-			"versionNonce": 885169558,
-			"isDeleted": false,
+			"version": 6,
+			"versionNonce": 465234188,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795036623881,
+			"updated": 1796400000000,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -7623,14 +7614,14 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"roundness": {
 				"type": 3
 			},
-			"isDeleted": false,
+			"isDeleted": true,
 			"boundElements": [
 				{
 					"type": "text",
 					"id": "k9b7Nwws"
 				}
 			],
-			"updated": 1795400000000,
+			"updated": 1796400000000,
 			"created": 1795400000000,
 			"link": null,
 			"locked": false,
@@ -7639,8 +7630,8 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"strokeWidth": 1,
 			"roughness": 0,
 			"seed": 41298190,
-			"versionNonce": 1282853192,
-			"version": 1,
+			"versionNonce": 1898095449,
+			"version": 6,
 			"index": "b2G",
 			"hasTextLink": false
 		},
@@ -7666,11 +7657,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b2H",
 			"roundness": null,
 			"seed": 403776326,
-			"version": 1,
-			"versionNonce": 2104792361,
-			"isDeleted": false,
+			"version": 6,
+			"versionNonce": 564870806,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795098545771,
+			"updated": 1796400000000,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "④ Lưu vào ARP cache\n192.168.1.5 → bb:bb:bb",
@@ -7710,11 +7701,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b2I",
 			"roundness": null,
 			"seed": 1365963021,
-			"version": 1,
-			"versionNonce": 1027494007,
-			"isDeleted": false,
+			"version": 6,
+			"versionNonce": 547508149,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795098545771,
+			"updated": 1796400000000,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "⑤ Bây giờ gửi được Ethernet frame\nDst MAC = bb:bb:bb",
@@ -7754,11 +7745,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b2J",
 			"roundness": null,
 			"seed": 522564016,
-			"version": 1,
-			"versionNonce": 375347945,
-			"isDeleted": false,
+			"version": 6,
+			"versionNonce": 1432438509,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795036623881,
+			"updated": 1796400000000,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -7802,11 +7793,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 1462289868,
-			"version": 4,
-			"versionNonce": 9954405,
-			"isDeleted": false,
+			"version": 9,
+			"versionNonce": 431099263,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795274059530,
+			"updated": 1796400000000,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -7864,11 +7855,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 221181457,
-			"version": 4,
-			"versionNonce": 1174539653,
-			"isDeleted": false,
+			"version": 9,
+			"versionNonce": 1470699994,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795274059539,
+			"updated": 1796400000000,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -7926,11 +7917,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 289702308,
-			"version": 4,
-			"versionNonce": 1294348357,
-			"isDeleted": false,
+			"version": 9,
+			"versionNonce": 674870623,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795274059539,
+			"updated": 1796400000000,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -7988,11 +7979,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 869329477,
-			"version": 4,
-			"versionNonce": 573612805,
-			"isDeleted": false,
+			"version": 9,
+			"versionNonce": 1703314865,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795274059539,
+			"updated": 1796400000000,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -8050,11 +8041,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 				"type": 2
 			},
 			"seed": 578868769,
-			"version": 4,
-			"versionNonce": 466445765,
-			"isDeleted": false,
+			"version": 9,
+			"versionNonce": 715349386,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795274059540,
+			"updated": 1796400000000,
 			"created": 1795036621994,
 			"link": null,
 			"locked": false,
@@ -11209,11 +11200,11 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"index": "b3Mb",
 			"roundness": null,
 			"seed": 2130350035,
-			"version": 1,
-			"versionNonce": 12163311,
-			"isDeleted": false,
+			"version": 6,
+			"versionNonce": 1392397880,
+			"isDeleted": true,
 			"boundElements": [],
-			"updated": 1795098545771,
+			"updated": 1796400000000,
 			"created": 1795037504669,
 			"locked": false,
 			"text": "* MAC viết tắt cho gọn — MAC thật có 6 cặp hex, vd aa:aa:aa:aa:aa:aa",
@@ -11230,6 +11221,2999 @@ dc7f08f2c4a6842ed7512198002052c35a84df56: [[Pasted Image 20261119043928_455.png]
 			"labelPosition": null,
 			"hasTextLink": false,
 			"link": null
+		},
+		{
+			"id": "lqhmPgPo",
+			"type": "line",
+			"x": 2854.2421788134106,
+			"y": 2599.9733036292428,
+			"width": 0.0,
+			"height": 773.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3N",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 129895741,
+			"version": 6,
+			"versionNonce": 997182500,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0.0,
+					0.0
+				],
+				[
+					0.0,
+					773.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": null,
+			"polygon": false
+		},
+		{
+			"id": "B9xKWwY4",
+			"type": "line",
+			"x": 4354.242178813411,
+			"y": 2599.9733036292428,
+			"width": 0.0,
+			"height": 773.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3O",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1984594337,
+			"version": 6,
+			"versionNonce": 888244793,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0.0,
+					0.0
+				],
+				[
+					0.0,
+					773.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": null,
+			"polygon": false
+		},
+		{
+			"id": "rr7pPu4G",
+			"type": "line",
+			"x": 3604.2421788134106,
+			"y": 2599.9733036292428,
+			"width": 0.0,
+			"height": 52.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3P",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1562760170,
+			"version": 6,
+			"versionNonce": 922578365,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0.0,
+					0.0
+				],
+				[
+					0.0,
+					52.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": null,
+			"polygon": false
+		},
+		{
+			"id": "SDywiHeb",
+			"type": "line",
+			"x": 3604.2421788134106,
+			"y": 2743.9733036292428,
+			"width": 0.0,
+			"height": 180.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3Q",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 950548958,
+			"version": 6,
+			"versionNonce": 1294192802,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0.0,
+					0.0
+				],
+				[
+					0.0,
+					180.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": null,
+			"polygon": false
+		},
+		{
+			"id": "npvWtmdK",
+			"type": "line",
+			"x": 3604.2421788134106,
+			"y": 3015.9733036292428,
+			"width": 0.0,
+			"height": 250.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3R",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 22562861,
+			"version": 6,
+			"versionNonce": 188820531,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0.0,
+					0.0
+				],
+				[
+					0.0,
+					250.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": null,
+			"polygon": false
+		},
+		{
+			"id": "twhVr3XQ",
+			"type": "line",
+			"x": 3604.2421788134106,
+			"y": 3322.9733036292428,
+			"width": 0.0,
+			"height": 50.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3S",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 238040992,
+			"version": 6,
+			"versionNonce": 1068368438,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0.0,
+					0.0
+				],
+				[
+					0.0,
+					50.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": null,
+			"polygon": false
+		},
+		{
+			"id": "Tj07ePdg",
+			"type": "rectangle",
+			"x": 2654.2421788134106,
+			"y": 2466.9733036292428,
+			"width": 400,
+			"height": 133,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffc9c9",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3T",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1738167173,
+			"version": 6,
+			"versionNonce": 1492717875,
+			"isDeleted": true,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "YXYiTcCU"
+				}
+			],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "YXYiTcCU",
+			"type": "text",
+			"x": 2762.6821788134107,
+			"y": 2480.9733036292428,
+			"width": 183.12,
+			"height": 105.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3U",
+			"roundness": null,
+			"seed": 724371037,
+			"version": 6,
+			"versionNonce": 2052585682,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Máy bạn\n192.168.1.10\nMAC aa:aa:aa",
+			"rawText": "Máy bạn\n192.168.1.10\nMAC aa:aa:aa",
+			"originalText": "Máy bạn\n192.168.1.10\nMAC aa:aa:aa",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "Tj07ePdg",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "6F2xrSO8",
+			"type": "rectangle",
+			"x": 3404.2421788134106,
+			"y": 2466.9733036292428,
+			"width": 400,
+			"height": 133,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#e9ecef",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3V",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 122293843,
+			"version": 6,
+			"versionNonce": 11616187,
+			"isDeleted": true,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "RLpXmOHG"
+				}
+			],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "RLpXmOHG",
+			"type": "text",
+			"x": 3513.2421788134106,
+			"y": 2498.4733036292428,
+			"width": 182.0,
+			"height": 70.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3W",
+			"roundness": null,
+			"seed": 1935899956,
+			"version": 6,
+			"versionNonce": 1709834782,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Các máy khác\ntrong LAN",
+			"rawText": "Các máy khác\ntrong LAN",
+			"originalText": "Các máy khác\ntrong LAN",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "6F2xrSO8",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "Tzwq1kp2",
+			"type": "rectangle",
+			"x": 4154.242178813411,
+			"y": 2466.9733036292428,
+			"width": 400,
+			"height": 133,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffc9c9",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3X",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1479719651,
+			"version": 6,
+			"versionNonce": 1657824598,
+			"isDeleted": true,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "FJ2J4n4Q"
+				}
+			],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "FJ2J4n4Q",
+			"type": "text",
+			"x": 4265.622178813411,
+			"y": 2480.9733036292428,
+			"width": 177.24,
+			"height": 105.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3Y",
+			"roundness": null,
+			"seed": 409942234,
+			"version": 6,
+			"versionNonce": 724941193,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Máy bố\n192.168.1.5\nMAC bb:bb:bb",
+			"rawText": "Máy bố\n192.168.1.5\nMAC bb:bb:bb",
+			"originalText": "Máy bố\n192.168.1.5\nMAC bb:bb:bb",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "Tzwq1kp2",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "ohNaqdrV",
+			"type": "text",
+			"x": 3063.9821788134104,
+			"y": 2659.9733036292428,
+			"width": 1080.52,
+			"height": 70.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3Z",
+			"roundness": null,
+			"seed": 720270766,
+			"version": 6,
+			"versionNonce": 2058438780,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "① ARP Request — broadcast (Dst MAC = FF:FF:FF:FF:FF:FF) → cả LAN đều nhận\npayload: \"Ai có IP 192.168.1.5? Trả MAC về cho aa:aa:aa\"",
+			"rawText": "① ARP Request — broadcast (Dst MAC = FF:FF:FF:FF:FF:FF) → cả LAN đều nhận\npayload: \"Ai có IP 192.168.1.5? Trả MAC về cho aa:aa:aa\"",
+			"originalText": "① ARP Request — broadcast (Dst MAC = FF:FF:FF:FF:FF:FF) → cả LAN đều nhận\npayload: \"Ai có IP 192.168.1.5? Trả MAC về cho aa:aa:aa\"",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "FOR56GUq",
+			"type": "arrow",
+			"x": 2854.2421788134106,
+			"y": 2743.9733036292428,
+			"width": 750.0,
+			"height": 0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3a",
+			"roundness": null,
+			"seed": 575080031,
+			"version": 6,
+			"versionNonce": 1395743997,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					750.0,
+					0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": "triangle",
+			"elbowed": false
+		},
+		{
+			"id": "f2CkfAXM",
+			"type": "arrow",
+			"x": 3604.2421788134106,
+			"y": 2743.9733036292428,
+			"width": 750.0,
+			"height": 0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3b",
+			"roundness": null,
+			"seed": 2567393,
+			"version": 6,
+			"versionNonce": 608068116,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					750.0,
+					0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": "triangle",
+			"elbowed": false
+		},
+		{
+			"id": "jHG2SSzi",
+			"type": "rectangle",
+			"x": 3404.9421788134105,
+			"y": 2783.9733036292428,
+			"width": 398.6,
+			"height": 98,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3c",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 967546197,
+			"version": 6,
+			"versionNonce": 391036996,
+			"isDeleted": true,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "QZVVO5y1"
+				}
+			],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "QZVVO5y1",
+			"type": "text",
+			"x": 3422.9421788134105,
+			"y": 2797.9733036292428,
+			"width": 362.6,
+			"height": 70.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3d",
+			"roundness": null,
+			"seed": 1414892591,
+			"version": 6,
+			"versionNonce": 1401893723,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "② Không phải IP của mình\n→ bỏ qua",
+			"rawText": "② Không phải IP của mình\n→ bỏ qua",
+			"originalText": "② Không phải IP của mình\n→ bỏ qua",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "jHG2SSzi",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "UzwNltQX",
+			"type": "rectangle",
+			"x": 4174.262178813411,
+			"y": 2783.9733036292428,
+			"width": 359.96,
+			"height": 98,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3e",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 636896541,
+			"version": 6,
+			"versionNonce": 848958421,
+			"isDeleted": true,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "PVPnP8U7"
+				}
+			],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "PVPnP8U7",
+			"type": "text",
+			"x": 4192.262178813411,
+			"y": 2797.9733036292428,
+			"width": 323.96,
+			"height": 70.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3f",
+			"roundness": null,
+			"seed": 1944876141,
+			"version": 6,
+			"versionNonce": 1342593712,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "② Đúng IP 192.168.1.5\n→ trả lời",
+			"rawText": "② Đúng IP 192.168.1.5\n→ trả lời",
+			"originalText": "② Đúng IP 192.168.1.5\n→ trả lời",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "UzwNltQX",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "O6gIuWvG",
+			"type": "text",
+			"x": 3296.9421788134105,
+			"y": 2931.9733036292428,
+			"width": 614.6,
+			"height": 70.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3g",
+			"roundness": null,
+			"seed": 696150852,
+			"version": 6,
+			"versionNonce": 1263312597,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "③ ARP Reply — unicast, gửi thẳng về máy bạn\n\"Tao là 192.168.1.5, MAC = bb:bb:bb\"",
+			"rawText": "③ ARP Reply — unicast, gửi thẳng về máy bạn\n\"Tao là 192.168.1.5, MAC = bb:bb:bb\"",
+			"originalText": "③ ARP Reply — unicast, gửi thẳng về máy bạn\n\"Tao là 192.168.1.5, MAC = bb:bb:bb\"",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "ywaHhJ4M",
+			"type": "arrow",
+			"x": 4354.242178813411,
+			"y": 3015.9733036292428,
+			"width": 1500.0,
+			"height": 0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3h",
+			"roundness": null,
+			"seed": 375157770,
+			"version": 6,
+			"versionNonce": 404986918,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					-1500.0,
+					0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false
+		},
+		{
+			"id": "kfHLguCG",
+			"type": "rectangle",
+			"x": 2654.2421788134106,
+			"y": 3055.9733036292428,
+			"width": 717.8000000000001,
+			"height": 168,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3i",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 738879459,
+			"version": 6,
+			"versionNonce": 73602087,
+			"isDeleted": true,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "YV7DTieN"
+				}
+			],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "YV7DTieN",
+			"type": "text",
+			"x": 2672.2421788134106,
+			"y": 3069.9733036292428,
+			"width": 681.8000000000001,
+			"height": 140.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3j",
+			"roundness": null,
+			"seed": 1315630151,
+			"version": 6,
+			"versionNonce": 1490029194,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "④ Lưu vào ARP cache (ARP table):\n192.168.1.5 → bb:bb:bb, lần sau không cần hỏi lại\nThời gian lưu tùy OS: Windows ~15–45 giây,\nLinux vài chục giây → vài phút, router Cisco 4 giờ",
+			"rawText": "④ Lưu vào ARP cache (ARP table):\n192.168.1.5 → bb:bb:bb, lần sau không cần hỏi lại\nThời gian lưu tùy OS: Windows ~15–45 giây,\nLinux vài chục giây → vài phút, router Cisco 4 giờ",
+			"originalText": "④ Lưu vào ARP cache (ARP table):\n192.168.1.5 → bb:bb:bb, lần sau không cần hỏi lại\nThời gian lưu tùy OS: Windows ~15–45 giây,\nLinux vài chục giây → vài phút, router Cisco 4 giờ",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "kfHLguCG",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "s3B7g2bR",
+			"type": "text",
+			"x": 3155.8221788134106,
+			"y": 3273.9733036292428,
+			"width": 896.84,
+			"height": 35.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3k",
+			"roundness": null,
+			"seed": 272205463,
+			"version": 6,
+			"versionNonce": 529333465,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "⑤ Gói IP packet vào Ethernet frame (Dst MAC = bb:bb:bb) rồi gửi",
+			"rawText": "⑤ Gói IP packet vào Ethernet frame (Dst MAC = bb:bb:bb) rồi gửi",
+			"originalText": "⑤ Gói IP packet vào Ethernet frame (Dst MAC = bb:bb:bb) rồi gửi",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "c7noC5QA",
+			"type": "arrow",
+			"x": 2854.2421788134106,
+			"y": 3322.9733036292428,
+			"width": 1500.0,
+			"height": 0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3l",
+			"roundness": null,
+			"seed": 1893142263,
+			"version": 6,
+			"versionNonce": 304630695,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					1500.0,
+					0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": "triangle",
+			"elbowed": false
+		},
+		{
+			"id": "WzxUOkh6",
+			"type": "text",
+			"x": 2654.2421788134106,
+			"y": 3396.9733036292428,
+			"width": 673.0,
+			"height": 25.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3m",
+			"roundness": null,
+			"seed": 1056711983,
+			"version": 6,
+			"versionNonce": 154794598,
+			"isDeleted": true,
+			"boundElements": [],
+			"updated": 1796500000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "* MAC viết tắt cho gọn — MAC thật có 6 cặp hex, vd aa:aa:aa:aa:aa:aa",
+			"rawText": "* MAC viết tắt cho gọn — MAC thật có 6 cặp hex, vd aa:aa:aa:aa:aa:aa",
+			"originalText": "* MAC viết tắt cho gọn — MAC thật có 6 cặp hex, vd aa:aa:aa:aa:aa:aa",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "WFV9Exoi",
+			"type": "line",
+			"x": 2804.2421788134106,
+			"y": 2661.9733036292428,
+			"width": 0,
+			"height": 392.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3n",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 778561133,
+			"version": 1,
+			"versionNonce": 1373159990,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					392.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": null,
+			"polygon": false
+		},
+		{
+			"id": "krUOlXSM",
+			"type": "line",
+			"x": 2804.2421788134106,
+			"y": 3147.9733036292428,
+			"width": 0,
+			"height": 144.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3o",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 971045543,
+			"version": 1,
+			"versionNonce": 1189288823,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					144.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": null,
+			"polygon": false
+		},
+		{
+			"id": "A6yg5Mlf",
+			"type": "line",
+			"x": 3454.2421788134106,
+			"y": 2661.9733036292428,
+			"width": 0,
+			"height": 149.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3p",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1230812369,
+			"version": 1,
+			"versionNonce": 1532128181,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					149.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": null,
+			"polygon": false
+		},
+		{
+			"id": "xAWPDg1a",
+			"type": "line",
+			"x": 3454.2421788134106,
+			"y": 2904.9733036292428,
+			"width": 0,
+			"height": 387.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3q",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 288082536,
+			"version": 1,
+			"versionNonce": 803164488,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					387.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": null,
+			"polygon": false
+		},
+		{
+			"id": "aZi0Azov",
+			"type": "line",
+			"x": 4104.242178813411,
+			"y": 2661.9733036292428,
+			"width": 0,
+			"height": 149.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3r",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1477657960,
+			"version": 1,
+			"versionNonce": 145799084,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					149.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": null,
+			"polygon": false
+		},
+		{
+			"id": "OjTb5M50",
+			"type": "line",
+			"x": 4104.242178813411,
+			"y": 2904.9733036292428,
+			"width": 0,
+			"height": 387.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3s",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1231416888,
+			"version": 1,
+			"versionNonce": 2025172766,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					387.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": null,
+			"polygon": false
+		},
+		{
+			"id": "EQ5Kven3",
+			"type": "rectangle",
+			"x": 2654.2421788134106,
+			"y": 2528.9733036292428,
+			"width": 300,
+			"height": 133,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffc9c9",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3t",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 512516871,
+			"version": 1,
+			"versionNonce": 373018421,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "Z1OLzCt5"
+				}
+			],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "Z1OLzCt5",
+			"type": "text",
+			"x": 2712.6821788134107,
+			"y": 2542.9733036292428,
+			"width": 183.12,
+			"height": 105.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3u",
+			"roundness": null,
+			"seed": 1149844881,
+			"version": 1,
+			"versionNonce": 265979944,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Máy bạn\n192.168.1.10\nMAC aa:aa:aa",
+			"rawText": "Máy bạn\n192.168.1.10\nMAC aa:aa:aa",
+			"originalText": "Máy bạn\n192.168.1.10\nMAC aa:aa:aa",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "EQ5Kven3",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "kxAp7DzR",
+			"type": "rectangle",
+			"x": 3304.2421788134106,
+			"y": 2528.9733036292428,
+			"width": 300,
+			"height": 133,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#d0bfff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3v",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1159773873,
+			"version": 1,
+			"versionNonce": 176899434,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "vlFhn6cL"
+				}
+			],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "vlFhn6cL",
+			"type": "text",
+			"x": 3365.6221788134108,
+			"y": 2542.9733036292428,
+			"width": 177.24,
+			"height": 105.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3w",
+			"roundness": null,
+			"seed": 1387740216,
+			"version": 1,
+			"versionNonce": 835727911,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Máy bố\n192.168.1.5\nMAC bb:bb:bb",
+			"rawText": "Máy bố\n192.168.1.5\nMAC bb:bb:bb",
+			"originalText": "Máy bố\n192.168.1.5\nMAC bb:bb:bb",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "kxAp7DzR",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "usCACbjZ",
+			"type": "rectangle",
+			"x": 3954.2421788134106,
+			"y": 2528.9733036292428,
+			"width": 300,
+			"height": 133,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#a5d8ff",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3x",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1548503120,
+			"version": 1,
+			"versionNonce": 1961312202,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "hakVNWtE"
+				}
+			],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "hakVNWtE",
+			"type": "text",
+			"x": 4013.2421788134106,
+			"y": 2560.4733036292428,
+			"width": 182.0,
+			"height": 70.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3y",
+			"roundness": null,
+			"seed": 164929185,
+			"version": 1,
+			"versionNonce": 1795209130,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Các máy khác\ntrong LAN",
+			"rawText": "Các máy khác\ntrong LAN",
+			"originalText": "Các máy khác\ntrong LAN",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "usCACbjZ",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "I9MDswL0",
+			"type": "text",
+			"x": 2943.042178813411,
+			"y": 2701.9733036292428,
+			"width": 372.40000000000003,
+			"height": 35.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b3z",
+			"roundness": null,
+			"seed": 1462149779,
+			"version": 1,
+			"versionNonce": 42702318,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "1. ARP Request (broadcast)",
+			"rawText": "1. ARP Request (broadcast)",
+			"originalText": "1. ARP Request (broadcast)",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "aFBBybjG",
+			"type": "arrow",
+			"x": 2804.2421788134106,
+			"y": 2746.9733036292428,
+			"width": 650.0,
+			"height": 0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b40",
+			"roundness": null,
+			"seed": 1591855610,
+			"version": 1,
+			"versionNonce": 823811155,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					650.0,
+					0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false
+		},
+		{
+			"id": "MzKSl4oR",
+			"type": "arrow",
+			"x": 3454.2421788134106,
+			"y": 2746.9733036292428,
+			"width": 650.0,
+			"height": 0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b41",
+			"roundness": null,
+			"seed": 790822420,
+			"version": 1,
+			"versionNonce": 654458907,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					650.0,
+					0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false
+		},
+		{
+			"id": "GnZV2Jc8",
+			"type": "rectangle",
+			"x": 4334.242178813411,
+			"y": 2701.9733036292428,
+			"width": 594.0,
+			"height": 74.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "#f1f3f5",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b42",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 691388531,
+			"version": 1,
+			"versionNonce": 2065571866,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "HXmv0xh9"
+				}
+			],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "HXmv0xh9",
+			"type": "text",
+			"x": 4348.242178813411,
+			"y": 2713.9733036292428,
+			"width": 566.0,
+			"height": 50.0,
+			"angle": 0,
+			"strokeColor": "#495057",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b43",
+			"roundness": null,
+			"seed": 802173242,
+			"version": 1,
+			"versionNonce": 1761740751,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Dst MAC = FF:FF:FF:FF:FF:FF → cả LAN đều nhận\nPayload: \"Ai có IP 192.168.1.5? Trả MAC về cho aa:aa:aa\"",
+			"rawText": "Dst MAC = FF:FF:FF:FF:FF:FF → cả LAN đều nhận\nPayload: \"Ai có IP 192.168.1.5? Trả MAC về cho aa:aa:aa\"",
+			"originalText": "Dst MAC = FF:FF:FF:FF:FF:FF → cả LAN đều nhận\nPayload: \"Ai có IP 192.168.1.5? Trả MAC về cho aa:aa:aa\"",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "GnZV2Jc8",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "1le2yTcb",
+			"type": "rectangle",
+			"x": 3297.9621788134104,
+			"y": 2810.9733036292428,
+			"width": 312.56,
+			"height": 94.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b44",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 999478716,
+			"version": 1,
+			"versionNonce": 13475164,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "FeJXN969"
+				}
+			],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "FeJXN969",
+			"type": "text",
+			"x": 3313.9621788134104,
+			"y": 2822.9733036292428,
+			"width": 280.56,
+			"height": 70.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b45",
+			"roundness": null,
+			"seed": 1284190579,
+			"version": 1,
+			"versionNonce": 922357951,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "đúng IP 192.168.1.5\n→ trả lời",
+			"rawText": "đúng IP 192.168.1.5\n→ trả lời",
+			"originalText": "đúng IP 192.168.1.5\n→ trả lời",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "1le2yTcb",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "S7L8mvWI",
+			"type": "rectangle",
+			"x": 3928.6421788134107,
+			"y": 2810.9733036292428,
+			"width": 351.20000000000005,
+			"height": 94.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b46",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 323498274,
+			"version": 1,
+			"versionNonce": 677793159,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "Bg32rum9"
+				}
+			],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "Bg32rum9",
+			"type": "text",
+			"x": 3944.6421788134107,
+			"y": 2822.9733036292428,
+			"width": 319.20000000000005,
+			"height": 70.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b47",
+			"roundness": null,
+			"seed": 1208742372,
+			"version": 1,
+			"versionNonce": 403813790,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "không phải IP của mình\n→ bỏ qua",
+			"rawText": "không phải IP của mình\n→ bỏ qua",
+			"originalText": "không phải IP của mình\n→ bỏ qua",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "S7L8mvWI",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "7Oow3ulH",
+			"type": "text",
+			"x": 2980.2821788134106,
+			"y": 2944.9733036292428,
+			"width": 297.92,
+			"height": 35.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b48",
+			"roundness": null,
+			"seed": 2693163,
+			"version": 1,
+			"versionNonce": 418207031,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "2. ARP Reply (unicast)",
+			"rawText": "2. ARP Reply (unicast)",
+			"originalText": "2. ARP Reply (unicast)",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "0HUM2Qbq",
+			"type": "arrow",
+			"x": 3454.2421788134106,
+			"y": 2989.9733036292428,
+			"width": 650.0,
+			"height": 0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b49",
+			"roundness": null,
+			"seed": 1789940480,
+			"version": 1,
+			"versionNonce": 1003066706,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					-650.0,
+					0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false
+		},
+		{
+			"id": "sjhSR2mJ",
+			"type": "rectangle",
+			"x": 4334.242178813411,
+			"y": 2944.9733036292428,
+			"width": 477.40000000000003,
+			"height": 74.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "#f1f3f5",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b4A",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 38176797,
+			"version": 1,
+			"versionNonce": 879200674,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "wbx1YwmQ"
+				}
+			],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "wbx1YwmQ",
+			"type": "text",
+			"x": 4348.242178813411,
+			"y": 2956.9733036292428,
+			"width": 449.40000000000003,
+			"height": 50.0,
+			"angle": 0,
+			"strokeColor": "#495057",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b4B",
+			"roundness": null,
+			"seed": 1063665200,
+			"version": 1,
+			"versionNonce": 1421315565,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Unicast: gửi thẳng về máy bạn (aa:aa:aa)\nPayload: \"Tao là 192.168.1.5, MAC = bb:bb:bb\"",
+			"rawText": "Unicast: gửi thẳng về máy bạn (aa:aa:aa)\nPayload: \"Tao là 192.168.1.5, MAC = bb:bb:bb\"",
+			"originalText": "Unicast: gửi thẳng về máy bạn (aa:aa:aa)\nPayload: \"Tao là 192.168.1.5, MAC = bb:bb:bb\"",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "sjhSR2mJ",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "WvwwJDeA",
+			"type": "rectangle",
+			"x": 2626.9621788134104,
+			"y": 3053.9733036292428,
+			"width": 354.56,
+			"height": 94.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b4C",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1385620803,
+			"version": 1,
+			"versionNonce": 2112510489,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "J9vY2AL8"
+				}
+			],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "J9vY2AL8",
+			"type": "text",
+			"x": 2642.9621788134104,
+			"y": 3065.9733036292428,
+			"width": 322.56,
+			"height": 70.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b4D",
+			"roundness": null,
+			"seed": 680511260,
+			"version": 1,
+			"versionNonce": 1890772061,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "lưu vào ARP cache\n192.168.1.5 → bb:bb:bb",
+			"rawText": "lưu vào ARP cache\n192.168.1.5 → bb:bb:bb",
+			"originalText": "lưu vào ARP cache\n192.168.1.5 → bb:bb:bb",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "WvwwJDeA",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "xLu66eX3",
+			"type": "rectangle",
+			"x": 4334.242178813411,
+			"y": 3053.9733036292428,
+			"width": 515.0,
+			"height": 99.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "#f1f3f5",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b4E",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1527359793,
+			"version": 1,
+			"versionNonce": 1848858979,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "vE0hZ4Sy"
+				}
+			],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "vE0hZ4Sy",
+			"type": "text",
+			"x": 4348.242178813411,
+			"y": 3065.9733036292428,
+			"width": 487.0,
+			"height": 75.0,
+			"angle": 0,
+			"strokeColor": "#495057",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b4F",
+			"roundness": null,
+			"seed": 1532772072,
+			"version": 1,
+			"versionNonce": 1917447092,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Lần sau không cần hỏi lại.\nThời gian lưu tùy OS: Windows ~15–45 giây,\nLinux vài chục giây → vài phút, router Cisco 4 giờ",
+			"rawText": "Lần sau không cần hỏi lại.\nThời gian lưu tùy OS: Windows ~15–45 giây,\nLinux vài chục giây → vài phút, router Cisco 4 giờ",
+			"originalText": "Lần sau không cần hỏi lại.\nThời gian lưu tùy OS: Windows ~15–45 giây,\nLinux vài chục giây → vài phút, router Cisco 4 giờ",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "xLu66eX3",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "1JotsqY4",
+			"type": "text",
+			"x": 2858.7621788134106,
+			"y": 3187.9733036292428,
+			"width": 540.96,
+			"height": 35.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b4G",
+			"roundness": null,
+			"seed": 1309516386,
+			"version": 1,
+			"versionNonce": 479804706,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "3. Ethernet frame (Dst MAC = bb:bb:bb)",
+			"rawText": "3. Ethernet frame (Dst MAC = bb:bb:bb)",
+			"originalText": "3. Ethernet frame (Dst MAC = bb:bb:bb)",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "6JGEx3m9",
+			"type": "arrow",
+			"x": 2804.2421788134106,
+			"y": 3232.9733036292428,
+			"width": 650.0,
+			"height": 0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b4H",
+			"roundness": null,
+			"seed": 9241148,
+			"version": 1,
+			"versionNonce": 481096907,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					650.0,
+					0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false
+		},
+		{
+			"id": "pEmiL6hG",
+			"type": "rectangle",
+			"x": 4334.242178813411,
+			"y": 3187.9733036292428,
+			"width": 439.8,
+			"height": 74.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "#f1f3f5",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b4I",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 2001503292,
+			"version": 1,
+			"versionNonce": 12759025,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "YykRLk2E"
+				}
+			],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "YykRLk2E",
+			"type": "text",
+			"x": 4348.242178813411,
+			"y": 3199.9733036292428,
+			"width": 411.8,
+			"height": 50.0,
+			"angle": 0,
+			"strokeColor": "#495057",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b4J",
+			"roundness": null,
+			"seed": 152528177,
+			"version": 1,
+			"versionNonce": 1669070439,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Giờ mới gói IP packet vào Ethernet frame\nvới Dst MAC đúng và gửi đi",
+			"rawText": "Giờ mới gói IP packet vào Ethernet frame\nvới Dst MAC đúng và gửi đi",
+			"originalText": "Giờ mới gói IP packet vào Ethernet frame\nvới Dst MAC đúng và gửi đi",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "pEmiL6hG",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "7FyKO2RA",
+			"type": "text",
+			"x": 2654.2421788134106,
+			"y": 3311.9733036292428,
+			"width": 673.0,
+			"height": 25.0,
+			"angle": 0,
+			"strokeColor": "#495057",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"LHYUFGQQTN2Tvwztibe4"
+			],
+			"frameId": null,
+			"index": "b4K",
+			"roundness": null,
+			"seed": 49502031,
+			"version": 1,
+			"versionNonce": 1970340826,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "* MAC viết tắt cho gọn — MAC thật có 6 cặp hex, vd aa:aa:aa:aa:aa:aa",
+			"rawText": "* MAC viết tắt cho gọn — MAC thật có 6 cặp hex, vd aa:aa:aa:aa:aa:aa",
+			"originalText": "* MAC viết tắt cho gọn — MAC thật có 6 cặp hex, vd aa:aa:aa:aa:aa:aa",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "lcSsamlU",
+			"type": "rectangle",
+			"x": 2614.2421788134106,
+			"y": 2392.9733036292428,
+			"width": 611.76,
+			"height": 61.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b4L",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 565700849,
+			"version": 1,
+			"versionNonce": 104051943,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "XYwdoM3G"
+				},
+				{
+					"type": "arrow",
+					"id": "C4vDFk3T"
+				}
+			],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "XYwdoM3G",
+			"type": "text",
+			"x": 2634.2421788134106,
+			"y": 2405.9733036292428,
+			"width": 571.76,
+			"height": 35.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b4M",
+			"roundness": null,
+			"seed": 775091330,
+			"version": 1,
+			"versionNonce": 738344446,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Quy trình ARP — hỏi MAC từ IP (cùng LAN)",
+			"rawText": "Quy trình ARP — hỏi MAC từ IP (cùng LAN)",
+			"originalText": "Quy trình ARP — hỏi MAC từ IP (cùng LAN)",
+			"fontSize": 28,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "lcSsamlU",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "C4vDFk3T",
+			"type": "arrow",
+			"x": 2920.1221788134108,
+			"y": 2453.9733036292428,
+			"width": 0,
+			"height": 45.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b4N",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 47495578,
+			"version": 1,
+			"versionNonce": 724215072,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					45.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": {
+				"elementId": "lcSsamlU",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					1
+				]
+			},
+			"endBinding": {
+				"elementId": "QYsyR9s5",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.12994052676295673,
+					0
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false
+		},
+		{
+			"id": "JO8XGKXI",
+			"type": "text",
+			"x": 3286.002178813411,
+			"y": 2410.9733036292428,
+			"width": 102.4,
+			"height": 25.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b4O",
+			"roundness": null,
+			"seed": 2127346015,
+			"version": 1,
+			"versionNonce": 2090875361,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Chú thích:",
+			"rawText": "Chú thích:",
+			"originalText": "Chú thích:",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "AXb2Afh9",
+			"type": "rectangle",
+			"x": 3404.402178813411,
+			"y": 2404.9733036292428,
+			"width": 120.0,
+			"height": 37.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffec99",
+			"fillStyle": "hachure",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b4P",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 385103077,
+			"version": 1,
+			"versionNonce": 1892147372,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "Xuv0eOzz"
+				}
+			],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "Xuv0eOzz",
+			"type": "text",
+			"x": 3416.402178813411,
+			"y": 2410.9733036292428,
+			"width": 96.0,
+			"height": 25.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b4Q",
+			"roundness": null,
+			"seed": 1807567078,
+			"version": 1,
+			"versionNonce": 379641854,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Hành động",
+			"rawText": "Hành động",
+			"originalText": "Hành động",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "AXb2Afh9",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "WCXYWQxm",
+			"type": "rectangle",
+			"x": 3538.402178813411,
+			"y": 2404.9733036292428,
+			"width": 121.8,
+			"height": 37.0,
+			"angle": 0,
+			"strokeColor": "#868e96",
+			"backgroundColor": "#f1f3f5",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "dashed",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b4R",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 491758295,
+			"version": 1,
+			"versionNonce": 208643558,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "vPU955fC"
+				}
+			],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "vPU955fC",
+			"type": "text",
+			"x": 3550.402178813411,
+			"y": 2410.9733036292428,
+			"width": 97.8,
+			"height": 25.0,
+			"angle": 0,
+			"strokeColor": "#495057",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b4S",
+			"roundness": null,
+			"seed": 1571749306,
+			"version": 1,
+			"versionNonce": 1508085504,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Giải thích",
+			"rawText": "Giải thích",
+			"originalText": "Giải thích",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "WCXYWQxm",
+			"autoResize": true,
+			"lineHeight": 1.25
+		},
+		{
+			"id": "8tyPEm6n",
+			"type": "text",
+			"x": 3684.202178813411,
+			"y": 2410.9733036292428,
+			"width": 325.6,
+			"height": 25.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b4T",
+			"roundness": null,
+			"seed": 1799296469,
+			"version": 1,
+			"versionNonce": 406279633,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796000000000,
+			"created": 1796000000000,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Nét liền = gửi đi, nét đứt = trả lời",
+			"rawText": "Nét liền = gửi đi, nét đứt = trả lời",
+			"originalText": "Nét liền = gửi đi, nét đứt = trả lời",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25
 		}
 	],
 	"appState": {
