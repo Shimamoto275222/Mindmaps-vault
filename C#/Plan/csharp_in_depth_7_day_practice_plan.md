@@ -1,9 +1,9 @@
 # C# in Depth — 7-Day Reading & Practice Plan
 
-**Mục tiêu:** Trong 7 ngày, củng cố syntax và OOP của C#, nắm các nền tảng quan trọng trong *C# in Depth (4th Edition)* và áp dụng vào một Commerce Core thực tế, làm nền cho Enterprise eCommerce Backend.
+**Mục tiêu:** Trong 7 ngày, củng cố OOP chuyên sâu và syntax C#, nắm các nền tảng quan trọng trong *C# in Depth (4th Edition)* và áp dụng vào một Commerce Core thực tế, làm nền cho Enterprise eCommerce Backend.
 
 **Lộ trình 3 chặng**
-1. **Nền tảng (Ngày 1–2):** ôn syntax và OOP qua Microsoft Learn, chưa đọc C# in Depth.
+1. **Nền tảng (Ngày 1–2):** Ngày 1 củng cố OOP chuyên sâu và cơ chế runtime chung của các ngôn ngữ OOP; Ngày 2 luyện syntax C# và unit test. Chưa đọc C# in Depth.
 2. **Sách + Phần 1 (Ngày 3–5):** đọc C# in Depth, làm bài *Apply the theory* tập trung trực tiếp vào kiến thức vừa đọc.
 3. **Phần 2 (Ngày 6–7):** bài *Extend with OOP & Design Patterns* — mở rộng thành bài toán nghiệp vụ eCommerce, rèn OOP, SOLID và pattern.
 
@@ -13,14 +13,14 @@ Nguyên tắc: 40% đọc, 50% code, 10% giải thích/ghi chú. Không chạy t
 
 | Ngày | Ngày tháng | Chủ đề | Thời gian |
 |---|---|---|---|
-| 1 | 04/12 | Nền tảng 1 — Kiểu dữ liệu, encapsulation, collections | ≈ 5h30 |
-| 2 | 05/12 | Nền tảng 2 — Kế thừa, đa hình, interface, unit test | ≈ 6h |
-| 3 | 06/12 | Generics, delegates, LINQ, iterators (Ch 2–4) + Phần 1 | ≈ 7h15 |
-| 4 | 07/12 | Async/await, Task, concurrency (Ch 5–7) + Phần 1 | ≈ 7h |
-| 5 | 08/12 | Modern C#, type safety, domain modeling (Ch 8–15) + Phần 1 | ≈ 7h |
-| 6 | 09/12 | Phần 2 — Inventory Reservation Workflow | ≈ 6h |
-| 7 | 10/12 | Phần 2 — Order Placement Use Case | ≈ 6h (+ ≈ 3h nếu làm Product Search) |
-| | | **Tổng** | **≈ 45h** |
+| 1 | 05/12 | Nền tảng 1 — OOP chuyên sâu & cơ chế runtime (bộ nhớ, boxing, equality, dispatch, GC) | ≈ 7h |
+| 2 | 06/12 | Nền tảng 2 — Syntax C#, collections, null, unit test | ≈ 6h15 |
+| 3 | 07/12 | Generics, delegates, LINQ, iterators (Ch 2–4) + Phần 1 | ≈ 7h15 |
+| 4 | 08/12 | Async/await, Task, concurrency (Ch 5–7) + Phần 1 | ≈ 7h |
+| 5 | 09/12 | Modern C#, type safety, domain modeling (Ch 8–15) + Phần 1 | ≈ 7h |
+| 6 | 10/12 | Phần 2 — Inventory Reservation Workflow | ≈ 6h |
+| 7 | 11/12 | Phần 2 — Order Placement Use Case | ≈ 6h (+ ≈ 3h nếu làm Product Search) |
+| | | **Tổng** | **≈ 46h30** |
 
 - Thời gian là ước tính cho một ngày học tập trung (đọc + code + ghi chú), chưa tính nghỉ giải lao.
 - Một bài vượt quá 1,5 lần thời gian ước tính → dừng lại, ghi chỗ kẹt, hỏi Claude rồi đi tiếp. Đừng để một bài ăn hết cả ngày.
@@ -53,39 +53,116 @@ Commerce.Core
 
 ---
 
-# Ngày 1 — Nền tảng 1: Kiểu dữ liệu, Encapsulation & Collections
+# Ngày 1 — OOP chuyên sâu & cơ chế runtime
 
-**Thời gian: ≈ 5h30**
+**Thời gian: ≈ 7h**
 
 | Hoạt động | Thời gian |
 |---|---|
-| Đọc: value/reference type, truyền tham số + Lab | 1h |
-| Đọc: class/struct, property, constructor, exception | 1h |
-| Bài 1 — Product | 1h |
-| Đọc: collections và null | 45' |
-| Bài 2 — Cart | 1h15 |
-| Ghi chú, trả lời câu hỏi | 30' |
+| 0. Nền móng OOP (ôn nhanh) | 15' |
+| A. Type system & bộ nhớ + Lab | 1h45 |
+| B. Equality & immutability + Lab | 1h |
+| C. Dispatch & kế thừa + Lab | 1h30 |
+| D. Abstraction & thiết kế + Lab | 1h15 |
+| E. Vòng đời object + Lab | 45' |
+| Kiểm tra nhanh cuối ngày, ghi chú | 30' |
+
+Học bằng hỏi–đáp với Claude, đi lần lượt từng mục trong [[oop_learning_plan]] (danh sách đầy đủ các đầu mục); hết mỗi khối thì làm lab bên dưới. Đây là những cơ chế chung của các ngôn ngữ OOP chạy trên runtime có GC (C#, Java…); khi khác nhau thì so sánh luôn với Java.
+
+Lab viết bằng file-based app của .NET 10, chưa cần solution: `dotnet run lab.cs`. Trong file, code chạy (top-level statements) đặt ở trên, khai báo `class`/`struct`/`interface` đặt ở dưới cùng.
 
 ## Mục tiêu
-- Phân biệt value type và reference type; hiểu chuyện gì xảy ra khi gán và khi truyền tham số.
-- Viết class tự bảo vệ dữ liệu: constructor, property `{ get; private set; }`, validate + exception.
-- Dùng `List<T>`, `Dictionary<TKey, TValue>` đúng cách; xử lý null với `?`, `??`, `?.`.
+- Giải thích được dữ liệu nằm ở đâu trong bộ nhớ và chuyện gì xảy ra khi gán, truyền tham số, boxing/unboxing.
+- Phân biệt identity và equality; viết đúng `Equals`/`GetHashCode`.
+- Hiểu cơ chế dispatch: method nào được gọi, quyết định lúc compile hay runtime, vì sao.
+- Chọn interface, abstract class hay composition dựa trên lý do cụ thể.
+- Hiểu GC làm gì, không làm gì, và vì sao cần `IDisposable`.
 
 ## Phần đọc
-Microsoft Learn — tìm theo tên trang:
-- *The C# type system*, *Method parameters* (`ref`, `out`).
-- *Properties*, *Constructors*, *Exceptions and Exception Handling*.
-- *Collections*, *Nullable value types*, *Nullable reference types* (phần đầu).
+- Microsoft Learn — tìm theo tên trang: *Value types*, *Reference types*, *Method parameters*, *Boxing and Unboxing*, *Equality comparisons*, *How to define value equality for a class or struct*, *Polymorphism*, *Knowing When to Use Override and New Keywords*, *Interfaces*, *Fundamentals of garbage collection*, *Implement a Dispose method*.
+- Bài viết kinh điển: Jon Skeet — *Parameter passing in C#*; Eric Lippert — *The Stack Is An Implementation Detail*.
 
-Code Ngày 1 viết bằng file-based app của .NET 10, chưa cần solution: `dotnet run lab.cs`. Trong file, code chạy (top-level statements) đặt ở trên, khai báo `class`/`struct` đặt ở dưới cùng.
+## A. Type system & bộ nhớ
+**Nội dung:** value type và reference type; stack và heap (và vì sao "value type nằm trên stack" chỉ đúng một phần); copy khi gán; truyền tham số by value, `ref`, `out`, `in`; boxing/unboxing — khi nào xảy ra và tốn gì.
 
-## Lab — Value type vs Reference type
-1. Chép câu 2 và câu 3 của bài kiểm tra đầu vào vào `lab.cs`, chạy và giải thích kết quả.
-2. Thêm `ref` vào câu 3 (`void Change(ref List<int> list)`, gọi `Change(ref numbers)`). Đoán kết quả trước rồi mới chạy.
-3. Viết method nhận một struct và sửa field của nó; làm tương tự với class; so sánh.
-4. Viết `bool TryParsePrice(string input, out decimal price)` — trả `false` nếu chuỗi không hợp lệ hoặc giá âm.
+**Lab**
+1. Chép câu 2 và câu 3 của bài kiểm tra đầu vào, chạy và giải thích. Thêm `ref` vào câu 3 (`void Change(ref List<int> list)`, gọi `Change(ref numbers)`) — đoán trước rồi mới chạy.
+2. Viết `bool TryParsePrice(string input, out decimal price)` — trả `false` nếu chuỗi không hợp lệ hoặc giá âm.
+3. `object o = 5; long l = (long)o;` — chuyện gì xảy ra? Sửa thế nào?
+4. Struct `Counter` có method `Increment()` và implement interface `ICounter`. Gán struct vào biến kiểu `ICounter`, gọi `Increment()` qua biến đó — biến struct gốc có đổi không? Vì sao?
+5. Thêm 1.000.000 số `int` vào `ArrayList` và vào `List<int>`; so sánh thời gian (`Stopwatch`) và bộ nhớ cấp phát (`GC.GetAllocatedBytesForCurrentThread()`).
 
-**Câu hỏi:** Truyền reference type vào method thì method sửa được gì, không sửa được gì? Khi nào cần `ref`, khi nào cần `out`?
+**Câu hỏi:** Boxing xảy ra trong những tình huống nào? Vì sao generics loại bỏ được boxing (Ngày 3 sẽ đọc kỹ)? "Value type luôn nằm trên stack" — đúng hay sai?
+
+## B. Equality & immutability
+**Nội dung:** identity (reference equality) và value equality; `==` và `Equals`; hợp đồng `Equals`/`GetHashCode`; `string` là reference type nhưng so sánh theo giá trị; immutability; `record` (giới thiệu).
+
+**Lab**
+1. Class `Money` (`Amount`, `Currency`) chưa override gì: so sánh hai object cùng giá trị bằng `==` và `Equals`.
+2. Override `Equals`/`GetHashCode`, cho vào `HashSet<Money>`. `==` có đổi theo không? Sau đó cố tình viết `GetHashCode` sai (ví dụ trả số ngẫu nhiên) — `Contains` còn đúng không?
+3. Viết lại thành `record Money(decimal Amount, string Currency)` và so sánh.
+
+**Câu hỏi:** Vì sao override `Equals` thì phải override `GetHashCode`? Dùng object mutable làm key của `Dictionary` nguy hiểm thế nào?
+
+## C. Dispatch & kế thừa
+**Nội dung:** static dispatch và dynamic dispatch; virtual method table (vtable) ở mức ý tưởng; `virtual`, `override`, `new`, `sealed`, `abstract`; C# mặc định non-virtual (Java thì ngược lại); thứ tự chạy field initializer và constructor; upcast/downcast, `is`, `as`, `is T t`.
+
+**Lab**
+1. Chép câu 6 của bài kiểm tra đầu vào, chạy. Đổi `new` thành `override` (thêm `virtual` ở lớp cha), chạy lại, giải thích.
+2. In ra thứ tự chạy field initializer và constructor của lớp cha, lớp con.
+3. Constructor lớp cha gọi một method `virtual`; lớp con override method đó và dùng một field được gán trong constructor của lớp con. Chạy — thấy gì?
+4. Downcast sai: so sánh `(Dog)animal`, `animal as Dog`, `animal is Dog d` khi `animal` thực chất là `Cat`.
+
+**Câu hỏi:** Method nào được chọn lúc compile, method nào lúc runtime? Vì sao gọi virtual method trong constructor là nguy hiểm? Vì sao C# để method non-virtual mặc định?
+
+## D. Abstraction & thiết kế
+**Nội dung:** interface và abstract class (kể cả default interface methods); một class implement nhiều interface, diamond problem; composition over inheritance; fragile base class; Liskov Substitution Principle.
+
+**Lab**
+1. `Square : Rectangle`, cả hai có setter `Width`/`Height`. Viết hàm nhận `Rectangle`, đặt `Width = 5`, `Height = 4`, kiểm tra diện tích bằng 20, rồi truyền `Square` vào. Vì sao vỡ? Thiết kế lại.
+2. Đếm số phần tử từng được thêm vào list bằng cách kế thừa `List<T>` (để ý `Add` không phải `virtual`). Làm lại bằng composition: bọc một `List<T>` bên trong.
+
+**Câu hỏi:** Khi nào chọn interface, khi nào chọn abstract class? Quan hệ "is-a" có đủ để quyết định dùng kế thừa không?
+
+## E. Vòng đời object
+**Nội dung:** GC ở mức ý tưởng (reachability, generation 0/1/2, large object heap); GC chỉ quản lý bộ nhớ managed; `IDisposable` + `using` cho tài nguyên (file, connection); finalizer và vì sao hiếm khi tự viết; memory leak trong code managed.
+
+**Lab**
+1. Class `LogFileWriter : IDisposable` in log khi tạo và khi `Dispose`; dùng với `using` declaration và `using` block, quan sát thứ tự.
+2. Quên `using` rồi mở lại cùng file để ghi — chuyện gì xảy ra?
+
+**Câu hỏi:** GC có tự đóng file/connection cho bạn không? Một `static List<T>` cứ thêm phần tử mãi thì sao?
+
+## Kiểm tra nhanh cuối ngày
+Claude ra 6–8 câu xoay quanh 5 khối trên, làm không tra cứu.
+
+**Deliverable:** các file lab, ghi chú trả lời câu hỏi của từng khối.
+
+---
+
+# Ngày 2 — Syntax C# & Unit test
+
+**Thời gian: ≈ 6h15**
+
+| Hoạt động | Thời gian |
+|---|---|
+| Đọc: property, constructor, exception, collections, null | 1h |
+| Bài 1 — Product | 1h |
+| Bài 2 — Cart | 1h15 |
+| Bài 3 — Discount | 1h |
+| Bài 4 — Solution & unit test đầu tiên | 1h30 |
+| Kiểm tra nhanh cuối ngày, ghi chú | 30' |
+
+## Mục tiêu
+- Viết class tự bảo vệ dữ liệu theo cách của C#: constructor, property `{ get; private set; }`, validate + exception.
+- Dùng `List<T>`, `Dictionary<TKey, TValue>` đúng cách; xử lý null với `?`, `??`, `?.`.
+- Áp dụng đa hình và composition vào bài toán domain.
+- Tạo solution và viết unit test xUnit — chuẩn bị cho Ngày 3–7.
+
+## Phần đọc
+Microsoft Learn — tìm theo tên trang: *Properties*, *Constructors*, *Exceptions and Exception Handling*, *Collections*, *Nullable value types*, *Nullable reference types* (phần đầu), *Unit testing C# with xUnit*.
+
+Bài 1–3 viết bằng file-based app (`dotnet run`); Bài 4 chuyển code vào solution.
 
 ## Bài 1. Product
 Mở rộng từ câu 8 của bài kiểm tra đầu vào.
@@ -113,43 +190,7 @@ Yêu cầu:
 
 **Giải thích:** Vì sao không public thẳng `Dictionary`? Indexer `dict[key]` khác `TryGetValue` thế nào? `?.` và `??` khác nhau ra sao?
 
-**Deliverable:** `lab.cs`, file chứa `Product`, `CartItem`, `Cart`, ghi chú trả lời các câu hỏi.
-
----
-
-# Ngày 2 — Nền tảng 2: Kế thừa, Đa hình, Interface & Unit test
-
-**Thời gian: ≈ 6h**
-
-| Hoạt động | Thời gian |
-|---|---|
-| Đọc: kế thừa, `virtual`/`override`/`abstract` + Lab | 1h |
-| Đọc: interface, abstract class, composition | 45' |
-| Bài 1 — Discount | 1h30 |
-| Bài 2 — Solution & unit test đầu tiên | 1h45 |
-| Kiểm tra nhanh cuối ngày | 30' |
-| Ghi chú | 30' |
-
-## Mục tiêu
-- Hiểu kế thừa, `virtual`/`override`/`abstract`; phân biệt override với `new` (hide).
-- Phân biệt interface và abstract class; biết khi nào chọn cái nào.
-- Dùng đa hình và composition để thêm hành vi mới mà không sửa class đang dùng nó.
-- Tạo solution và viết unit test xUnit — chuẩn bị cho Ngày 3–7.
-
-## Phần đọc
-Microsoft Learn — tìm theo tên trang:
-- *Inheritance*, *Polymorphism*, *Knowing When to Use Override and New Keywords*.
-- *Interfaces*, *Abstract and Sealed Classes and Class Members*.
-- *Unit testing C# with xUnit*.
-
-## Lab — Đa hình
-1. Chép câu 6 của bài kiểm tra đầu vào, chạy. Đổi `new` thành `override` (thêm `virtual` ở lớp cha), chạy lại, giải thích.
-2. Đổi `Animal` thành `abstract class` với `abstract string Speak();`. Thử `new Animal()` và thử tạo lớp `Cat` không override `Speak` — compiler báo gì?
-3. Tạo `List<Animal>` chứa nhiều loại, duyệt và gọi `Speak()`.
-
-**Câu hỏi:** Method nào được chọn lúc compile, method nào lúc runtime? Vì sao `new` hầu như không dùng trong code thật?
-
-## Bài 1. Discount — đa hình & composition
+## Bài 3. Discount — đa hình & composition
 **Bối cảnh:** Giỏ hàng cần áp dụng nhiều kiểu giảm giá. Thêm kiểu giảm giá mới không được sửa `Cart`.
 
 Yêu cầu:
@@ -165,7 +206,7 @@ Yêu cầu:
 2. Interface hay abstract class hợp hơn cho Discount? Dùng cả hai cùng lúc được không?
 3. Trong bài này, đâu là composition ("có một"), đâu là kế thừa ("là một")?
 
-## Bài 2. Solution & unit test đầu tiên
+## Bài 4. Solution & unit test đầu tiên
 1. Tạo solution theo mục *5. Gợi ý cấu trúc solution* (có sẵn lệnh).
 2. Chuyển `Product` vào `Commerce.Domain/Catalog`, `Cart`/`CartItem` vào `Commerce.Domain/Ordering`, discount vào `Commerce.Domain/Pricing`.
 3. Viết tests: happy path, dữ liệu sai (`Assert.Throws<...>`), `[Theory]` + `[InlineData]` cho nhiều mức giảm giá.
@@ -176,7 +217,7 @@ Yêu cầu:
 ## Kiểm tra nhanh cuối ngày
 Claude ra 6–8 câu kiểu bài kiểm tra đầu vào, làm không tra cứu. Còn hổng mảng nào → dành buổi sáng Ngày 3 vá trước khi vào sách.
 
-**Deliverable:** Discount (2 phiên bản), solution có tests chạy xanh, ghi chú so sánh interface và abstract class.
+**Deliverable:** `Product`, `Cart`, Discount (2 phiên bản), solution có tests chạy xanh, ghi chú so sánh interface và abstract class.
 
 ---
 
@@ -231,7 +272,7 @@ Yêu cầu:
 **Kiến thức cần vận dụng:** generic type/constraints, `IEnumerable<T>` hoặc `IReadOnlyCollection<T>`, nullable return/TryGet. Giải thích repository in-memory khác repository database thế nào.
 
 ### Bài 2. Product Query Engine
-Mở rộng `Product` từ Ngày 1 thành gồm `Id`, `Name`, `Category`, `Price`, `StockQuantity`, `IsActive`.
+Mở rộng `Product` từ Ngày 2 thành gồm `Id`, `Name`, `Category`, `Price`, `StockQuantity`, `IsActive`.
 
 Implement:
 1. Lọc theo category và khoảng giá.
@@ -617,6 +658,10 @@ Không bắt buộc dùng tất cả. Hãy bắt đầu đơn giản, sau đó c
 
 ## Nền tảng
 - [ ] Giải thích được value type và reference type khi gán và khi truyền tham số.
+- [ ] Giải thích được boxing/unboxing: khi nào xảy ra, tốn gì, vì sao generics tránh được.
+- [ ] Viết đúng `Equals`/`GetHashCode`; phân biệt identity với equality.
+- [ ] Giải thích static dispatch và dynamic dispatch; nguy cơ gọi virtual method trong constructor.
+- [ ] Biết GC làm gì và không làm gì; dùng `IDisposable`/`using` đúng chỗ.
 - [ ] Viết class tự bảo vệ dữ liệu bằng constructor, private setter và exception.
 - [ ] Dùng `Dictionary` an toàn (`TryGetValue`); xử lý null bằng `?.`, `??`.
 - [ ] Phân biệt `override` với `new`; interface với abstract class.

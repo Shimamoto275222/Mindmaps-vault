@@ -1,0 +1,26 @@
+# OOP — học chuyên sâu theo hỏi–đáp
+
+Ngày 1 của `C#/Plan/csharp_in_depth_7_day_practice_plan.md`. Danh sách mục và tiến độ (checkbox): `Plan/oop_learning_plan.md`.
+
+## Người học
+
+- Đã khá chắc OOP, muốn đi sâu vào cơ chế runtime. Không giảng lại phần cơ bản.
+- Đã chắc: static và instance, class là reference type, thứ tự bắt `catch`.
+- Còn hổng, cần kiểm tra lại trong lab: truyền tham số (sửa object và gán lại reference), copy struct,
+  `override` và `new`, interface và abstract class, `Dictionary` và nullable (`??` trên `int`).
+
+## Vòng hỏi–đáp (thay cho mục "Cách học" trong plan)
+
+1. Claude hỏi một câu: đoán output hoặc "vì sao…". Ví dụ viết bằng C#; Java khác thì so sánh luôn.
+2. Tôi trả lời theo hiểu biết, không tra cứu.
+3. Claude chữa, giải thích, rồi **DỪNG** chờ tôi hỏi thêm. KHÔNG ra câu tiếp trong cùng tin nhắn.
+4. Tôi OK đi tiếp → Claude **ghi kiến thức vừa học vào file note trước**, sau đó mới ra câu tiếp.
+5. Hết mục: tôi tự tóm tắt 2–3 câu → tick ✅ trong plan. Hết khối: làm lab tương ứng trong plan C#.
+
+Chế độ tutor: gợi ý trước, lời giải sau. Không làm lab hộ trừ khi tôi bảo.
+
+## Ghi chú — `Knowledge/`
+
+- Mỗi khối một file: `0_Nen_mong_OOP.md`, `A_Type_system_bo_nho.md`, `B_Equality_immutability.md`…
+- Mỗi mục mở đầu bằng **đoạn code ví dụ** đã hỏi + bảng **Câu hỏi → Đáp** ngắn, rồi mới tới phần giải thích (để đọc lại có context).
+- Chỉ ghi ý chính: định nghĩa ngắn, cơ chế, cạm bẫy. Không chép lại hội thoại.
