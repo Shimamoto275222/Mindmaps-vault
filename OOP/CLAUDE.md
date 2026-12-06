@@ -19,8 +19,17 @@ Ngày 1 của `C#/Plan/csharp_in_depth_7_day_practice_plan.md`. Danh sách mục
 
 Chế độ tutor: gợi ý trước, lời giải sau. Không làm lab hộ trừ khi tôi bảo.
 
+## Nhịp học (chốt 06/12, để kịp lịch 7 ngày)
+
+- **Đi sâu** (nhiều vòng hỏi–đáp): A.1–A.4, A.6, B.2, C.1–C.3, C.5, D.1, E.3 — chỗ còn hổng + nền cho các ngày sau.
+- **Đi nhanh** (còn lại): 1 câu hỏi; trả lời đúng → note ngắn, sang mục kế. Sai/mơ hồ mới đào thêm.
+- Chủ đề lan ra ngoài (vùng nhớ OS, IL chi tiết…): ghi lại, gom cuối khối, chỉ đào khi tôi muốn.
+
 ## Ghi chú — `Knowledge/`
 
-- Mỗi khối một file: `0_Nen_mong_OOP.md`, `A_Type_system_bo_nho.md`, `B_Equality_immutability.md`…
+- **Mỗi mục một file**, mỗi khối một thư mục: `0_Nen_mong_OOP/0.1_Class_va_object.md`, `A_Type_system_bo_nho/A.1_….md`…
+  Tên không dấu, nối bằng `_`. Đầu file: `# <mã mục> <tên>` rồi dòng `Liên quan: [[oop_learning_plan]] · Trước: [[…]] · Sau: [[…]]`.
 - Mỗi mục mở đầu bằng **đoạn code ví dụ** đã hỏi + bảng **Câu hỏi → Đáp** ngắn, rồi mới tới phần giải thích (để đọc lại có context).
 - Chỉ ghi ý chính: định nghĩa ngắn, cơ chế, cạm bẫy. Không chép lại hội thoại.
+- Kiến thức lan ra mà tôi muốn giữ → **file con** `<mã mục>.<n>_…` (vd `A.1.1_…`, `A.6.1_…`), dòng `Liên quan` ghi `Tách từ: [[…]]`;
+  thêm dòng con thụt vào dưới mục đó trong plan.

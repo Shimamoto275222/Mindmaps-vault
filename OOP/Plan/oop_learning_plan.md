@@ -32,16 +32,18 @@ Trả lời đúng ngay từ câu đầu thì đi nhanh qua mục đó. Hết m�
 ## 0. Nền móng OOP (ôn nhanh)
 - [x] **0.0 Từ code C# tới lúc chạy** — compiler, IL, metadata, CLR, JIT; so sánh với JVM.
 - [x] **0.1 Class và object** — state và behavior; instance member và static member.
-- [ ] **0.2 Bốn trụ cột** — encapsulation, inheritance, polymorphism, abstraction: mỗi cái giải quyết vấn đề gì.
-- [ ] **0.3 Access modifier** — `public`, `private`, `protected`, `internal`, `protected internal`, `private protected`.
+- [x] **0.2 Bốn trụ cột** — encapsulation, inheritance, polymorphism, abstraction: mỗi cái giải quyết vấn đề gì.
+- [x] **0.3 Access modifier** — `public`, `private`, `protected`, `internal`, `protected internal`, `private protected`.
 
 ## A. Type system & bộ nhớ
-- [ ] **A.1 Value type và reference type** — biến thực sự chứa gì; phép gán copy cái gì.
-- [ ] **A.2 Stack và heap** — dữ liệu nằm ở đâu; "value type nằm trên stack" đúng tới đâu.
-- [ ] **A.3 Truyền tham số** — by value, `ref`, `out`, `in`; vì sao nói "Java luôn truyền by value".
-- [ ] **A.4 Boxing/unboxing** — khi nào xảy ra (kể cả ngầm), tốn gì, unbox sai kiểu thì sao.
-- [ ] **A.5 Boxing và generics** — vì sao `List<int>` không box; reified generics (C#) và type erasure (Java).
-- [ ] **A.6 Struct mutable** — cạm bẫy khi copy và khi đi qua interface.
+- [x] **A.1 Value type và reference type** — biến thực sự chứa gì; phép gán copy cái gì.
+  - [x] **A.1.1 Quy tắc copy** — gán `=`, truyền tham số, `return`: cùng một quy tắc copy nội dung ô nhớ.
+- [x] **A.2 Stack và heap** — dữ liệu nằm ở đâu; "value type nằm trên stack" đúng tới đâu.
+- [x] **A.3 Truyền tham số** — by value, `ref`, `out`, `in`; vì sao nói "Java luôn truyền by value".
+- [x] **A.4 Boxing/unboxing** — khi nào xảy ra (kể cả ngầm), tốn gì, unbox sai kiểu thì sao.
+- [x] **A.5 Boxing và generics** — vì sao `List<int>` không box; reified generics (C#) và type erasure (Java).
+- [x] **A.6 Struct mutable** — cạm bẫy khi copy và khi đi qua interface.
+  - [x] **A.6.1 Mảng và `List<T>`** — `arr[i]` là biến, `list[i]` là lời gọi indexer; `List<T>` tăng kích thước thế nào.
 
 ## B. Equality & immutability
 - [ ] **B.1 Identity và equality** — `ReferenceEquals`, `==`, `Equals`; cạm bẫy `Integer` cache và `==` trong Java.
@@ -56,7 +58,7 @@ Trả lời đúng ngay từ câu đầu thì đi nhanh qua mục đó. Hết m�
 - [ ] **C.3 Overloading và overriding** — cái nào chọn lúc compile, cái nào lúc runtime.
 - [ ] **C.4 Thứ tự khởi tạo** — field initializer, constructor lớp cha/lớp con, static constructor.
 - [ ] **C.5 Gọi virtual method trong constructor** — vì sao nguy hiểm.
-- [ ] **C.6 Ép kiểu** — upcast, downcast, `is`, `as`, `is T t`, `InvalidCastException`.
+- [ ] **C.6 Ép kiểu** — kiểu số: ngầm định/tường minh, `checked`, tràn số; unboxing; reference: upcast, downcast, `is`, `as`, `is T t`, `InvalidCastException`.
 
 ## D. Abstraction & thiết kế
 - [ ] **D.1 Interface và abstract class** — khác nhau ở đâu; default interface methods; khi nào chọn cái nào.
