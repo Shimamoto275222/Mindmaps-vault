@@ -123,14 +123,14 @@ if (int.TryParse("42", out var n))          // mẫu TryXxx
 ### `in` — by reference nhưng chỉ đọc
 - Method **không gán được**. Mục đích: truyền **struct lớn** mà không copy (struct to → copy tốn kém).
 ```csharp
-readonly struct Snapshot { /* … 64 byte … */ }
-
 double Score(in Snapshot s)    // truyền địa chỉ 8 byte thay vì copy 64 byte
 {
     // s = default;            // ❌ chỉ đọc
     return 0;
 }
 Score(snap);                   // chữ "in" ở chỗ gọi có thể bỏ
+
+readonly struct Snapshot { /* … 64 byte … */ }
 ```
 - Với reference type gần như vô dụng (copy địa chỉ 8 byte vốn rẻ).
 - ⭐ Bẫy: struct **không** `readonly` → gọi method trên tham số `in` thì compiler âm thầm tạo **bản copy phòng thủ**

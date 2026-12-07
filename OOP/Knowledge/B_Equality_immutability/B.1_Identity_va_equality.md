@@ -8,6 +8,16 @@ Liên quan: [[oop_learning_plan]] · Trước: [[A.6_Struct_mutable]] · Sau: [[
 > thì `==` ra `False` còn `Equals` ra `True`. Java không cho overload operator → `==` trên object **luôn** so reference, so giá trị phải `.equals()`.
 
 ```csharp
+var m1 = new Money(10);
+var m2 = new Money(10);
+object o1 = m1, o2 = m2;
+
+Console.WriteLine(m1 == m2);                   // (1) True
+Console.WriteLine(m1.Equals(m2));              // (2) True
+Console.WriteLine(ReferenceEquals(m1, m2));    // (3) False
+Console.WriteLine(o1 == o2);                   // (4) False
+Console.WriteLine(o1.Equals(o2));              // (5) True
+
 class Money
 {
     public decimal Amount;
@@ -19,16 +29,6 @@ class Money
     public static bool operator ==(Money? a, Money? b) => a?.Amount == b?.Amount;
     public static bool operator !=(Money? a, Money? b) => !(a == b);
 }
-
-var m1 = new Money(10);
-var m2 = new Money(10);
-object o1 = m1, o2 = m2;
-
-Console.WriteLine(m1 == m2);                   // (1) True
-Console.WriteLine(m1.Equals(m2));              // (2) True
-Console.WriteLine(ReferenceEquals(m1, m2));    // (3) False
-Console.WriteLine(o1 == o2);                   // (4) False
-Console.WriteLine(o1.Equals(o2));              // (5) True
 ```
 
 | Câu hỏi | Đáp |

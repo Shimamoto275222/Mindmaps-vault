@@ -9,18 +9,6 @@ Liên quan: [[oop_learning_plan]] · Trước: [[A.5_Boxing_va_generics]] · Sau
 > **giá trị mới** (như `DateTime.AddDays`) — dữ liệu immutable thì copy hay chia sẻ như nhau ⇒ **không viết struct mutable**.
 
 ```csharp
-struct Counter
-{
-    public int Value;
-    public void Increment() => Value++;
-}
-
-class Holder
-{
-    public Counter Field;                    // field
-    public Counter Prop { get; set; }        // property
-}
-
 var h = new Holder();
 h.Field.Increment();                                      // (1)
 h.Prop.Increment();                                       // (2)
@@ -35,9 +23,32 @@ arr[0].Increment();                                       // (4)
 Console.WriteLine(arr[0].Value);                          // (C) 1
 
 list[0].Value = 5;                                        // (5) ❌ CS1612
+
+struct Counter
+{
+    public int Value;
+    public void Increment() => Value++;
+}
+
+class Holder
+{
+    public Counter Field;                    // field
+    public Counter Prop { get; set; }        // property
+}
 ```
 ```csharp
 // Vòng 2: struct đi qua interface
+var c = new Counter();
+ICounter i = c;                                   // (6) box
+i.Increment();
+i.Increment();
+c.Increment();
+Console.WriteLine($"{c.Value} {i.Value}");        // (D) 1 2
+
+ICounter j = i;                                   // (7) copy địa chỉ hộp
+j.Increment();
+Console.WriteLine($"{i.Value} {j.Value}");        // (E) 3 3
+
 interface ICounter
 {
     int Value { get; }
@@ -49,30 +60,19 @@ struct Counter : ICounter
     public int Value { get; private set; }
     public void Increment() => Value++;
 }
-
-var c = new Counter();
-ICounter i = c;                                   // (6) box
-i.Increment();
-i.Increment();
-c.Increment();
-Console.WriteLine($"{c.Value} {i.Value}");        // (D) 1 2
-
-ICounter j = i;                                   // (7) copy địa chỉ hộp
-j.Increment();
-Console.WriteLine($"{i.Value} {j.Value}");        // (E) 3 3
 ```
 ```csharp
 // Vòng 3: field readonly (Counter của vòng 1)
+var h = new Holder();
+h.Bump();
+h.Bump();
+Console.WriteLine(h.RO.Value);                    // (F) 0
+
 class Holder
 {
     public readonly Counter RO;
     public void Bump() => RO.Increment();         // (8) compile ✅
 }
-
-var h = new Holder();
-h.Bump();
-h.Bump();
-Console.WriteLine(h.RO.Value);                    // (F) 0
 ```
 
 | Câu hỏi | Đáp |
@@ -210,16 +210,16 @@ call     Counter::Increment()
 
 ## Câu 5: `readonly struct` — struct immutable
 ```csharp
+c       = c.Increment();                                   // thay đổi = GÁN LẠI, như DateTime
+list[0] = list[0].Increment();
+h.Prop  = h.Prop.Increment();
+
 readonly struct Counter                                    // C# 7.2
 {
     public int Value { get; }
     public Counter(int value) => Value = value;
     public Counter Increment() => new Counter(Value + 1);  // không sửa this — trả Counter MỚI
 }
-
-c       = c.Increment();                                   // thay đổi = GÁN LẠI, như DateTime
-list[0] = list[0].Increment();
-h.Prop  = h.Prop.Increment();
 ```
 - `readonly struct` → compiler **bắt buộc** mọi field `readonly`; method nào sửa `this` → **lỗi compile**.
 

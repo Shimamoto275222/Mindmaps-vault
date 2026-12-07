@@ -9,15 +9,6 @@ Liên quan: [[oop_learning_plan]] · Trước: [[0.3_Access_modifier]] · Sau: [
 > biến kia thấy, còn **gán lại** một biến thì không ảnh hưởng biến kia.
 
 ```csharp
-struct PointS { public int X; }
-class  PointC { public int X; }
-
-struct Order                       // struct có field kiểu reference
-{
-    public int Id;
-    public List<string> Items;
-}
-
 var s1 = new PointS { X = 1 };
 var s2 = s1;
 s2.X = 99;
@@ -34,6 +25,15 @@ o2.Items = new List<string> { "C" };
 
 Console.WriteLine($"{s1.X} {c1.X}");                          // 1 99
 Console.WriteLine($"{o1.Id} {string.Join(",", o1.Items)}");   // 1 A,B
+
+struct PointS { public int X; }
+class  PointC { public int X; }
+
+struct Order                       // struct có field kiểu reference
+{
+    public int Id;
+    public List<string> Items;
+}
 ```
 
 | Câu hỏi | Đáp |

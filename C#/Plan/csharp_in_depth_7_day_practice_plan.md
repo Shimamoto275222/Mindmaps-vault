@@ -164,6 +164,13 @@ Microsoft Learn — tìm theo tên trang: *Properties*, *Constructors*, *Excepti
 
 Bài 1–3 viết bằng file-based app (`dotnet run`); Bài 4 chuyển code vào solution.
 
+**API gom từ Ngày 1** — chưa biết lúc hỏi–đáp OOP, luyện trong các bài dưới:
+- `IReadOnlyList<T>` / `IReadOnlyCollection<T>` chỉ giấu method lúc compile: trả thẳng `List` nội bộ thì ép kiểu về là sửa được (B.4) → Bài 2 yêu cầu 7.
+- `List<T>.AsReadOnly()` → `ReadOnlyCollection<T>`; `ImmutableArray<T>` / `ToImmutableArray()` (`System.Collections.Immutable`).
+
+**Lab hoãn từ Ngày 1** — làm gộp ở đây, trước Bài 1:
+- Lab khối B (`Money`: `==`/`Equals`, `HashSet`, `GetHashCode` sai, `record`) — xem *Ngày 1 › B. Equality & immutability*.
+
 ## Bài 1. Product
 Mở rộng từ câu 8 của bài kiểm tra đầu vào.
 

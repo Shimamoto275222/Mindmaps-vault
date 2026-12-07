@@ -11,6 +11,12 @@ Liên quan: [[oop_learning_plan]] · Trước: [[B.1_Identity_va_equality]] · S
 > (đúng) nhưng **box** mỗi lần gọi và có thể dùng reflection (chậm) → struct làm key: `IEquatable<T>` + override `GetHashCode`.
 
 ```csharp
+var list = new List<Money> { new Money(10) };
+Console.WriteLine(list.Contains(new Money(10)));   // (1) True
+
+var set = new HashSet<Money> { new Money(10) };
+Console.WriteLine(set.Contains(new Money(10)));    // (2) False (gần như luôn)
+
 class Money
 {
     public decimal Amount;
@@ -19,12 +25,6 @@ class Money
     public override bool Equals(object? obj) => obj is Money m && m.Amount == Amount;
     // không override GetHashCode → CS0659
 }
-
-var list = new List<Money> { new Money(10) };
-Console.WriteLine(list.Contains(new Money(10)));   // (1) True
-
-var set = new HashSet<Money> { new Money(10) };
-Console.WriteLine(set.Contains(new Money(10)));    // (2) False (gần như luôn)
 ```
 ```csharp
 // Vòng 2: Money override ĐỦ Equals + GetHashCode (=> Amount.GetHashCode()), rồi sửa khi đang trong set
@@ -40,14 +40,14 @@ Console.WriteLine(set.Count);                     // (6) 1
 ```
 ```csharp
 // Vòng 3: struct làm key, không override gì
+var pset = new HashSet<Point> { new Point(1, 2) };
+Console.WriteLine(pset.Contains(new Point(1, 2)));   // (7) True — nhưng box tới 3 lần mỗi lần gọi
+
 struct Point
 {
     public int X, Y;
     public Point(int x, int y) { X = x; Y = y; }
 }
-
-var pset = new HashSet<Point> { new Point(1, 2) };
-Console.WriteLine(pset.Contains(new Point(1, 2)));   // (7) True — nhưng box tới 3 lần mỗi lần gọi
 ```
 
 | Câu hỏi | Đáp |
@@ -186,9 +186,6 @@ Byte của field reference = **địa chỉ** → so byte thì `string` bị so 
 | struct lồng không override | `ValueType.Equals` | đệ quy |
 
 ```csharp
-class Tag { public string Name = "x"; }      // không override Equals
-struct Item { public int Id; public string Name; public Tag Tag; }
-
 var t = new Tag();
 var a = new Item { Id = 1, Name = "abc", Tag = t };
 var b = new Item { Id = 1, Name = new string("abc".ToCharArray()), Tag = t };   // Name: object khác, cùng nội dung
@@ -196,6 +193,9 @@ var c = new Item { Id = 1, Name = "abc", Tag = new Tag() };                     
 
 a.Equals(b);   // True  — String.Equals so nội dung
 a.Equals(c);   // False — Object.Equals so identity
+
+class Tag { public string Name = "x"; }      // không override Equals
+struct Item { public int Id; public string Name; public Tag Tag; }
 ```
 - Có **một** field reference → **cả struct** đi đường reflection (field `int` cũng bị box qua `GetValue`).
 - Đường so byte cũng tắt khi có field `double`/`float`: `0.0 == -0.0` nhưng khác byte.

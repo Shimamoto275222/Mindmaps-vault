@@ -7,17 +7,17 @@ Liên quan: [[oop_learning_plan]] · Tách từ: [[A.6_Struct_mutable]] · Nền
 > Phần tử của cả hai đều nằm trên heap — khác nhau ở chỗ **biến** hay **lời gọi method**, không phải stack hay heap.
 
 ```csharp
-struct Counter
-{
-    public int Value;
-    public void Increment() => Value++;
-}
-
 var arr = new Counter[1];
 arr[0].Increment();               // sửa thật → arr[0].Value = 1
 
 var list = new List<Counter> { new Counter() };
 list[0].Increment();              // sửa bản copy → list[0].Value = 0
+
+struct Counter
+{
+    public int Value;
+    public void Increment() => Value++;
+}
 ```
 
 | Câu hỏi | Đáp |

@@ -49,8 +49,8 @@ Trả lời đúng ngay từ câu đầu thì đi nhanh qua mục đó. Hết m�
 - [x] **B.1 Identity và equality** — `ReferenceEquals`, `==`, `Equals`; cạm bẫy `Integer` cache và `==` trong Java.
 - [x] **B.2 Hợp đồng `Equals`/`GetHashCode`** — ảnh hưởng tới `Dictionary`, `HashSet`.
 - [x] **B.3 `string`** — reference type nhưng so sánh theo giá trị; immutable; interning.
-- [ ] **B.4 Immutability** — lợi ích, defensive copy, object mutable làm key.
-- [ ] **B.5 `record`** — value equality có sẵn; so sánh với `record` của Java.
+- [x] **B.4 Immutability** — lợi ích, defensive copy, object mutable làm key.
+- [x] **B.5 `record`** — value equality có sẵn; so sánh với `record` của Java.
 
 ## C. Dispatch & kế thừa
 - [ ] **C.1 Static dispatch và dynamic dispatch** — vtable ở mức ý tưởng.

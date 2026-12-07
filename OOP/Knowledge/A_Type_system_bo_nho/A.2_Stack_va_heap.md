@@ -8,14 +8,6 @@ Liên quan: [[oop_learning_plan]] · Trước: [[A.1_Value_type_va_reference_typ
 > field của object, phần tử mảng → heap cùng object; biến cục bộ bị lambda capture phải sống lâu hơn method → cũng dời lên heap (closure).
 
 ```csharp
-struct PointS { public int X; public int Y; }
-
-class Order
-{
-    public int Id;              // (1)
-    public PointS Location;     // (2) struct làm field của class
-}
-
 void Process()
 {
     int count = 5;                        // (3)
@@ -23,6 +15,14 @@ void Process()
     Order order = new Order();            // (5) biến order, và object Order
     PointS[] points = new PointS[10];     // (6) biến points, và 10 phần tử PointS
     Func<int> getCount = () => count;     // (7) lambda dùng count
+}
+
+struct PointS { public int X; public int Y; }
+
+class Order
+{
+    public int Id;              // (1)
+    public PointS Location;     // (2) struct làm field của class
 }
 ```
 
@@ -86,17 +86,17 @@ Nếu `count` vẫn ở stack: `Process` return → frame bị bỏ → gọi `g
 
 ```csharp
 // Compiler sinh ra (ý tưởng; tên thật dạng <>c__DisplayClass0_0)
-sealed class Closure
-{
-    public int count;                    // count giờ là FIELD của object
-    public int Lambda() => count;
-}
-
 void Process()
 {
     var closure = new Closure();         // object trên heap
     closure.count = 5;                   // mọi chỗ dùng count → closure.count
     Func<int> getCount = closure.Lambda; // delegate giữ reference tới closure
+}
+
+sealed class Closure
+{
+    public int count;                    // count giờ là FIELD của object
+    public int Lambda() => count;
 }
 ```
 
