@@ -1,6 +1,6 @@
 # OOP chuyên sâu — Kế hoạch học theo hỏi–đáp
 
-**Mục tiêu:** Củng cố OOP và các cơ chế runtime chung của các ngôn ngữ OOP có GC (C#, Java…): dữ liệu nằm ở đâu, method nào được gọi và vì sao, object sinh ra và mất đi thế nào. Ví dụ viết bằng C#; khi Java khác thì so sánh luôn.
+**Mục tiêu:** Củng cố OOP và các cơ chế runtime chung của các ngôn ngữ OOP có GC (C#, Java…): dữ liệu nằm ở đâu, method nào được gọi và vì sao, object sinh ra và mất đi thế nào. Tập trung C#; Java chỉ nhắc một dòng khi khác ở điểm quan trọng.
 
 Thuộc **Ngày 1** của [[csharp_in_depth_7_day_practice_plan]]. Lab của từng khối nằm trong plan đó.
 
@@ -46,9 +46,9 @@ Trả lời đúng ngay từ câu đầu thì đi nhanh qua mục đó. Hết m�
   - [x] **A.6.1 Mảng và `List<T>`** — `arr[i]` là biến, `list[i]` là lời gọi indexer; `List<T>` tăng kích thước thế nào.
 
 ## B. Equality & immutability
-- [ ] **B.1 Identity và equality** — `ReferenceEquals`, `==`, `Equals`; cạm bẫy `Integer` cache và `==` trong Java.
-- [ ] **B.2 Hợp đồng `Equals`/`GetHashCode`** — ảnh hưởng tới `Dictionary`, `HashSet`.
-- [ ] **B.3 `string`** — reference type nhưng so sánh theo giá trị; immutable; interning.
+- [x] **B.1 Identity và equality** — `ReferenceEquals`, `==`, `Equals`; cạm bẫy `Integer` cache và `==` trong Java.
+- [x] **B.2 Hợp đồng `Equals`/`GetHashCode`** — ảnh hưởng tới `Dictionary`, `HashSet`.
+- [x] **B.3 `string`** — reference type nhưng so sánh theo giá trị; immutable; interning.
 - [ ] **B.4 Immutability** — lợi ích, defensive copy, object mutable làm key.
 - [ ] **B.5 `record`** — value equality có sẵn; so sánh với `record` của Java.
 

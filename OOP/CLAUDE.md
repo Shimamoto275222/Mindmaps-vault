@@ -8,10 +8,13 @@ Ngày 1 của `C#/Plan/csharp_in_depth_7_day_practice_plan.md`. Danh sách mục
 - Đã chắc: static và instance, class là reference type, thứ tự bắt `catch`.
 - Còn hổng, cần kiểm tra lại trong lab: truyền tham số (sửa object và gán lại reference), copy struct,
   `override` và `new`, interface và abstract class, `Dictionary` và nullable (`??` trên `int`).
+- Ôn đầu khối B (07/12): đã chắc truyền tham số (sửa object / gán lại, `ref`), box rồi unbox struct. Còn quên: biến bị lambda
+  capture dời lên heap (closure — A.2), reified generics và type erasure (A.5) → hỏi lại ở bài kiểm tra cuối ngày.
 
 ## Vòng hỏi–đáp (thay cho mục "Cách học" trong plan)
 
-1. Claude hỏi một câu: đoán output hoặc "vì sao…". Ví dụ viết bằng C#; Java khác thì so sánh luôn.
+1. Claude hỏi một câu: đoán output hoặc "vì sao…". **Chỉ tập trung C#** (chốt 07/12): không hỏi câu Java, không làm bảng /
+   mục so sánh Java; Java khác ở điểm quan trọng thì nhắc tối đa 1 dòng.
 2. Tôi trả lời theo hiểu biết, không tra cứu.
 3. Claude chữa, giải thích, rồi **DỪNG** chờ tôi hỏi thêm. KHÔNG ra câu tiếp trong cùng tin nhắn.
 4. Tôi OK đi tiếp → Claude **ghi kiến thức vừa học vào file note trước**, sau đó mới ra câu tiếp.

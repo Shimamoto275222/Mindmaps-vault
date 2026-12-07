@@ -1,6 +1,6 @@
 # A.6 Struct mutable
 
-Liên quan: [[oop_learning_plan]] · Trước: [[A.5_Boxing_va_generics]] · Chi tiết: [[A.1.1_Quy_tac_copy_gan_tham_so_return]] · [[A.6.1_Mang_va_List]]
+Liên quan: [[oop_learning_plan]] · Trước: [[A.5_Boxing_va_generics]] · Sau: [[B.1_Identity_va_equality]] · Chi tiết: [[A.1.1_Quy_tac_copy_gan_tham_so_return]] · [[A.6.1_Mang_va_List]]
 
 > Struct mutable nguy hiểm vì dễ **sửa nhầm bản copy** mà không ai báo. Method của struct sửa đúng ô mà `this` trỏ tới:
 > **biến** (field, phần tử mảng, biến cục bộ) → sửa thật; **kết quả method** (property, indexer `list[0]`) → bản copy tạm, sửa xong mất
@@ -142,6 +142,8 @@ Gán vào field của bản copy tạm → mất ngay → chắc chắn là bug 
 | `h.Prop.Value = 5` | ❌ CS1612 | getter trả giá trị tạm |
 | `list[0].Value = 5` | ❌ CS1612 | indexer trả giá trị tạm |
 | `list[0].Increment()` | ✅ ⚠️ | compiler không biết method có sửa struct → **bug âm thầm** |
+| `((Counter)o).Value = 5` | ❌ CS0445 | unbox trả **giá trị** tạm, không phải biến — *Cannot modify the result of an unboxing conversion* |
+| `((Counter)o).Increment()` | ✅ ⚠️ | sửa bản copy unbox ra, **hộp không đổi** — muốn sửa trong hộp phải gọi qua **interface** (Câu 3) |
 
 - Vì sao lọt: compiler không biết method nào sửa struct (`Increment` sửa, `ToString` không), và phải cho gọi method trên giá trị tạm
   (không thì `list[0].ToString()` cũng bị cấm) → chỉ bắt được **gán thẳng field**.

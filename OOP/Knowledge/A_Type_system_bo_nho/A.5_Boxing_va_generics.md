@@ -46,6 +46,8 @@ List<string> → MethodTable riêng, mảng string[]    ArrayList<String>  ┴�
 | Value type     | `List<int>` được, **không box**                          | không có `List<int>` → `List<Integer>` → **luôn box**     |
 | Hệ quả khác    | `typeof(T)`, `new T()`, `is List<int>` dùng được         | không `T.class`, không `new T()`, không `instanceof List<String>` |
 
+- Java box ở đâu: compiler **chèn ngầm** — `list.add(5)` → `list.add(Integer.valueOf(5))` · `int x = list.get(0)` →
+  `((Integer) list.get(0)).intValue()`. C# `List<int>`: `T = int` từ IL tới mã máy → không có chỗ nào cần hộp.
 - JIT sinh **mã riêng cho mỗi value type** (`List<int>`, `List<long>`…); mọi reference type (`List<string>`, `List<Order>`)
   **dùng chung một bản mã** (reference nào cũng là địa chỉ 8 byte) — nhưng mỗi kiểu vẫn có MethodTable riêng.
 - Lịch sử: Java 5 (2004) chọn erasure để **bytecode cũ chạy được, không sửa JVM**. C# 2.0 (2005) **sửa CLR** (runtime 2.0) để IL/metadata hiểu generic
