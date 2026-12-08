@@ -14,6 +14,12 @@ Ngày 1 của `C#/Plan/csharp_in_depth_7_day_practice_plan.md`. Danh sách mục
   không khóa object). Đọc code thì hiểu A.1, **vận dụng vào thiết kế** còn yếu → hỏi lại ở bài kiểm tra cuối ngày.
   Lúc tóm tắt vẫn quên vì sao trả `IReadOnlyList<T>` chưa đủ (ép kiểu về `List<T>`) → hỏi lại cuối ngày.
 - B.5 (07/12): chưa biết `record` trước đó (đã dùng trong EShopMicroservices mà không để ý) → đã giải thích từ đầu.
+- C.1 (08/12): đoán `a.Sound()` (virtual, biến khai báo `Animal`, object `Dog`) ra bản của `Animal` — dù B.1 đã gặp `o1.Equals`;
+  chưa nói được chọn method dựa vào gì. Sau khi giải thích MethodTable / slot thì nắm được, tự hỏi thêm parent pointer,
+  `virtual` có bắt buộc override không, override method không virtual, MethodDesc / loader heap → hỏi lại câu kiểu (2), (4) ở bài kiểm tra cuối ngày.
+  Không biết gọi method không virtual trên null thì sao (`callvirt` kiểm tra null). Tóm tắt C.1 còn sai: nói **compiler** dựng
+  MethodTable (đúng: CLR dựng lúc nạp class, compiler chỉ ghi metadata), "tra slot tới class dùng `new`" (đúng: class thật của
+  object; method `new` không vào slot) → hỏi lại ai dựng MethodTable, lúc nào ở bài kiểm tra cuối ngày.
 
 ## Vòng hỏi–đáp (thay cho mục "Cách học" trong plan)
 
@@ -48,3 +54,9 @@ Câu hỏi "sửa thế nào" (chốt 07/12): Ngày 1 hỏi **cơ chế**, khôn
   đứng trước, không thì lỗi CS8803) → copy vào `lab.cs` là chạy được. Trừ code "compiler sinh ra (ý tưởng)".
 - Kiến thức lan ra mà tôi muốn giữ → **file con** `<mã mục>.<n>_…` (vd `A.1.1_…`, `A.6.1_…`), dòng `Liên quan` ghi `Tách từ: [[…]]`;
   thêm dòng con thụt vào dưới mục đó trong plan.
+- **IL không để trong note chính** (chốt 07/12): note chính chỉ giải thích bằng lời + 1 dòng link.
+  **Không giải thích sâu về IL trong note chính** (chốt 08/12): tên lệnh (`call`/`callvirt`, `ceq`, `ldelema`…), cờ metadata
+  (`newslot`…), "compiler ghi gì vào IL" đều để ở file IL. Note chính chỉ nói **hành vi / cơ chế** bằng lời
+  (vd "gọi method trên biến null → NullReferenceException, kể cả method không virtual") + link sang file IL. IL để ở file con
+  `<mã mục>.<n>_IL_…` trong thư mục riêng `Knowledge/IL/` (cùng cấp các thư mục khối), mỗi lệnh một dòng trong bảng `Lệnh | Stack sau lệnh | Ghi chú` (giá trị cụ thể, đỉnh stack bên phải).
+  Quy ước đọc IL: [[0.0.1_Doc_IL_may_stack]]. Plan: dòng con không checkbox, ghi "(đọc thêm)".

@@ -1,6 +1,6 @@
 # A.6.1 Mảng `T[]` và `List<T>`
 
-Liên quan: [[oop_learning_plan]] · Tách từ: [[A.6_Struct_mutable]] · Nền: [[A.2_Stack_va_heap]] (mảng là reference type)
+Liên quan: [[oop_learning_plan]] · Tách từ: [[A.6_Struct_mutable]] · Nền: [[A.2_Stack_va_heap]] (mảng là reference type) · IL: [[A.6.2_IL_bien_va_ban_copy]]
 
 > `T[]` là kiểu **có sẵn trong CLR**, độ dài cố định; `arr[i]` là **biến** — compiler lấy được địa chỉ phần tử.
 > `List<T>` là **class bọc ngoài một `T[]`**, tự cấp phát mảng mới gấp đôi khi đầy; `list[i]` là **lời gọi indexer** → với struct trả bản copy.
@@ -30,7 +30,7 @@ struct Counter
 STACK          HEAP
 arr  [●]────►  Counter[]  [ header | type ptr | Length=1 | [0] Value=1 ]
                                                            ▲
-                                     arr[0] = ĐỊA CHỈ ô này (IL ldelema) → sửa thật
+                                     arr[0] = ĐỊA CHỈ ô này → sửa thật
 
 list [●]────►  List<Counter>  [ header | type ptr | _items ● | _size=1 ]
                                                             │
@@ -59,7 +59,7 @@ public class List<T>
 
 |                         | `T[]`                                                        | `List<T>`                                                     |
 | ----------------------- | ------------------------------------------------------------ | ------------------------------------------------------------- |
-| Bản chất                | kiểu **có sẵn trong CLR**, IL có lệnh riêng (`newarr`, `ldelem`, `ldelema`) | **class bình thường** viết bằng C#, bọc 1 `T[]`  |
+| Bản chất                | kiểu **có sẵn trong CLR**: tạo, đọc, lấy địa chỉ phần tử không qua method | **class bình thường** viết bằng C#, bọc 1 `T[]`  |
 | Độ dài                  | cố định khi tạo                                              | động: `Count` (đang dùng) ≤ `Capacity` (= `_items.Length`)    |
 | `x[0]` là               | **biến** — lấy được địa chỉ                                  | **lời gọi method** — trả bản copy                             |
 | Sửa struct qua `x[0].M()` | ✅ sửa thật                                                | ❌ sửa bản copy                                               |

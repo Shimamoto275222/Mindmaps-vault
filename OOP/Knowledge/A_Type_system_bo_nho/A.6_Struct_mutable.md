@@ -1,6 +1,6 @@
 # A.6 Struct mutable
 
-Liên quan: [[oop_learning_plan]] · Trước: [[A.5_Boxing_va_generics]] · Sau: [[B.1_Identity_va_equality]] · Chi tiết: [[A.1.1_Quy_tac_copy_gan_tham_so_return]] · [[A.6.1_Mang_va_List]]
+Liên quan: [[oop_learning_plan]] · Trước: [[A.5_Boxing_va_generics]] · Sau: [[B.1_Identity_va_equality]] · Chi tiết: [[A.1.1_Quy_tac_copy_gan_tham_so_return]] · [[A.6.1_Mang_va_List]] · IL: [[A.6.2_IL_bien_va_ban_copy]]
 
 > Struct mutable nguy hiểm vì dễ **sửa nhầm bản copy** mà không ai báo. Method của struct sửa đúng ô mà `this` trỏ tới:
 > **biến** (field, phần tử mảng, biến cục bộ) → sửa thật; **kết quả method** (property, indexer `list[0]`) → bản copy tạm, sửa xong mất
@@ -100,22 +100,6 @@ temp.Increment();              // temp.Value = 1
                                // temp bị bỏ, ô thật trong h vẫn 0
 ```
 ```
-// IL
-// (1) h.Field.Increment()
-ldflda   Holder::Field          // ĐỊA CHỈ field trong object
-call     Counter::Increment()
-
-// (2) h.Prop.Increment()
-callvirt Holder::get_Prop()     // trả BẢN COPY
-stloc    temp
-ldloca   temp                   // địa chỉ biến TẠM
-call     Counter::Increment()
-
-// (4) arr[0].Increment()
-ldelema  Counter                // ĐỊA CHỈ phần tử trong mảng
-call     Counter::Increment()
-```
-```
 HEAP: object Holder
 ┌────────────────────────────────┐
 │ Field.Value = 1                │ ◄── (1) Increment nhận ĐỊA CHỈ ô này
@@ -130,6 +114,7 @@ HEAP: object Holder
 - Sửa struct sau property/indexer: đọc–sửa–ghi lại (`var t = list[0]; t.Increment(); list[0] = t;`).
 - Đổi `Counter` thành `class` → (A), (B) thành `1 1`, `1`: getter copy **địa chỉ**, vẫn trỏ object thật.
   Java không có struct → không gặp bẫy này.
+- IL từng lệnh, theo dõi stack: [[A.6.2_IL_bien_va_ban_copy]].
 
 ## Câu 2: CS1612 và bug âm thầm
 `list[0].Value = 5;` → **CS1612**: *Cannot modify the return value of 'List<Counter>.this[int]' because it is not a variable*.
@@ -191,14 +176,7 @@ public void Bump()
     temp.Increment();      // sửa temp
 }                          // temp bị bỏ → RO vẫn 0
 ```
-```
-// IL: ldfld (lấy GIÁ TRỊ = copy) thay vì ldflda (lấy ĐỊA CHỈ)
-ldarg.0
-ldfld    Holder::RO
-stloc    temp
-ldloca   temp
-call     Counter::Increment()
-```
+IL đọc **giá trị** của field (bản copy) thay vì lấy **địa chỉ** field — [[A.6.2_IL_bien_va_ban_copy]].
 
 | Viết | Kết quả |
 | --- | --- |

@@ -1,6 +1,6 @@
 # A.4 Boxing và unboxing
 
-Liên quan: [[oop_learning_plan]] · Trước: [[A.3_Truyen_tham_so]] · Sau: [[A.5_Boxing_va_generics]] · Nền: [[A.1_Value_type_va_reference_type]] · [[0.1_Class_va_object]] (header, type pointer)
+Liên quan: [[oop_learning_plan]] · Trước: [[A.3_Truyen_tham_so]] · Sau: [[A.5_Boxing_va_generics]] · Nền: [[A.1_Value_type_va_reference_type]] · [[0.1_Class_va_object]] (header, type pointer) · IL: [[A.4.1_IL_boxing_unboxing]]
 
 > **Boxing** xảy ra khi value type được đưa vào chỗ có kiểu `object` hoặc interface — kể cả **ngầm** (tham số `object`, `ArrayList.Add`,
 > method chỉ có ở `object` như `GetType`). Runtime tạo một **hộp** trên heap (header + type pointer trỏ tới MethodTable `Int32` có sẵn
@@ -51,7 +51,7 @@ Console.WriteLine(o1.Equals(o2)); // (12) True
 - **Unboxing** — chiều ngược, cast `(int)o`:
   1. Kiểm tra type pointer của hộp có **đúng kiểu** mình xin.
   2. **Copy** giá trị ra.
-- IL có lệnh riêng: `box`, `unbox.any`.
+- IL từng lệnh, theo dõi stack: [[A.4.1_IL_boxing_unboxing]].
 
 ```
 STACK                GC HEAP
@@ -75,7 +75,7 @@ o [ ● ]──────────► ┌ hộp ─────────
 `long c = (long)o;` — hộp chứa `int`:
 - **Compile ✅**: compiler chỉ biết `o` là `object`, biết đâu trong hộp là `long`.
 - **Chạy ❌ `InvalidCastException`**: type pointer là `Int32`, xin `Int64` → không khớp.
-- ⭐ Unboxing chỉ **kiểm tra kiểu + copy byte**, **không chuyển đổi**. Đổi `int` → `long` cần lệnh IL riêng (`conv.i8`),
+- ⭐ Unboxing chỉ **kiểm tra kiểu + copy byte**, **không chuyển đổi**. Đổi `int` → `long` là một bước **chuyển đổi** riêng,
   compiler chỉ sinh khi **lúc compile biết chắc** nguồn là `int` — ở đây không biết.
 
 ```csharp
@@ -88,7 +88,7 @@ Cùng cú pháp, compiler sinh lệnh khác nhau tuỳ **kiểu của `x` lúc c
 
 | `(T)x` khi…                              | Thực chất                                                | Đổi dữ liệu?                        |
 | ---------------------------------------- | -------------------------------------------------------- | ----------------------------------- |
-| số → số (`(int)myLong`)                  | **chuyển đổi số** — IL `conv.i4`                         | ✅ đổi cách biểu diễn               |
+| số → số (`(int)myLong`)                  | **chuyển đổi số**                                        | ✅ đổi cách biểu diễn               |
 | `object` → value type (`(int)o`)         | **unboxing** — kiểm tra kiểu + copy ra                   | ❌ phải **đúng kiểu**               |
 | reference → reference (`(Dog)animal`)    | **ép kiểu reference** — kiểm tra kiểu, giữ nguyên địa chỉ | ❌                                  |
 
@@ -116,22 +116,11 @@ Hỏi: method **được định nghĩa ở đâu**?
 | (9) `n.ToString()` | **`Int32` tự override** | chỉ cần **địa chỉ biến `n`** — `Int32` hiểu dữ liệu của chính nó | ❌ |
 | (10) `n.GetType()` | **chỉ có ở `object`**, không override được | object thật **có type pointer** — `GetType` đọc chính type pointer | ✅ |
 
-```
-// (9): this = địa chỉ biến n, gọi thẳng Int32.ToString
-ldloca.s n
-call     instance string System.Int32::ToString()
-
-// (10): phải tạo hộp trước
-ldloc.0
-box      System.Int32
-call     instance class System.Type System.Object::GetType()
-```
-
 - ⭐ Trong method của struct, **`this` là địa chỉ của biến** (như tham số `ref`, A.3) — không phải object, không cần hộp.
 - ⭐ Quy tắc: method struct **tự định nghĩa / override** → không box · method **chỉ thừa kế từ `object`/`ValueType`** → box
   (`GetType()` luôn vậy; `ToString`/`Equals`/`GetHashCode` nếu struct **không override**).
 - Bẫy struct tự viết: không override `ToString`/`Equals` → mỗi lần gọi đều box; `ValueType.Equals` mặc định còn chậm (B.2).
-- JIT mới có thể biến `n.GetType()` thành hằng `typeof(int)`, không cấp phát — nhưng về ngữ nghĩa / IL vẫn là boxing.
+- JIT mới có thể biến `n.GetType()` thành hằng `typeof(int)`, không cấp phát — nhưng về ngữ nghĩa vẫn là boxing.
 
 ## Mỗi lần box = một hộp mới
 - (11) `False`: `o1`, `o2` là **2 hộp khác nhau**. `==` được chọn **lúc compile** theo kiểu khai báo (`object`) → so **reference**.

@@ -45,7 +45,8 @@ s [●]───────►  "hello world"   ← object mới do +=
 | (6) | `s += …` → `s = string.Concat(s, …)` → object mới, **gán lại** `s`; `a` không đổi (A.3) |
 
 ## Interning
-- Compiler cất literal vào metadata `.dll`; IL `ldstr "hello"` → CLR trả về **cùng một object** từ intern pool.
+- Compiler cất literal vào `.dll`; lúc chạy, mọi chỗ dùng cùng một literal đều được CLR trả về **cùng một object** từ intern pool
+  (IL: [[0.0.1_Doc_IL_may_stack]], ví dụ `"Hi"`).
 - Chuỗi tạo lúc chạy (input, DB, `Concat`, `new string`) **không** tự intern. `string.Intern` thủ công — object trong pool sống
   tới hết process → hiếm khi nên dùng.
 - C# **không cache boxing** → `(object)5 == (object)5` luôn `False` (A.4).

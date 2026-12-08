@@ -1,6 +1,6 @@
 # A.3 Truyền tham số
 
-Liên quan: [[oop_learning_plan]] · Trước: [[A.2_Stack_va_heap]] · Sau: [[A.4_Boxing_unboxing]] · Nền: [[A.1_Value_type_va_reference_type]] (quy tắc `=`)
+Liên quan: [[oop_learning_plan]] · Trước: [[A.2_Stack_va_heap]] · Sau: [[A.4_Boxing_unboxing]] · Nền: [[A.1_Value_type_va_reference_type]] (quy tắc `=`) · IL: [[A.3.1_IL_ref_out_in]]
 
 > Mặc định C# **truyền by value**: tham số là **ô mới chứa bản copy** (value type → copy dữ liệu, reference type → copy địa chỉ)
 > ⇒ bên gọi **thấy khi object bị sửa**, **không thấy khi tham số bị gán lại**. **`ref`** truyền địa chỉ của chính biến → tham số là
@@ -93,7 +93,8 @@ list = new …  → ghi vào CHÍNH Ô numbers2:  numbers2 [ ● ]──► List
 - Biến truyền `ref` phải **đã được gán** trước.
 
 ## `out` và `in` — 2 biến thể của `ref`
-Cả 3 đều truyền **địa chỉ của biến** (tham số là bí danh); trong IL đều là `int32&` (managed pointer). Chỉ khác **luật compiler bắt buộc**.
+Cả 3 đều truyền **địa chỉ của biến** (tham số là bí danh), lúc chạy giống hệt nhau. Chỉ khác **luật compiler bắt buộc**.
+IL từng lệnh, theo dõi stack: [[A.3.1_IL_ref_out_in]].
 
 ```csharp
 void A(ref int n) { }

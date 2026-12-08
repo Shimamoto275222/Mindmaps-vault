@@ -1,6 +1,6 @@
 # B.1 Identity và equality
 
-Liên quan: [[oop_learning_plan]] · Trước: [[A.6_Struct_mutable]] · Sau: [[B.2_Hop_dong_Equals_GetHashCode]] · Nền: [[A.4_Boxing_unboxing]] (`==` trên 2 hộp)
+Liên quan: [[oop_learning_plan]] · Trước: [[A.6_Struct_mutable]] · Sau: [[B.2_Hop_dong_Equals_GetHashCode]] · Nền: [[A.4_Boxing_unboxing]] (`==` trên 2 hộp) · IL: [[B.1.1_IL_equality_va_Object]]
 
 > **Identity** = cùng một object (cùng địa chỉ) · **equality** = hai object được coi là bằng nhau theo nghĩa nghiệp vụ. C# có 3 cách so:
 > `ReferenceEquals` luôn so identity · `Equals` là **virtual** → chọn lúc chạy theo **kiểu thật** · `==` là **static** (`op_Equality`)
@@ -35,8 +35,8 @@ class Money
 | --- | --- |
 | 1. (1)–(5) in gì? | `True` · `True` · `False` · `False` · `True` — (4) khai báo `object` → `==` của `object` so reference; (5) virtual → `Money.Equals` |
 | 2. Java viết lại `Money`, `m1 == m2` in gì? | `false` — Java không overload operator, `==` trên object luôn so reference |
-| 3. `op_Equality` là hàm `Equals` à? | Không — là **tên IL của `operator ==`**, static, độc lập với `Equals` (virtual) |
-| 4. `Money` không kế thừa gì sao override được `Equals`? | Compiler tự ghi `extends System.Object` — mọi class đều có gốc `Object` |
+| 3. `op_Equality` là hàm `Equals` à? | Không — là **tên method compiler đặt cho `operator ==`**, static, độc lập với `Equals` (virtual) |
+| 4. `Money` không kế thừa gì sao override được `Equals`? | Compiler tự cho lớp cha là `System.Object` — mọi class đều có gốc `Object` |
 
 ## `==` chọn lúc compile, `Equals` chọn lúc chạy
 | | `==` | `Equals` |
@@ -47,12 +47,7 @@ class Money
 | (4) `o1 == o2` — khai báo `object` | `==` của `object` → so reference → `False` | |
 | (5) `o1.Equals(o2)` | | theo type pointer → `Money.Equals` → `True` |
 
-```
-// IL
-(1) m1 == m2        →  call      bool Money::op_Equality(Money, Money)   // static, chọn lúc compile
-(4) o1 == o2        →  ceq                                                // object không có op_Equality → so 2 địa chỉ
-(5) o1.Equals(o2)   →  callvirt  bool Object::Equals(object)              // virtual, lúc chạy tới Money.Equals
-```
+IL từng lệnh, theo dõi stack: [[B.1.1_IL_equality_va_Object]].
 
 - ⭐ `==` **không có polymorphism** — biến khai báo `object` thì so reference, dù object thật là `Money`.
 - `ReferenceEquals(a, b)` luôn so identity, không override được. `a is null` cũng không bao giờ gọi `==` đã overload.
@@ -74,7 +69,7 @@ public static bool op_Equality(Money? a, Money? b) => ...;
 | --- | --- | --- |
 | Loại | **static**, 2 tham số, không `this` | **instance virtual**, `this` + 1 tham số |
 | Có từ đâu | chỉ khi class **tự viết** `operator ==` | **mọi** object — thừa kế từ `object` |
-| Mặc định của class | không có → compiler dùng `ceq` (so reference) | `object.Equals` — so reference |
+| Mặc định của class | không có → compiler so 2 địa chỉ (reference) | `object.Equals` — so reference |
 | Gọi | chỉ qua ký hiệu `==` (gọi thẳng `Money.op_Equality(...)` → **CS0571**) | `a.Equals(b)` |
 
 - Tên operator khác: `!=` → `op_Inequality` · `+` → `op_Addition` · ép kiểu ngầm → `op_Implicit`.
@@ -88,16 +83,8 @@ public static bool op_Equality(Money? a, Money? b) => ...;
 - `record` (B.5) sinh sẵn `Equals`, `GetHashCode`, `==`, `!=` khớp nhau.
 
 ## Mọi class ngầm kế thừa `Object`
-```
-.class private auto ansi beforefieldinit Money
-       extends [System.Runtime]System.Object        // ← compiler tự ghi
-{
-  .method public hidebysig virtual instance bool Equals(object obj)   // virtual, không newslot → override slot của Object
-  .method ... instance void .ctor(valuetype System.Decimal amount)
-  {
-    ldarg.0
-    call instance void [System.Runtime]System.Object::.ctor()        // constructor cha luôn chạy trước (C.4)
-```
+- Class không ghi lớp cha → compiler tự ghi lớp cha là `System.Object`; constructor nào cũng gọi constructor của `Object` trước (C.4).
+  IL: [[B.1.1_IL_equality_va_Object]].
 
 | Viết | Lớp cha compiler ghi |
 | --- | --- |

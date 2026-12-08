@@ -1,6 +1,6 @@
 # A.5 Boxing và generics
 
-Liên quan: [[oop_learning_plan]] · Trước: [[A.4_Boxing_unboxing]] · Sau: [[A.6_Struct_mutable]]
+Liên quan: [[oop_learning_plan]] · Trước: [[A.4_Boxing_unboxing]] · Sau: [[A.6_Struct_mutable]] · IL: [[A.5.1_IL_generic_constrained]]
 
 ```csharp
 static bool Bigger<T>(T a, T b) where T : IComparable<T> => a.CompareTo(b) > 0;
@@ -25,8 +25,8 @@ System.out.println(new ArrayList<Integer>().getClass()
 ## (1) Compiler tự suy ra `T`
 - Không viết `<int>` ≠ `T` là `object`: compiler **suy ra `T` từ đối số** (type inference) → `Bigger<int>(5, 3)`.
   Không suy ra được → lỗi **CS0411**, không bao giờ tự chọn `object`.
-- `T = int` → `a`, `b` là `int` thật. `a.CompareTo(b)` trong IL có tiền tố **`constrained.`**:
-  `T` là value type → JIT gọi thẳng `Int32.CompareTo(int)` trên địa chỉ biến, không tạo hộp.
+- `T = int` → `a`, `b` là `int` thật. `a.CompareTo(b)`: JIT biết `T = int` → gọi thẳng `Int32.CompareTo(int)` trên địa chỉ biến,
+  không tạo hộp. IL từng lệnh: [[A.5.1_IL_generic_constrained]].
 
 ## (2) Implement interface vẫn box
 - `Int32` implement `IComparable`, nhưng **biến kiểu interface là reference** → phải trỏ tới object → box `5`. `b` kiểu `object` → box `3`.
@@ -47,8 +47,8 @@ List<string> → MethodTable riêng, mảng string[]    ArrayList<String>  ┴�
 | Hệ quả khác    | `typeof(T)`, `new T()`, `is List<int>` dùng được         | không `T.class`, không `new T()`, không `instanceof List<String>` |
 
 - Java box ở đâu: compiler **chèn ngầm** — `list.add(5)` → `list.add(Integer.valueOf(5))` · `int x = list.get(0)` →
-  `((Integer) list.get(0)).intValue()`. C# `List<int>`: `T = int` từ IL tới mã máy → không có chỗ nào cần hộp.
+  `((Integer) list.get(0)).intValue()`. C# `List<int>`: `T = int` giữ nguyên tới tận mã máy → không có chỗ nào cần hộp.
 - JIT sinh **mã riêng cho mỗi value type** (`List<int>`, `List<long>`…); mọi reference type (`List<string>`, `List<Order>`)
   **dùng chung một bản mã** (reference nào cũng là địa chỉ 8 byte) — nhưng mỗi kiểu vẫn có MethodTable riêng.
-- Lịch sử: Java 5 (2004) chọn erasure để **bytecode cũ chạy được, không sửa JVM**. C# 2.0 (2005) **sửa CLR** (runtime 2.0) để IL/metadata hiểu generic
+- Lịch sử: Java 5 (2004) chọn erasure để **bytecode cũ chạy được, không sửa JVM**. C# 2.0 (2005) **sửa CLR** (runtime 2.0) để runtime hiểu generic
   → .NET có 2 bộ collection: `System.Collections` (`ArrayList`, cũ) và `System.Collections.Generic` (`List<T>`).

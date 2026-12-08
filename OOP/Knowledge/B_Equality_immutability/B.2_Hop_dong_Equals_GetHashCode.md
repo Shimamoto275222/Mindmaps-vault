@@ -225,7 +225,8 @@ readonly struct Point : IEquatable<Point>
     public override int GetHashCode() => HashCode.Combine(X, Y);               // tự override → không box
 }
 ```
-- `EqualityComparer<Point>.Default` thấy `IEquatable<Point>` → gọi thẳng `Equals(Point)` qua `constrained.` (A.5) → **0 box**, không reflection.
+- `EqualityComparer<Point>.Default` thấy `IEquatable<Point>` → gọi thẳng `Equals(Point)` trên địa chỉ struct (cùng cơ chế generic ở A.5)
+  → **0 box**, không reflection. IL: [[A.5.1_IL_generic_constrained]].
 - Ngắn nhất: `readonly record struct Point(int X, int Y);` — compiler sinh hết (B.5).
 - ⭐ Guideline Microsoft: struct dùng để so sánh / làm key → **luôn** override `Equals`/`GetHashCode` + `IEquatable<T>`.
 - Java không có struct tự viết → không có bẫy này.
