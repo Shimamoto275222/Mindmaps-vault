@@ -2,14 +2,14 @@
 
 Liên quan: [[oop_learning_plan]] · Tách từ: [[C.1_Static_dispatch_va_dynamic_dispatch]] · Nền: [[0.0.1_Doc_IL_may_stack]] · [[B.1.1_IL_equality_va_Object]] (`callvirt Object::Equals`)
 
-> C# gọi instance method của class bằng **`callvirt`**, kể cả method **không virtual**, để có bước **kiểm tra `this` khác null**.
-> `call` chỉ dùng khi `this` chắc chắn khác null (gọi trên `this`, trên `new X()`) mà method không virtual, hoặc khi **không được** tra slot (`base.X()`).
-> Có tra slot hay không là do **method** (cờ `virtual` trong metadata), không do lệnh gọi. Với virtual method, IL luôn ghi method
-> **tạo ra slot** (`Animal::Sound`), kể cả khi gọi qua biến `Dog`.
+> - C# gọi instance method của class bằng **`callvirt`**, kể cả method **không virtual**, để có bước **kiểm tra `this` khác null**.
+> - `call` chỉ dùng khi `this` chắc chắn khác null (gọi trên `this`, trên `new X()`) mà method không virtual, hoặc khi **không được** tra slot (`base.X()`).
+> - Có tra slot hay không là do **method** (cờ `virtual` trong metadata), không do lệnh gọi.
+> - Với virtual method, IL luôn ghi method **tạo ra slot** (`Animal::Sound`), kể cả khi gọi qua biến `Dog`.
 
 Đã kiểm bằng cách đọc IL qua reflection (`MethodBody.GetILAsByteArray()`), bản Release, .NET 10.
 
-## 2 lệnh gọi
+## 1. 2 lệnh gọi
 | | `call` | `callvirt` |
 | --- | --- | --- |
 | Kiểm tra `this` khác null | ❌ | ✅ null → **NullReferenceException** |
@@ -56,24 +56,24 @@ class Dog : Animal
 | (f) `Sound()` trong `Introduce` | `callvirt Animal::Sound()` | virtual → vẫn phải tra slot |
 | (g) `base.Sound()` | `call Animal::Sound()` | **không được** tra slot (xem dưới) |
 
-## (e) Gọi trên null
+## 2. (e) Gọi trên null
 | Lệnh | Stack sau lệnh | Ghi chú |
 | --- | --- | --- |
 | `ldloc n` | `[null]` | `this` |
 | `callvirt Animal::Name()` | | bước 1 của `callvirt`: `this` = null → ném **NullReferenceException**; `Animal.Name` không chạy |
 
 - Nếu compiler ghi `call Animal::Name()`: CLR vẫn chạy method với `this` = null → `Name` không đọc field → in `Animal`.
-  Lỗi chỉ nổ khi method đọc field (`ldfld` trên null), xa chỗ gây lỗi.
+  - Lỗi chỉ nổ khi method đọc field (`ldfld` trên null), xa chỗ gây lỗi.
 - Dùng `callvirt` thì sau này method thành virtual hay đọc thêm field, bên gọi vẫn ném lỗi như cũ.
 
-## (c) Virtual qua biến lớp con
+## 3. (c) Virtual qua biến lớp con
 | Lệnh | Stack sau lệnh | Ghi chú |
 | --- | --- | --- |
 | `ldloc d` | `[d]` | `this` |
 | `callvirt Animal::Sound()` | `["Woof"]` | kiểm tra `d` khác null → type pointer → MethodTable `Dog` → slot `Sound` → `Dog.Sound` |
 | `pop` | `[]` | bỏ kết quả không dùng |
 
-## (f) Bên trong `Introduce`
+## 4. (f) Bên trong `Introduce`
 | Lệnh | Stack sau lệnh | Ghi chú |
 | --- | --- | --- |
 | `ldarg.0` | `[this]` | |
@@ -85,28 +85,28 @@ class Dog : Animal
 | `call Console::WriteLine(string)` | `[]` | |
 | `ret` | | |
 
-## (g) `base.Sound()`
+## 5. (g) `base.Sound()`
 | Lệnh | Stack sau lệnh | Ghi chú |
 | --- | --- | --- |
 | `ldarg.0` | `[this]` | |
 | `call Animal::Sound()` | `["..."]` | gọi thẳng code của `Animal.Sound`, không tra slot |
 | `ret` | | |
 
-- ⭐ Mẫu hay gặp `public override string Sound() => base.Sound() + "!";` — nếu `base.Sound()` là `callvirt`, tra slot của object `Dog`
-  → lại vào `Dog.Sound` → **đệ quy vô hạn**. Nên `base.X()` luôn là `call`.
+- ⭐ Mẫu hay gặp `public override string Sound() => base.Sound() + "!";` — nếu `base.Sound()` là `callvirt`, tra slot của object `Dog` → lại vào `Dog.Sound` → **đệ quy vô hạn**.
+  - Nên `base.X()` luôn là `call`.
 
-## Cờ của method trong metadata
+## 6. Cờ của method trong metadata
 ```
 .method public hidebysig newslot virtual instance string Sound()   // Animal: virtual  → tạo slot mới
 .method public hidebysig virtual instance string Sound()           // Dog: override    → dùng lại slot của cha
 .method public hidebysig instance string Name()                    // Dog: new         → method thường, không có slot
 ```
-- Chữ **slot** là thuật ngữ thật: cờ `newslot` trong IL, enum reflection `MethodAttributes.NewSlot` / `ReuseSlot`,
-  hàm `MethodTable::GetSlot` trong mã nguồn CLR.
-- Đọc bằng reflection: `Animal.Sound` → `Public, Virtual, HideBySig, VtableLayoutMask` — `NewSlot` và `VtableLayoutMask` cùng giá trị
-  `0x0100` nên `ToString()` in ra tên `VtableLayoutMask`. `Dog.Sound` không có cờ đó (= `ReuseSlot`).
+- Chữ **slot** là thuật ngữ thật: cờ `newslot` trong IL, enum reflection `MethodAttributes.NewSlot` / `ReuseSlot`, hàm `MethodTable::GetSlot` trong mã nguồn CLR.
+- Đọc bằng reflection: `Animal.Sound` → `Public, Virtual, HideBySig, VtableLayoutMask`.
+  - `NewSlot` và `VtableLayoutMask` cùng giá trị `0x0100` nên `ToString()` in ra tên `VtableLayoutMask`.
+  - `Dog.Sound` không có cờ đó (= `ReuseSlot`).
 
-## C# chọn lệnh nào
+## 7. C# chọn lệnh nào
 | Trường hợp | Lệnh |
 | --- | --- |
 | instance method của class, gọi trên biến | `callvirt` (virtual hay không) |

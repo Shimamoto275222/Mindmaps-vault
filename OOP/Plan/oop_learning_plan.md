@@ -32,7 +32,7 @@ Trả lời đúng ngay từ câu đầu thì đi nhanh qua mục đó. Hết m�
 ## 0. Nền móng OOP (ôn nhanh)
 - [x] **0.0 Từ code C# tới lúc chạy** — compiler, IL, metadata, CLR, JIT; so sánh với JVM.
   - **0.0.1 Đọc IL: máy stack** (đọc thêm) — evaluation stack, lệnh lấy / đẩy gì; giá trị và địa chỉ.
-- [x] **0.1 Class và object** — state và behavior; instance member và static member.
+- [x] **0.1 Class và object** — state và behavior; instance member và static member; static constructor và instance constructor.
   - **0.1.1 IL: `this` và static** (đọc thêm) — `ldarg.0` = `this`, `ldfld`/`stfld` cần object trên stack, CS0120.
 - [x] **0.2 Bốn trụ cột** — encapsulation, inheritance, polymorphism, abstraction: mỗi cái giải quyết vấn đề gì.
 - [x] **0.3 Access modifier** — `public`, `private`, `protected`, `internal`, `protected internal`, `private protected`.
@@ -63,10 +63,10 @@ Trả lời đúng ngay từ câu đầu thì đi nhanh qua mục đó. Hết m�
 ## C. Dispatch & kế thừa
 - [x] **C.1 Static dispatch và dynamic dispatch** — vtable ở mức ý tưởng.
   - **C.1.1 IL: `call` và `callvirt`** (đọc thêm) — `callvirt` kiểm tra null cả với method không virtual; `call` cho `this`, `new X()`, `base.X()`; IL ghi method tạo ra slot.
-- [ ] **C.2 `virtual`, `override`, `new`, `sealed`, `abstract`** — C# mặc định non-virtual, Java mặc định virtual: vì sao.
-- [ ] **C.3 Overloading và overriding** — cái nào chọn lúc compile, cái nào lúc runtime.
-- [ ] **C.4 Thứ tự khởi tạo** — field initializer, constructor lớp cha/lớp con, static constructor.
-- [ ] **C.5 Gọi virtual method trong constructor** — vì sao nguy hiểm.
+- [x] **C.2 `virtual`, `override`, `new`, `sealed`, `abstract`** — C# mặc định non-virtual, Java mặc định virtual: vì sao.
+- [x] **C.3 Overloading và overriding** — cái nào chọn lúc compile, cái nào lúc runtime.
+- [x] **C.4 Thứ tự khởi tạo** — field initializer, constructor lớp cha/lớp con, `: this(...)`, default constructor, static constructor.
+- [x] **C.5 Gọi virtual method trong constructor** — vì sao nguy hiểm.
 - [ ] **C.6 Ép kiểu** — kiểu số: ngầm định/tường minh, `checked`, tràn số; unboxing; reference: upcast, downcast, `is`, `as`, `is T t`, `InvalidCastException`.
 
 ## D. Abstraction & thiết kế

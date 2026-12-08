@@ -2,10 +2,10 @@
 
 Liên quan: [[oop_learning_plan]] · Trước: [[B.3_String]] · Sau: [[B.5_Record]] · Nền: [[A.1_Value_type_va_reference_type]] (biến chỉ chứa địa chỉ)
 
-> **Immutable** = sau constructor không ai sửa được state, **kể cả object con** mà field trỏ tới. `readonly` / `{ get; }` /
-> `private set` chỉ khóa **ô nhớ của field** (không gán lại được), **không khóa object** trên heap. Field trỏ tới object mutable
-> (`List<T>`…) thì reference lọt **vào** (người gọi vẫn giữ list đã truyền vào ctor) và lọt **ra** (getter trả list nội bộ)
-> → chặn cả 2 chiều bằng **defensive copy**, hoặc dùng kiểu immutable (`ImmutableArray<T>`).
+> - **Immutable** = sau constructor không ai sửa được state, **kể cả object con** mà field trỏ tới.
+> - `readonly` / `{ get; }` / `private set` chỉ khóa **ô nhớ của field** (không gán lại được), **không khóa object** trên heap.
+> - Field trỏ tới object mutable (`List<T>`…) thì reference lọt **vào** (người gọi vẫn giữ list đã truyền vào ctor) và lọt **ra** (getter trả list nội bộ).
+>   - Chặn cả 2 chiều bằng **defensive copy**, hoặc dùng kiểu immutable (`ImmutableArray<T>`).
 
 ```csharp
 var tags = new List<string> { "sale" };
@@ -32,7 +32,7 @@ class Product
 | --- | --- |
 | 1. (1) in gì? | `sale,new,hot` — `tags` và `p.Tags` trỏ cùng **một** `List` |
 | 2. Chỉ có `{ get; }` → immutable chưa? | Chưa — không gán lại được `Tags`, nhưng sửa được object mà `Tags` trỏ tới |
-| 3. Sửa ở đâu? | Copy khi **nhận vào** (ctor) + không **trả ra** list nội bộ. ❌ `readonly` / `private set`: chỉ khóa field |
+| 3. Sửa ở đâu? | Copy khi **nhận vào** (ctor) + không **trả ra** list nội bộ.<br>❌ `readonly` / `private set`: chỉ khóa field |
 
 ```
 STACK            HEAP
@@ -43,12 +43,12 @@ p [●]──► Product                List<string> ["sale","new","hot"]
          Tags [●]───────────────┘
 ```
 
-## `readonly` khóa gì
+## 1. `readonly` khóa gì
 - `{ get; }` (auto-property chỉ có getter) đã sinh backing field `readonly` → chỉ gán được trong ctor.
-  `private set` còn **lỏng hơn**: method nào trong class cũng gán lại được.
+  - `private set` còn **lỏng hơn**: method nào trong class cũng gán lại được.
 - ⭐ Khóa **biến**, không khóa **object** — cùng lý do sửa object qua tham số thì bên ngoài vẫn thấy (A.3).
 
-## Defensive copy — 2 chiều
+## 2. Defensive copy — 2 chiều
 
 | Chiều | Lọt thế nào | Chặn |
 | --- | --- | --- |
@@ -57,10 +57,10 @@ p [●]──► Product                List<string> ["sale","new","hot"]
 
 | Cách trả ra | Ép về `List<T>` sửa được? | Ghi chú |
 | --- | --- | --- |
-| `_tags` khai báo kiểu `IReadOnlyList<T>` | ❌ **lọt** | interface chỉ giấu `Add` **lúc compile**; object thật vẫn là `List` (B.1: kiểu khai báo ≠ kiểu runtime) |
-| `_tags.AsReadOnly()` | Không — `InvalidCastException` | **vỏ bọc** `ReadOnlyCollection<T>`; `Add` qua `IList<T>` ném `NotSupportedException` |
+| `_tags` khai báo kiểu `IReadOnlyList<T>` | ❌ **lọt** | interface chỉ giấu `Add` **lúc compile**.<br>Object thật vẫn là `List` (B.1: kiểu khai báo ≠ kiểu runtime) |
+| `_tags.AsReadOnly()` | Không — `InvalidCastException` | **vỏ bọc** `ReadOnlyCollection<T>`.<br>`Add` qua `IList<T>` ném `NotSupportedException` |
 | copy mỗi lần get: `_tags.ToList()` | Không | tốn 1 lần copy mỗi lần đọc |
-| ⭐ `ImmutableArray<T>` | Không | chính kiểu đảm bảo; `Add` trả về **object mới** |
+| ⭐ `ImmutableArray<T>` | Không | chính kiểu đảm bảo.<br>`Add` trả về **object mới** |
 
 ```csharp
 using System.Collections.Immutable;
@@ -81,11 +81,13 @@ class Product
 
 Đầu vào đã là `ImmutableArray` thì `ToImmutableArray()` **không copy** — immutable thì chia sẻ an toàn (như interning, B.3).
 
-## Nông và sâu
-- Copy list chỉ copy **reference tới phần tử**. Phần tử `string` immutable → đủ.
-- `List<Address>` mà `Address` có setter → `p.Addresses[0].City = …` vẫn sửa được ⇒ immutable thật phải **mọi tầng** immutable.
+## 3. Nông và sâu
+- Copy list chỉ copy **reference tới phần tử**.
+  - Phần tử `string` immutable → đủ.
+- `List<Address>` mà `Address` có setter → `p.Addresses[0].City = …` vẫn sửa được.
+  - ⇒ Immutable thật phải **mọi tầng** immutable.
 
-## Lợi ích — nối các mục trước
+## 4. Lợi ích — nối các mục trước
 - Chia sẻ thay cho copy mà vẫn an toàn (interning — B.3).
 - Làm key `Dictionary` / `HashSet` an toàn: hash không đổi (B.2 điều khoản 3; key mutable bị sửa → phần tử ma).
 - Chỉ đọc → thread-safe, không cần lock.

@@ -2,9 +2,12 @@
 
 Liên quan: [[oop_learning_plan]] · Tách từ: [[A.4_Boxing_unboxing]] · Nền: [[0.0.1_Doc_IL_may_stack]]
 
-> Boxing là lệnh `box T`: lấy **giá trị** ở đỉnh stack, tạo hộp trên heap, đẩy **reference tới hộp**. Unboxing là `unbox.any T`:
-> lấy reference, kiểm tra type pointer đúng `T`, đẩy **bản copy** giá trị. Đổi `int` → `long` là lệnh khác (`conv.i8`), unbox không tự làm.
-> Gọi method trên value type: method `Int32` tự có → đẩy **địa chỉ biến** (`ldloca`), không box · method chỉ có ở `object` → `box` trước.
+> - Boxing là lệnh `box T`: lấy **giá trị** ở đỉnh stack, tạo hộp trên heap, đẩy **reference tới hộp**.
+> - Unboxing là `unbox.any T`: lấy reference, kiểm tra type pointer đúng `T`, đẩy **bản copy** giá trị.
+>   - Đổi `int` → `long` là lệnh khác (`conv.i8`), unbox không tự làm.
+> - Gọi method trên value type:
+>   - Method `Int32` tự có → đẩy **địa chỉ biến** (`ldloca`), không box.
+>   - Method chỉ có ở `object` → `box` trước.
 
 ```csharp
 using System.Collections;
@@ -24,7 +27,7 @@ Type   t = n.GetType();    // (10) box
 long c = (long)o;          // (4) ❌ InvalidCastException
 ```
 
-## (1) box, (3) unbox
+## 1. (1) box, (3) unbox
 (1) `object o = a;`
 
 | Lệnh | Stack sau lệnh | Ghi chú |
@@ -41,7 +44,7 @@ long c = (long)o;          // (4) ❌ InvalidCastException
 | `unbox.any Int32` | `[5]` | type pointer là `Int32` ✅ → copy `5` ra |
 | `stloc b` | `[]` | |
 
-## `long d = (int)o` và (4) `(long)o`
+## 2. `long d = (int)o` và (4) `(long)o`
 `long d = (int)o;`
 
 | Lệnh | Stack sau lệnh | Ghi chú |
@@ -58,11 +61,12 @@ long c = (long)o;          // (4) ❌ InvalidCastException
 | `ldloc o` | `[hộp]` | |
 | `unbox.any Int64` | 💥 | type pointer `Int32` ≠ `Int64` → `InvalidCastException` |
 
-- ⭐ `unbox.any` chỉ **kiểm tra + copy**, không có bước chuyển đổi. Compiler chỉ chèn `conv.i8` khi **lúc compile biết chắc** giá trị là `int`;
-  `(long)o` thì compiler chỉ biết `o` là `object` → sinh thẳng `unbox.any Int64`.
+- ⭐ `unbox.any` chỉ **kiểm tra + copy**, không có bước chuyển đổi.
+  - Compiler chỉ chèn `conv.i8` khi **lúc compile biết chắc** giá trị là `int`.
+  - `(long)o` thì compiler chỉ biết `o` là `object` → sinh thẳng `unbox.any Int64`.
 - `(int)myLong` (số → số): chỉ có `conv.i4`, không có `unbox`.
 
-## (7), (8): box ngầm vì kiểu tham số
+## 3. (7), (8): box ngầm vì kiểu tham số
 (7) `list1.Add(a)` — `ArrayList.Add(object)`, trả `int` (vị trí vừa thêm):
 
 | Lệnh | Stack sau lệnh | Ghi chú |
@@ -83,7 +87,7 @@ long c = (long)o;          // (4) ❌ InvalidCastException
 
 - IL ghi rõ `List<int>` — kiểu generic còn nguyên tới lúc chạy (reified, A.5).
 
-## (9), (10): gọi method trên value type
+## 4. (9), (10): gọi method trên value type
 (9) `n.ToString()` — `Int32` tự override:
 
 | Lệnh | Stack sau lệnh | Ghi chú |

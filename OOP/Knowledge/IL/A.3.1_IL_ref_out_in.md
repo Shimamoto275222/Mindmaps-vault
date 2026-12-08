@@ -2,9 +2,10 @@
 
 Liên quan: [[oop_learning_plan]] · Tách từ: [[A.3_Truyen_tham_so]] · Nền: [[0.0.1_Doc_IL_may_stack]] · [[0.1.1_IL_this_va_static]] (mẫu `count++`)
 
-> Truyền thường: bên gọi đẩy **giá trị** (`ldloc x`), method sửa **ô tham số của nó** (`starg`) → `x` không đổi.
-> `ref`: bên gọi đẩy **địa chỉ** biến (`ldloca x`), method đọc / ghi **qua địa chỉ** (`ldind` / `stind`) → ghi thẳng vào ô `x`.
-> `ref`, `out`, `in` cùng một kiểu tham số `int32&`, chỉ khác cờ `[out]` / `[in]` trong metadata — luật "phải gán", "chỉ đọc" là của compiler.
+> - Truyền thường: bên gọi đẩy **giá trị** (`ldloc x`), method sửa **ô tham số của nó** (`starg`) → `x` không đổi.
+> - `ref`: bên gọi đẩy **địa chỉ** biến (`ldloca x`), method đọc / ghi **qua địa chỉ** (`ldind` / `stind`) → ghi thẳng vào ô `x`.
+> - `ref`, `out`, `in` cùng một kiểu tham số `int32&`, chỉ khác cờ `[out]` / `[in]` trong metadata.
+>   - Luật "phải gán", "chỉ đọc" là của compiler.
 
 ```csharp
 int x = 1;
@@ -18,7 +19,7 @@ void BumpRef(ref int n) { n++; }
 
 `Bump`, `BumpRef` là local function không dùng biến bên ngoài → IL là static method tên dài (`<<Main>$>g__Bump|…`), rút gọn thành `Bump`.
 
-## Chỗ gọi
+## 1. Chỗ gọi
 `Bump(x)`, `x` = 1:
 
 | Lệnh | Stack sau lệnh | Ghi chú |
@@ -33,7 +34,7 @@ void BumpRef(ref int n) { n++; }
 | `ldloca x` | `[&x]` | **địa chỉ** ô `x` |
 | `call BumpRef(int32&)` | `[]` | `n` chứa địa chỉ `x` |
 
-## Bên trong method
+## 2. Bên trong method
 `Bump` — `n++` trên ô của chính nó:
 
 | Lệnh | Stack sau lệnh | Ghi chú |
@@ -56,9 +57,10 @@ void BumpRef(ref int n) { n++; }
 | `stind.i4` | `[]` | lấy `2` và `&x` → ghi `2` vào **ô `x`** |
 | `ret` | | |
 
-- ⭐ Cùng mẫu với `count++` trên field (0.1.1): đẩy "chỗ để ghi" trước, tính giá trị, rồi ghi. Field: `ldfld` / `stfld` · qua địa chỉ: `ldind` / `stind`.
+- ⭐ Cùng mẫu với `count++` trên field (0.1.1): đẩy "chỗ để ghi" trước, tính giá trị, rồi ghi.
+  - Field: `ldfld` / `stfld` · qua địa chỉ: `ldind` / `stind`.
 
-## Chữ ký: 3 từ khoá, 1 kiểu tham số
+## 3. Chữ ký: 3 từ khoá, 1 kiểu tham số
 ```
 .method static void A(int32& n)          // ref
 .method static void B([out] int32& n)    // out: thêm cờ [out]

@@ -2,9 +2,13 @@
 
 Liên quan: [[oop_learning_plan]] · Tách từ: [[B.1_Identity_va_equality]] · Nền: [[0.0.1_Doc_IL_may_stack]] · [[0.1.1_IL_this_va_static]] (`arg.0` = `this`)
 
-> `==` được compiler **chốt xong lúc compile**: class có `operator ==` → `call op_Equality` (static); không có → lệnh `ceq` so 2 địa chỉ.
-> `Equals` luôn ra `callvirt Object::Equals` — IL **không ghi** `Money.Equals`; lúc chạy CLR theo type pointer mới tìm ra code của `Money`.
-> Class không ghi lớp cha → compiler ghi `extends System.Object`, và constructor nào cũng gọi `Object::.ctor()` trước.
+> - `==` được compiler **chốt xong lúc compile**:
+>   - Class có `operator ==` → `call op_Equality` (static).
+>   - Không có → lệnh `ceq` so 2 địa chỉ.
+> - `Equals` luôn ra `callvirt Object::Equals` — IL **không ghi** `Money.Equals`.
+>   - Lúc chạy CLR theo type pointer mới tìm ra code của `Money`.
+> - Class không ghi lớp cha → compiler ghi `extends System.Object`.
+>   - Constructor nào cũng gọi `Object::.ctor()` trước.
 
 ```csharp
 var m1 = new Money(10);
@@ -29,14 +33,14 @@ class Money
 }
 ```
 
-## (1), (4): `==` chốt lúc compile
+## 1. (1), (4): `==` chốt lúc compile
 (1) `m1 == m2` — khai báo `Money`:
 
 | Lệnh | Stack sau lệnh | Ghi chú |
 | --- | --- | --- |
 | `ldloc m1` | `[m1]` | |
 | `ldloc m2` | `[m1, m2]` | |
-| `call Money::op_Equality(Money, Money)` | `[true]` | static, 2 tham số, **không có `this`**; method nào chạy đã ghi cứng lúc compile |
+| `call Money::op_Equality(Money, Money)` | `[true]` | static, 2 tham số, **không có `this`**<br>Method nào chạy đã ghi cứng lúc compile |
 | `call Console::WriteLine(bool)` | `[]` | |
 
 (4) `o1 == o2` — khai báo `object`:
@@ -48,7 +52,7 @@ class Money
 | `ceq` | `[0]` | `object` không có `op_Equality` → so **2 địa chỉ**: khác nhau → `0` (false) |
 | `call Console::WriteLine(bool)` | `[]` | |
 
-## (2), (5): `Equals` chọn lúc chạy
+## 2. (2), (5): `Equals` chọn lúc chạy
 (5) `o1.Equals(o2)`:
 
 | Lệnh | Stack sau lệnh | Ghi chú |
@@ -60,11 +64,10 @@ class Money
 
 (2) `m1.Equals(m2)` ra **đúng lệnh `callvirt Object::Equals(object)`**, dù `m1` khai báo `Money`.
 
-- ⭐ `override` không tạo method mới — chỉ thay code trong **slot** `Equals` mà `Money` thừa kế từ `Object`
-  → IL gọi theo slot gốc, CLR chọn code lúc chạy (vtable — C.1).
+- ⭐ `override` không tạo method mới — chỉ thay code trong **slot** `Equals` mà `Money` thừa kế từ `Object` → IL gọi theo slot gốc, CLR chọn code lúc chạy (vtable — C.1).
 - So sánh: với `==`, IL đã chốt code nào chạy (`op_Equality` hay `ceq`); với `Equals` thì chưa.
 
-## Lớp cha ngầm
+## 3. Lớp cha ngầm
 ```
 .class private auto ansi beforefieldinit Money
        extends [System.Runtime]System.Object                          // ← compiler tự ghi
@@ -74,9 +77,10 @@ class Money
 }
 ```
 - `.class private` = `internal` của C# (class không ghi access modifier — 0.3).
-- `virtual` không kèm `newslot` = `override` (dùng lại slot cũ) · `virtual newslot` = `virtual` mới, tạo slot mới (C.2).
+- `virtual` không kèm `newslot` = `override` (dùng lại slot cũ).
+- `virtual newslot` = `virtual` mới, tạo slot mới (C.2).
 
-## Constructor gọi `Object::.ctor()` trước
+## 4. Constructor gọi `Object::.ctor()` trước
 `Money(decimal amount) => Amount = amount;` — gọi `new Money(10)`:
 
 | Lệnh | Stack sau lệnh | Ghi chú |
