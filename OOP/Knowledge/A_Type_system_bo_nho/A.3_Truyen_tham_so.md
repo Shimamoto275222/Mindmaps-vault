@@ -1,188 +1,157 @@
 # A.3 Truyền tham số
 
-Liên quan: [[oop_learning_plan]] · Trước: [[A.2_Stack_va_heap]] · Sau: [[A.4_Boxing_unboxing]] · Nền: [[A.1_Value_type_va_reference_type]] (quy tắc `=`) · IL: [[A.3.1_IL_ref_out_in]]
+Liên quan: [[oop_learning_plan]] · Trước: [[A.2_Stack_va_heap]] · Sau: [[A.4_Boxing_unboxing]] · Nền: [[A.1_Value_type_va_reference_type]] (quy tắc `=`) · Bytecode: [[A.3.1_Bytecode_truyen_tham_so]]
 
-> - Mặc định C# **truyền by value**: tham số là **ô mới chứa bản copy** (value type → copy dữ liệu, reference type → copy địa chỉ).
+> - Java **luôn truyền by value**: tham số là **ô mới** trong frame của method, chứa **bản copy** nội dung biến bên gọi.
+>   - Nguyên thuỷ → copy giá trị · reference type → copy reference.
 >   - ⇒ Bên gọi **thấy khi object bị sửa**, **không thấy khi tham số bị gán lại**.
-> - **`ref`** truyền địa chỉ của chính biến → tham số là **tên khác của biến gốc**: sửa hay gán lại đều ảnh hưởng.
-> - **`out`** trả thêm kết quả (bên gọi không cần gán trước; method bắt buộc gán, không đọc trước khi gán).
-> - **`in`** là `ref` **chỉ đọc**, để truyền struct lớn không copy.
-> - Java không có `ref`/`out` → luôn by value.
->   - "Object được truyền by reference" sai — **reference được truyền by value**.
+> - Java **không có `ref` / `out` / `in`**: method không bao giờ gán lại được biến của bên gọi.
+> - "Java truyền object by reference" là **sai** — **reference được truyền by value**.
+> - Muốn method "trả ngược" qua tham số → đi vòng qua **object trên heap**: mảng 1 phần tử, holder (`AtomicInteger`), hoặc trả về `record`.
 
-```csharp
-void Change(List<int> list)
-{
-    list.Add(4);
-    list = new List<int> { 99 };
-    list.Add(100);
+```java
+import java.util.*;
+
+class Lab {
+    void main() {
+        var numbers = new ArrayList<>(List.of(1, 2, 3));
+        change(numbers);
+        System.out.println(numbers);       // (a) [1, 2, 3, 4]
+
+        int x = 1;
+        bump(x);
+        System.out.println(x);             // (b) 1
+
+        int[] cell = {1};
+        bumpArr(cell);
+        System.out.println(cell[0]);       // (c) 2
+
+        String s1 = "X", s2 = "Y";
+        swap(s1, s2);
+        System.out.println(s1 + s2);       // (d) XY
+    }
+
+    void change(List<Integer> list) {
+        list.add(4);
+        list = new ArrayList<>(List.of(99));
+        list.add(100);
+    }
+
+    void bump(int n) { n++; }
+
+    void bumpArr(int[] n) { n[0]++; }
+
+    void swap(String a, String b) {
+        String t = a;
+        a = b;
+        b = t;
+    }
 }
-
-void ChangeRef(ref List<int> list)
-{
-    list.Add(4);
-    list = new List<int> { 99 };
-    list.Add(100);
-}
-
-void Bump(int n)        { n++; }
-void BumpRef(ref int n) { n++; }
-
-var numbers = new List<int> { 1, 2, 3 };
-Change(numbers);
-Console.WriteLine(string.Join(",", numbers));    // (a) 1,2,3,4
-
-var numbers2 = new List<int> { 1, 2, 3 };
-ChangeRef(ref numbers2);
-Console.WriteLine(string.Join(",", numbers2));   // (b) 99,100
-
-int x = 1;
-Bump(x);
-BumpRef(ref x);
-Console.WriteLine(x);                            // (c) 2
 ```
 
 | Câu hỏi | Đáp |
 | --- | --- |
-| 1. Output (a), (b), (c)? | `1,2,3,4` · `99,100` · `2` |
-| 2. `Change(numbers)`: `list` chứa gì? `ChangeRef(ref numbers2)`: `list` là gì? | by value: `list` là **ô mới** chứa **bản copy địa chỉ**<br>`ref`: `list` là **tên khác của chính ô `numbers2`** |
-| 3. `B(out int n) { }`, `C(in int n) { n = 5; }`, `A(ref u)`, `B(out u)` với `u` chưa gán — cái nào compile? | ❌ CS0177 · ❌ CS8331 · ❌ CS0165 · ✅ (xem mục `out`/`in`) |
-| 4. Java `swap(String a, String b)` hoán đổi `a`, `b` → in gì? | `XY` — chỉ 2 ô copy bị đổi.<br>Java luôn truyền by value |
-| 5. Java muốn swap thì làm sao? | Không đổi được biến của bên gọi.<br>Hoán đổi phần tử trong mảng/list · trả kết quả về · bọc vào holder |
+| 1. Output (a), (b), (c), (d)? | `[1, 2, 3, 4]` · `1` · `2` · `XY` |
+| 2. `change(numbers)`: `list` chứa gì? Sao `list = new …` không ảnh hưởng `numbers`? | `list` là **ô mới** trong frame `change`, chứa **bản copy reference**.<br>Gán lại chỉ ghi vào ô `list` |
+| 3. Sao `bumpArr` đổi được còn `bump` thì không? | `bump`: `n` là bản copy **giá trị** → `n++` chỉ đổi ô `n`.<br>`bumpArr`: `n` là bản copy **reference** → `n[0]++` **sửa object mảng** mà bên gọi cũng trỏ tới |
+| 4. Java có `ref` / `out` không? Muốn method đổi được biến bên gọi thì sao? | Không có — luôn by value.<br>Không đổi được biến bên gọi; đi vòng: mảng 1 phần tử · holder (`AtomicInteger`) · trả về `record` |
+| 5. "Java truyền object by reference" đúng không? | ❌ Sai → **reference được truyền by value** |
 
-## 1. Mặc định: by value
-- Gọi `Change(numbers)` → `Change` có **ô nhớ mới** `list` trong frame của nó, gán bằng **bản copy nội dung** ô `numbers` (đúng quy tắc `=` của A.1, áp cho tham số).
-- `numbers` và `list` là **2 ô riêng**, cùng trỏ 1 List → `Add` thấy được, `list = new …` chỉ đổi ô `list`.
-
-## 2. `ref`: by reference — tham số là bí danh
-- Không có ô mới.
-- Thứ được truyền là **địa chỉ của ô biến** (không phải địa chỉ List) → mọi thao tác trên `list` tác động thẳng vào ô `numbers2`.
+## 1. Luôn by value — tham số là ô mới
+- Gọi `change(numbers)` → `change` có **ô nhớ mới** `list` trong frame của nó, gán bằng **bản copy nội dung** ô `numbers` (đúng quy tắc `=` của A.1, áp cho tham số).
+- `numbers` và `list` là **2 ô riêng**, cùng trỏ 1 List → `add` thấy được, `list = new …` chỉ đổi ô `list`.
 
 ```
-Change(numbers): by value
-frame Main              frame Change              HEAP
+change(numbers)
+frame main              frame change              HEAP
 numbers [ ● ]─────────────────────────────────►  List#1: 1,2,3,4
-list    [ ● ]─────────────────────────────────►  (cùng List#1 — list là bản copy địa chỉ)
+                        list [ ● ]────────────►  (cùng List#1 — list là bản copy reference)
 list = new …  → chỉ ghi vào ô list:   list [ ● ]──► List#2: 99,100
-                                      numbers vẫn trỏ List#1  →  (a) = 1,2,3,4
-
-ChangeRef(ref numbers2): by reference
-frame Main                frame ChangeRef
-numbers2 [ ● ]──────────────────────────────────► List#1: 1,2,3,4
-    ▲
-    └─────────── list [ địa chỉ của Ô numbers2 ]   ← list = "tên khác" của numbers2
-list = new …  → ghi vào CHÍNH Ô numbers2:  numbers2 [ ● ]──► List#2: 99,100
-                List#1 không còn ai trỏ → GC dọn
+                                      numbers vẫn trỏ List#1  →  (a) = [1, 2, 3, 4]
+change return → frame bị bỏ, List#2 không còn ai trỏ → GC dọn
 ```
 
-| Dòng  | Vì sao                                                                                                                 |
-| ----- | ---------------------------------------------------------------------------------------------------------------------- |
-| (a)   | `Add(4)` sửa object chung.<br>`list = new` chỉ đổi ô copy                                                              |
-| (b)   | `Add(4)` → List#1: 1,2,3,4<br>`list = new {99}` **ghi vào chính `numbers2`** → trỏ List#2<br>`Add(100)` → 99,100       |
-| (c)   | `Bump(x)`: `n` là bản copy → `x` vẫn 1<br>`BumpRef(ref x)`: `n` là tên khác của `x` → `x` = 2                          |
+| Dòng | Vì sao |
+| --- | --- |
+| (a) | `add(4)` sửa object chung.<br>`list = new …` chỉ đổi ô copy; `add(100)` vào List#2, ngoài `change` không ai thấy |
+| (b) | `n` là bản copy giá trị → `x` vẫn `1` |
+| (c) | `n` là bản copy reference → `n[0]++` sửa **phần tử của mảng chung** → `cell[0]` = `2` |
+| (d) | `swap` chỉ gán lại 2 ô tham số (mục 5) |
 
-## 3. ⭐ Hai trục độc lập
-|                            | Truyền thường (by value)                                          | `ref` (by reference)                                       |
-| -------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------- |
-| **Value type** (`int`)     | copy dữ liệu → sửa `n` **không** ảnh hưởng `x`                    | alias → sửa `n` **là** sửa `x`                             |
-| **Reference type** (`List`)| copy địa chỉ → **sửa object**: thấy · **gán lại**: không thấy     | alias → **sửa object**: thấy · **gán lại**: **thấy**       |
+## 2. Không có `ref`: không gán lại được biến bên gọi
+- Bên gọi chỉ đưa được **giá trị** (số hoặc reference) vào ô tham số.
+- JVM không có cách lấy **địa chỉ của một biến cục bộ** để đưa sang frame khác.
+- Reference trong Java luôn trỏ tới **cả một object trên heap**, không trỏ vào ô biến, field hay phần tử mảng.
+- ⇒ `bump(x)` không bao giờ đổi được `x`.
+- ⭐ Method muốn ảnh hưởng bên gọi chỉ có **2 đường**: **sửa object dùng chung** hoặc **trả về giá trị**.
+- Bytecode từng lệnh, theo dõi stack: [[A.3.1_Bytecode_truyen_tham_so]].
+- C#: `ref` / `out` / `in` truyền địa chỉ của chính biến → tham số là bí danh, gán lại thì bên gọi thấy.
 
-- **Value / reference type** (A.1) = *ô nhớ của biến chứa gì*.
-- **By value / by reference** (A.3) = *tham số là ô mới hay chính ô của bên gọi*.
-- ⭐ "Object trong C# được truyền by reference" là **sai** → đúng: **reference được truyền by value** (copy địa chỉ).
-  - Chỉ khi viết `ref` mới thật sự là by reference.
-- Phải viết `ref` ở **cả khai báo lẫn chỗ gọi** (`ChangeRef(ref numbers2)`) — cố ý để chỗ gọi thấy ngay biến có thể bị đổi.
-- Biến truyền `ref` phải **đã được gán** trước.
+## 3. ⭐ Sửa object hay gán lại tham số
+| | Sửa object (`list.add`, `n[0]++`) | Gán lại tham số (`list = new …`, `n++`) |
+| --- | --- | --- |
+| **Nguyên thuỷ** (`int n`) | — (không có object) | chỉ đổi ô `n` → bên gọi **không thấy** |
+| **Reference type** (`List`, `int[]`) | bên gọi **thấy** | chỉ đổi ô tham số → bên gọi **không thấy** |
 
-## 4. `out` và `in` — 2 biến thể của `ref`
-- Cả 3 đều truyền **địa chỉ của biến** (tham số là bí danh), lúc chạy giống hệt nhau.
-- Chỉ khác **luật compiler bắt buộc**.
-- IL từng lệnh, theo dõi stack: [[A.3.1_IL_ref_out_in]].
+- Hai khái niệm hay bị trộn:
+  - **Nguyên thuỷ / reference type** (A.1) = *ô nhớ của biến chứa gì*.
+  - **By value / by reference** (A.3) = *tham số là ô mới hay chính ô của bên gọi*.
+- Java cố định trục thứ hai là **by value** → chỉ còn trục thứ nhất quyết định bên gọi thấy gì.
+- ⭐ "Java truyền object by reference" là **sai**: object **không bao giờ được truyền** — thứ được truyền là **reference**, và truyền **by value** (copy).
+- `final` trên tham số (`void f(final int n)`) chỉ cấm **method** gán lại `n`, không liên quan bên gọi.
+  - Gán vào: `error: final parameter n may not be assigned`.
 
-```csharp
-void A(ref int n) { }
-void B(out int n) { }          // ❌ CS0177: out phải được gán trước khi return
-void C(in int n)  { n = 5; }   // ❌ CS8331: in là chỉ đọc
-
-int u;                         // chưa gán
-A(ref u);                      // ❌ CS0165: ref đòi biến đã gán
-B(out u);                      // ✅ out không cần gán trước; sau lời gọi u coi như đã có giá trị
-```
-
-### `out` — trả thêm kết quả qua tham số
-- Bên gọi **không cần gán trước**.
-- Method **bắt buộc gán** trên mọi nhánh trước khi return, **không đọc** được trước khi gán.
-```csharp
-int Divide(int a, int b, out int remainder)
-{
-    remainder = a % b;                      // bắt buộc gán
-    return a / b;
-}
-int q = Divide(17, 5, out int r);           // q = 3, r = 2 — khai báo r ngay tại chỗ gọi
-
-if (int.TryParse("42", out var n))          // mẫu TryXxx
-    Console.WriteLine(n + 1);
-```
-- ⭐ Hay gặp nhất: **mẫu `TryXxx`** (`int.TryParse`, `Dictionary.TryGetValue`) — trả `bool` thành công/thất bại, kết quả nằm trong `out`.
-  - Tiện viết trong `if`.
-
-### `in` — by reference nhưng chỉ đọc
-- Method **không gán được**.
-- Mục đích: truyền **struct lớn** mà không copy (struct to → copy tốn kém).
-```csharp
-double Score(in Snapshot s)    // truyền địa chỉ 8 byte thay vì copy 64 byte
-{
-    // s = default;            // ❌ chỉ đọc
-    return 0;
-}
-Score(snap);                   // chữ "in" ở chỗ gọi có thể bỏ
-
-readonly struct Snapshot { /* … 64 byte … */ }
-```
-- Với reference type gần như vô dụng (copy địa chỉ 8 byte vốn rẻ).
-- ⭐ Bẫy: struct **không** `readonly` → gọi method trên tham số `in` thì compiler âm thầm tạo **bản copy phòng thủ** (để chắc không bị sửa) → mất lợi ích.
-  - `in` nên đi với `readonly struct` (A.6).
-
-### So sánh
-|                          | `ref`              | `out`                  | `in`                        |
-| ------------------------ | ------------------ | ---------------------- | --------------------------- |
-| Bên gọi phải gán trước?  | ✅ bắt buộc         | ❌ không cần            | ✅ bắt buộc                  |
-| Method đọc được?         | ✅                  | ❌ trước khi gán        | ✅                           |
-| Method gán được?         | ✅ tuỳ ý            | ✅ **bắt buộc gán**     | ❌ cấm                       |
-| Viết ở chỗ gọi           | bắt buộc `ref`     | bắt buộc `out`         | tuỳ chọn                    |
-| Dùng để                  | sửa biến bên gọi   | trả thêm kết quả       | truyền struct lớn, chỉ đọc  |
-
-## 5. Java: luôn truyền by value
+## 4. Mô phỏng `ref` / `out`
+### Cách 1: mảng 1 phần tử
 ```java
-static void swap(String a, String b)
-{
-    String t = a;
-    a = b;
-    b = t;
+void bumpArr(int[] n) { n[0]++; }
+
+int[] cell = {1};
+bumpArr(cell);                  // cell[0] = 2
+```
+- Gán lại `n` vẫn vô dụng; chỉ **sửa phần tử** mới có tác dụng.
+- Hay gặp trong lambda — cũng vì bị cấm gán lại biến (A.2).
+
+### Cách 2: object chứa (holder)
+```java
+void bump(AtomicInteger n) { n.incrementAndGet(); }
+
+var counter = new AtomicInteger(1);
+bump(counter);                  // counter.get() = 2
+```
+- `AtomicInteger`, `AtomicReference<T>` là holder có sẵn (an toàn đa luồng — ở đây chỉ mượn làm "hộp").
+- Tự viết: `class IntHolder { int value; }`.
+- Bị coi là hack nếu dùng chỉ để trả thêm kết quả.
+
+### Cách 3: trả về `record` — thay cho `out`
+```java
+record DivResult(int quotient, int remainder) {}
+
+DivResult divide(int a, int b) {
+    return new DivResult(a / b, a % b);
 }
 
-String x = "X", y = "Y";
-swap(x, y);
-System.out.println(x + y);   // XY
+var r = divide(17, 5);          // r.quotient() = 3, r.remainder() = 2
 ```
+- ⭐ Cách nên dùng: rõ ràng, không có tham số bị sửa ngầm.
+- Mẫu `TryXxx` (C#: `int.TryParse(s, out n)`) → Java:
+  - Trả `Optional` / `OptionalInt` (rỗng = thất bại).
+  - Hoặc ném exception: `Integer.parseInt("abc")` ném `NumberFormatException`.
+- Không cần `in`: Java không có struct lớn để copy, truyền reference vốn rẻ (1 word).
+
+## 5. Ví dụ kinh điển: `swap`
 ```
 frame main            frame swap              HEAP
-x [ ● ]─────────────────────────────────────► "X"
-y [ ● ]─────────────────────────────────────► "Y"
-                      a [ ● ] → "X"   (bản copy của x)
-                      b [ ● ] → "Y"   (bản copy của y)
+s1 [ ● ]────────────────────────────────────► "X"
+s2 [ ● ]────────────────────────────────────► "Y"
+                      a [ ● ] → "X"   (bản copy của s1)
+                      b [ ● ] → "Y"   (bản copy của s2)
 sau hoán đổi:         a [ ● ] → "Y"
                       b [ ● ] → "X"   ← chỉ 2 ô copy bị đổi
-swap return → frame bị bỏ; x, y chưa từng bị đụng → "XY"
+swap return → frame bị bỏ; s1, s2 chưa từng bị đụng → "XY"
 ```
 - `swap` chỉ **gán lại** tham số, không **sửa object** nào → bên ngoài không thấy (như `list = new …` ở (a)).
-- ⭐ Java **không có `ref`/`out`**: mọi tham số là ô mới chứa bản copy (nguyên thuỷ → giá trị, object → **địa chỉ**).
-  - "Java truyền object by reference" là **sai** → **reference được truyền by value**.
-- C# mặc định giống hệt Java, nhưng có `ref` khi cần:
-  ```csharp
-  static void Swap(ref string a, ref string b) => (a, b) = (b, a);   // đổi chỗ bằng tuple
-  Swap(ref x, ref y);   // YX
-  ```
+- `String` còn là immutable → không có cách nào "sửa" `"X"` thành `"Y"` (B.3).
 
 ### Java muốn swap thì sao
 - Không đổi được biến cục bộ của bên gọi.
@@ -190,21 +159,19 @@ swap return → frame bị bỏ; x, y chưa từng bị đụng → "XY"
 
 ```java
 // 1. Hoán đổi phần tử trong mảng / list — phổ biến nhất (thuật toán sắp xếp dùng cách này)
-static void swap(String[] arr, int i, int j)
-{
+void swap(String[] arr, int i, int j) {
     String t = arr[i];
-    arr[i] = arr[j];          // SỬA object mảng, không gán lại tham số
+    arr[i] = arr[j];            // SỬA object mảng, không gán lại tham số
     arr[j] = t;
 }
-Collections.swap(list, 0, 1); // có sẵn cho List
+Collections.swap(list, 0, 1);   // có sẵn cho List
 
 // 2. Trả kết quả về, bên gọi tự gán lại (thực tế: viết thẳng 3 dòng tại chỗ)
 record Pair(String first, String second) {}
-static Pair swap(String a, String b) { return new Pair(b, a); }
+Pair swap(String a, String b) { return new Pair(b, a); }
 
-// 3. Bọc vào holder có thể sửa — tự làm lại `ref` bằng tay, bị coi là hack
-static void swap(AtomicReference<String> a, AtomicReference<String> b)
-{
+// 3. Bọc vào holder có thể sửa — tự làm lại `ref` bằng tay
+void swap(AtomicReference<String> a, AtomicReference<String> b) {
     String t = a.get();
     a.set(b.get());
     b.set(t);

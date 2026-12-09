@@ -1,70 +1,96 @@
 # C.5 Gọi virtual method trong constructor
 
-Liên quan: [[oop_learning_plan]] · Trước: [[C.4_Thu_tu_khoi_tao]] · Sau: [[C.6_Ep_kieu]] · Nền: [[C.1_Static_dispatch_va_dynamic_dispatch#3. MethodTable và slot (vtable ở mức ý tưởng)]]
+Liên quan: [[oop_learning_plan]] · Trước: [[C.4_Thu_tu_khoi_tao]] · Sau: [[C.6_Ep_kieu]] · Nền: [[C.1_Static_dispatch_va_dynamic_dispatch#3. Klass và vtable]] · [[C.4_Thu_tu_khoi_tao]] (`super()` trước field initializer)
 
-> - Type pointer ghi lúc cấp bộ nhớ, trước mọi constructor → trong constructor `Base`, object đã là `Derived`.
-> - Constructor `Base` gọi method virtual → chạy bản override của `Derived` khi thân constructor `Derived` chưa chạy.
-> - Field gán trong thân constructor `Derived` còn 0 / `null`; field có initializer thì đã có giá trị (C.4).
-> - Quy tắc: **không gọi method virtual / abstract trong constructor**, kể cả gọi gián tiếp.
+> - Klass pointer ghi lúc `new` cấp bộ nhớ, trước mọi constructor → trong constructor `Base`, object đã là `Derived`.
+> - Constructor `Base` gọi method bị override → chạy bản của `Derived` khi `Derived` **chưa khởi tạo gì**.
+> - Mọi field của `Derived` còn 0 / `null` / `false` — **kể cả field có initializer** (`String prefix = "Hello"` còn `null`), vì field initializer chạy sau `super()` (C.4).
+> - Quy tắc: **không gọi method override được trong constructor**, kể cả gọi gián tiếp; chỉ gọi method `private` / `final` / `static`.
+> - Lớp con cần tùy biến lúc khởi tạo → tham số constructor, factory method, hoặc (JDK 25) gán field trước `super()`.
 
 ## 1. Ví dụ
 
-```csharp
-var d = new Derived("an");
-
-class Base
-{
-    public Base()
-    {
-        Console.WriteLine("Base ctor");
-        Describe();
+```java
+class Lab {
+    void main() {
+        var d = new Derived("an");
     }
-
-    public virtual void Describe() => Console.WriteLine("Base.Describe");
 }
 
-class Derived : Base
-{
-    string prefix = "Hello";
-    readonly string name;
-
-    public Derived(string name)
-    {
-        this.name = name;
-        Console.WriteLine("Derived ctor");
+class Base {
+    Base() {
+        System.out.println("Base ctor");
+        describe();
     }
 
-    public override void Describe() => Console.WriteLine($"Derived.Describe: prefix={prefix}, name=[{name}]");
+    void describe() { System.out.println("Base.describe"); }
+}
+
+class Derived extends Base {
+    String prefix = "Hello";
+    final String name;
+    int size = 3;
+
+    Derived(String name) {
+        this.name = name;
+        System.out.println("Derived ctor");
+    }
+
+    @Override
+    void describe() { System.out.println("Derived.describe: prefix=" + prefix + ", name=" + name + ", size=" + size); }
 }
 ```
 
 ```
 Base ctor
-Derived.Describe: prefix=Hello, name=[]    ← name còn null: thân Derived chưa chạy
+Derived.describe: prefix=null, name=null, size=0    ← Derived chưa chạy dòng nào
 Derived ctor
 ```
 
 | Câu hỏi | Đáp |
 | --- | --- |
-| 1. `Base()` gọi `Describe()` → bản nào? | `Derived.Describe`: type pointer đã trỏ MethodTable `Derived` từ lúc cấp bộ nhớ → tra slot ra bản override (C.1) |
-| 2. Vì sao `prefix = "Hello"`? | Field initializer chạy ở đầu `Derived(...)`, **trước** `base()` (C.4) |
-| 3. Vì sao `name` còn `null`? | `this.name = name` nằm trong thân `Derived(...)`, chạy **sau** khi `Base()` xong |
+| 1. `Base()` gọi `describe()` → bản nào? | `Derived.describe`: klass pointer đã trỏ `Klass` `Derived` từ lúc cấp bộ nhớ → tra vtable ra bản override (C.1) |
+| 2. `prefix` có initializer `= "Hello"`, sao còn `null`? | Field initializer của `Derived` chạy **sau** khi `super()` trả về (C.4) — lúc `describe()` chạy nó chưa tới lượt.<br>C#: field initializer chạy trước `base()` → in `prefix=Hello` |
+| 3. Vì sao `name` là `null`, `size` là 0? | Chưa ai gán: thân `Derived(...)` và initializer `size = 3` đều chạy sau `Base()`.<br>Giá trị đang thấy có sẵn từ lúc cấp bộ nhớ |
+| 4. Đổi thành `final String prefix = "Hello";` thì sao? | In `prefix=Hello`: field `final` + giá trị hằng = **hằng compile-time** → javac chép thẳng `"Hello"` vào chỗ dùng, không đọc field |
 
 ## 2. Vì sao nguy hiểm
 
 - Override chạy trên object **chưa khởi tạo xong**.
-  - `Describe` viết `name.ToUpper()` → `NullReferenceException` ngay trong `new`.
-  - `readonly` vẫn bị thấy 2 giá trị: `null` rồi `"an"`.
+  - `describe` viết `name.toUpperCase()` → `NullPointerException` ngay trong `new`.
+  - Field `final` vẫn bị thấy 2 giá trị: `null` rồi `"an"`.
 - Hai bên không biết nhau:
   - Người viết `Base` không biết override đụng field nào.
   - Người viết `Derived` không biết `Base` gọi method đó trong constructor.
-- C# đặt field initializer trước `base()` để giảm rủi ro — chỉ cứu được field có initializer.
-- Java: `super()` chạy trước field initializer → cả `prefix` cũng `null`.
-- Cảnh báo của .NET analyzer: **CA2214** (*Do not call overridable methods in constructors*).
+- Java nặng hơn C#: field initializer của lớp con cũng chưa chạy → **không field nào** của lớp con dùng được.
+- Vì sao Java vẫn đặt `super()` trước field initializer: initializer được dùng `this`, gọi method, đọc field cha → phần cha phải khởi tạo xong trước.
+- javac (JDK 21+) có lint `-Xlint:this-escape` cảnh báo constructor để lộ `this` ra ngoài trước khi lớp con khởi tạo xong (gọi method override được là một kiểu) — phải bật bằng tay.
 
 ## 3. Cách tránh
 
-- Không gọi virtual / abstract trong constructor; gọi qua method không virtual mà method đó gọi virtual → vẫn dính.
-- Gọi an toàn: method `private`, không virtual, `sealed override`, mọi method của `sealed class`.
-- Lớp con cần tùy biến lúc khởi tạo → truyền qua tham số constructor (`: base(x)`).
-- Gán qua object initializer còn muộn hơn cả thân constructor → [[C.4_Thu_tu_khoi_tao#5. Object initializer chạy sau constructor]].
+- Không gọi method override được trong constructor; gọi qua method `final` mà method đó lại gọi method override được → vẫn dính.
+- Gọi an toàn: method `private`, `final`, `static`, mọi method của `final class` (C.2).
+- Lớp con cần tùy biến lúc khởi tạo → truyền qua tham số constructor (`super(x)`), lớp cha tự lưu.
+- JDK 25 (flexible constructor bodies): gán field **trước** `super()`:
+
+```java
+Derived(String name) {
+    this.name = name;              // trước super(): Base() gọi describe() đã thấy name = "an"
+    super();
+    System.out.println("Derived ctor");
+}
+```
+
+- Trước `super()` chỉ được gán field **chưa có initializer**; chưa được đọc field / gọi method của object.
+  - `prefix = "Hello"` có initializer → vẫn chạy sau `super()`, vẫn `null` lúc `Base()` gọi `describe()`.
+- Factory method: constructor chỉ gán field; bước cần gọi method override được → gọi sau khi `new` xong:
+
+```java
+static Derived create(String name) {
+    var d = new Derived(name);
+    d.init();                      // object đã khởi tạo xong mới gọi
+    return d;
+}
+```
+
+- Constructor để `private` (hoặc không `public`) → bên ngoài buộc đi qua `create`, không quên gọi `init()`.

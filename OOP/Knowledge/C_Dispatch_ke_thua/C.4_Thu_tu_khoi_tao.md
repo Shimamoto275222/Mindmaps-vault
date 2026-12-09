@@ -1,154 +1,165 @@
 # C.4 Thứ tự khởi tạo
 
-Liên quan: [[oop_learning_plan]] · Trước: [[C.3_Overloading_va_overriding]] · Sau: [[C.5_Goi_virtual_method_trong_constructor]] · Nền: [[0.1_Class_va_object#Static constructor và instance constructor]]
+Liên quan: [[oop_learning_plan]] · Trước: [[C.3_Overloading_va_overriding]] · Sau: [[C.5_Goi_virtual_method_trong_constructor]] · Nền: [[0.1_Class_va_object]] (static / instance, khởi tạo class) · Bytecode: [[C.1.1_Bytecode_invokevirtual_invokespecial]] (constructor `Dog()`)
 
-> - Instance constructor chạy 3 bước: field initializer → `base(...)` → thân.
-> - ⇒ Field initializer chạy từ **con lên cha**, thân constructor chạy từ **cha xuống con**.
-> - Không ghi `: base(...)` → compiler tự thêm `: base()`.
-> - `: this(...)` gọi constructor khác cùng class; chỉ constructor cuối chuỗi chạy field initializer và gọi `base`.
-> - Phần static (static field initializer → thân static constructor) chạy tối đa 1 lần, khi **chính class đó** được dùng lần đầu.
-> - Static không nối chuỗi lên cha → `new Derived()`: static của **con chạy trước cha**.
-> - Object initializer `{ ... }` chạy **sau khi toàn bộ constructor xong** → constructor không thấy giá trị gán qua `{ }`.
+> - Tạo object: cấp bộ nhớ (field = 0 / `null` / `false`, ghi klass pointer) → constructor chạy 3 bước: `super(...)` → field initializer + instance initializer block (theo thứ tự viết) → phần còn lại của thân.
+> - ⇒ Cả field initializer lẫn thân constructor đều chạy từ **cha xuống con**.
+> - Không ghi `super(...)` / `this(...)` → javac tự thêm `super()`.
+> - `this(...)` gọi constructor khác cùng class; constructor gọi `this(...)` **không** chạy field initializer — chỉ constructor gọi `super(...)` mới chạy.
+> - Khởi tạo class (static field initializer + `static { }`, theo thứ tự viết) chạy tối đa 1 lần, khi class được **dùng chủ động lần đầu**.
+> - Khởi tạo class nối chuỗi lên cha: **lớp cha khởi tạo trước** lớp con.
+> - Java không có object initializer `{ Name = … }` như C#.
 
 ## 1. Ví dụ
 
-```csharp
-Console.WriteLine("--- A");
-_ = Derived.Tag;          // đọc static field rồi bỏ đi (_ = discard)
-Console.WriteLine("--- B");
-new Derived(5);
-
-static class L
-{
-    public static string Log(string s) { Console.WriteLine(s); return s; }
+```java
+class Lab {
+    void main() {
+        System.out.println("--- A");
+        String tag = Derived.TAG;         // đọc static field
+        System.out.println("--- B");
+        new Derived(5);
+    }
 }
 
-class Base
-{
-    static string sb = L.Log("Base: static field");
-    static Base() { L.Log("Base: static ctor"); }
-
-    string fb = L.Log("Base: field");
-    public Base(int x) { L.Log($"Base: ctor({x})"); }
+class L {
+    static String log(String s) { System.out.println(s); return s; }
 }
 
-class Derived : Base
-{
-    public static string Tag = L.Log("Derived: static field");
-    static Derived() { L.Log("Derived: static ctor"); }
+class Base {
+    static String sb = L.log("Base: static field");
+    static { L.log("Base: static block"); }
 
-    string fd = L.Log("Derived: field");
-    public Derived() : base(1) { L.Log("Derived: ctor()"); }
-    public Derived(int x) : this() { L.Log($"Derived: ctor({x})"); }
+    String fb = L.log("Base: field");
+    { L.log("Base: instance block"); }
+    Base(int x) { L.log("Base: ctor(" + x + ")"); }
+}
+
+class Derived extends Base {
+    static final String TAG = L.log("Derived: static field");   // gọi method → không phải hằng compile-time
+    static { L.log("Derived: static block"); }
+
+    String fd = L.log("Derived: field");
+    Derived() { super(1); L.log("Derived: ctor()"); }
+    Derived(int x) { this(); L.log("Derived: ctor(" + x + ")"); }
 }
 ```
 
 ```
 --- A
-Derived: static field     ← Derived.Tag: Derived dùng lần đầu → phần static của Derived
-Derived: static ctor
---- B                     ← Derived(int) có : this() → không có field initializer, gọi Derived()
-Derived: field            ← Derived(): field initializer, trước base(1)
-Base: static field        ← base(1): Base dùng lần đầu → phần static của Base
-Base: static ctor
-Base: field               ← Base(int): field initializer
-Base: ctor(1)             ← thân Base(int)
+Base: static field        ← Derived.TAG: khởi tạo class Derived → lớp cha Base trước
+Base: static block
+Derived: static field
+Derived: static block
+--- B                     ← Derived(int) có this() → không chạy field initializer, gọi Derived()
+Base: field               ← Derived() gọi super(1) → Base(int): super() ngầm, rồi field initializer
+Base: instance block
+Base: ctor(1)             ← phần còn lại thân Base(int)
+Derived: field            ← super(1) xong → field initializer của Derived
 Derived: ctor()           ← thân Derived()
 Derived: ctor(5)          ← thân Derived(int)
 ```
 
 | Câu hỏi | Đáp |
 | --- | --- |
-| 1. Phần A sao không có dòng nào của `Base`? | Chỉ dùng static của `Derived`.<br>Static constructor không gọi static của cha → `Base` chưa bị dùng |
-| 2. Phần B sao không còn static của `Derived`? | Đã chạy ở A; static chạy tối đa 1 lần |
-| 3. Sao `Derived: field` in trước mọi dòng của `Base`? | Field initializer nằm ở đầu `Derived()`, trước `base(1)` |
-| 4. `Derived: field` in mấy lần? | 1 lần: `Derived(int)` có `: this()` → không được chép field initializer |
-| 5. Bỏ `: base(1)` thì sao? | ❌ CS7036: compiler tự thêm `base()` nhưng `Base` chỉ có `Base(int)` |
+| 1. Phần A sao có dòng của `Base`, lại in trước `Derived`? | Khởi tạo class `Derived` bắt buộc khởi tạo lớp cha `Base` trước (nếu chưa).<br>C#: static không nối chuỗi lên cha → phần A chỉ có `Derived` |
+| 2. Phần B sao không còn dòng static? | Đã chạy ở A; khởi tạo class tối đa 1 lần |
+| 3. Sao `Derived: field` in sau mọi dòng của `Base`? | Field initializer của `Derived` nằm **sau** lời gọi `super(1)` trong `Derived()`.<br>C#: ngược lại, field initializer chạy trước `base(1)` |
+| 4. `Derived: field` in mấy lần? | 1 lần: `Derived(int)` gọi `this()` → không được chép field initializer |
+| 5. Bỏ `super(1)` thì sao? | ❌ `error: constructor Base in class Base cannot be applied to given types;`<br>javac tự thêm `super()` nhưng `Base` chỉ có `Base(int)` |
 
-## 2. Field initializer là code
+## 2. Field initializer và initializer block là code
 
-- Field initializer (`string fd = L.Log(...)`) nằm trong thân class, không tự chạy.
-- Compiler chép nó vào **đầu mọi instance constructor**, trừ constructor có `: this(...)`.
-- Static field initializer → chép vào static constructor (không viết thì compiler tự tạo).
+- Field initializer (`String fd = L.log(...)`) và instance initializer block (`{ ... }` trong thân class) không tự chạy.
+- javac chép chúng, theo thứ tự viết, vào **mọi constructor gọi `super(...)`** (tường minh hoặc ngầm), ngay **sau** lời gọi `super(...)`.
+  - Constructor gọi `this(...)` không được chép.
+- Static field initializer + `static { }` → javac gộp theo thứ tự viết thành một method khởi tạo class (`<clinit>`).
 
-```csharp
-// compiler hiểu là (ý tưởng, C# không cho viết như vậy)
-public Derived()      { fd = L.Log("Derived: field"); base(1); L.Log("Derived: ctor()"); }
-public Derived(int x) { this(); L.Log($"Derived: ctor({x})"); }   // không có fd = ...
+```java
+// javac sinh ra (ý tưởng)
+Derived()      { super(1); fd = L.log("Derived: field"); L.log("Derived: ctor()"); }
+Derived(int x) { this(); L.log("Derived: ctor(" + x + ")"); }   // không có fd = ...
+static <clinit>() { TAG = L.log("Derived: static field"); L.log("Derived: static block"); }
 ```
 
-| Bước | Instance constructor | Static constructor |
+| Bước | Constructor | Khởi tạo class |
 | --- | --- | --- |
-| 1 | Field initializer, theo thứ tự khai báo<br>Bỏ bước này nếu có `: this(...)` | Static field initializer, theo thứ tự khai báo |
-| 2 | `base(...)` hoặc `this(...)` | Không có: không gọi static của cha.<br>Ghi `static Derived() : base()` → ❌ CS0514 |
-| 3 | Thân `{ }` | Thân `{ }` |
+| 1 | `super(...)` hoặc `this(...)` | Lớp cha khởi tạo trước, nếu chưa (JVM lo, không nằm trong `<clinit>`) |
+| 2 | Field initializer + instance block, theo thứ tự viết<br>Bỏ bước này nếu có `this(...)` | Static field initializer + `static { }`, theo thứ tự viết |
+| 3 | Phần còn lại của thân | — |
 
-- Field initializer chạy mỗi lần `new` → `List<Item> _items = new();` cho mỗi object một list riêng.
-- Chạy trước `base()` → object chưa khởi tạo xong → field initializer không dùng được `this`.
-  - `string b = a + "x";` (`a` là field instance) → ❌ CS0236 → gán trong thân constructor.
+- Field initializer chạy mỗi lần `new` → `List<Item> items = new ArrayList<>();` cho mỗi object một list riêng.
+- Chạy sau `super()` → object cha đã khởi tạo xong → field initializer dùng được `this`, field khai báo phía trên, method.
+  - `String b = a + "x";` (`a` là field khai báo phía trên) → hợp lệ (C#: lỗi CS0236).
+  - Dùng tên trần của field khai báo **phía dưới** → `error: illegal forward reference`.
 - Thân constructor ghi đè giá trị của field initializer, nhưng field initializer vẫn chạy.
-  - ⚠️ `_items = new();` + thân gán `_items = new List<Item>(1000);` → mỗi `new` tạo 2 list, list đầu thành rác.
-- Field không có `= ...` → không chạy code; 0 / `null` có sẵn từ lúc cấp bộ nhớ (0.1).
+  - ⚠️ `items = new ArrayList<>();` + thân gán `items = new ArrayList<>(1000);` → mỗi `new` tạo 2 list, list đầu thành rác.
+- Field không có `= ...` → không chạy code; 0 / `null` / `false` có sẵn từ lúc cấp bộ nhớ (0.1).
 
-## 3. `: base(...)`, `: this(...)` và default constructor
+## 3. `super(...)`, `this(...)` và default constructor
 
-```csharp
-public Point() : this(0, 0) { }                // gọi constructor khác cùng class
-public Point(int x, int y) { X = x; Y = y; }   // constructor chính: ngầm : base()
+```java
+Point() { this(0, 0); }                              // gọi constructor khác cùng class
+Point(int x, int y) { this.x = x; this.y = y; }      // constructor chính: ngầm super()
 ```
 
 | Cách viết | Gọi |
 | --- | --- |
-| `: base(...)` | Constructor lớp cha |
-| `: this(...)` | Constructor khác cùng class, chọn overload theo đối số (C.3) |
-| Không ghi | Compiler tự thêm `: base()` |
+| `super(...)` | Constructor lớp cha |
+| `this(...)` | Constructor khác cùng class, chọn overload theo đối số (C.3) |
+| Không ghi | javac tự thêm `super()` |
 
-- Constructor được gọi chạy trọn vẹn → rồi mới tới thân của constructor gọi nó.
-- Mỗi constructor ghi tối đa 1 trong 2; gọi vòng tròn → ❌ CS0768.
+- Constructor được gọi chạy trọn vẹn → rồi mới tới phần sau của constructor gọi nó.
+- Mỗi constructor ghi tối đa 1 lời gọi `super(...)` / `this(...)`; gọi vòng tròn → `error: recursive constructor invocation`.
+- Trước JDK 25 lời gọi đó bắt buộc là câu lệnh đầu tiên.
+  - JDK 25 (flexible constructor bodies) cho viết lệnh **trước** nó: kiểm tra tham số, tính giá trị, gán field chưa có initializer — nhưng chưa được dùng `this` theo cách khác → ứng dụng ở [[C.5_Goi_virtual_method_trong_constructor]] mục 3.
 - Object con chứa field của cha (0.1) → không có cách tạo object con mà bỏ qua constructor cha.
-- `: this(...)` khác từ khóa `this` (object hiện tại, 0.1).
+- `this(...)` khác từ khóa `this` (object hiện tại, 0.1).
 
-| Bạn viết | Compiler sinh `public X()`? |
+| Bạn viết | javac sinh `X()`? |
 | --- | --- |
-| Không viết constructor nào | ✅ `public X() : base() { }` |
-| Chỉ `X(int x)` | ❌ → `new X()` và `: base()` ngầm ở lớp con đều lỗi CS7036 |
-| Chỉ `static X()` | ✅ static không tính |
+| Không viết constructor nào | ✅ `X() { super(); }`, cùng mức truy cập với class |
+| Chỉ `X(int x)` | ❌ → `new X()` và `super()` ngầm ở lớp con đều lỗi `constructor X in class X cannot be applied to given types;` |
+| Chỉ `static { }` | ✅ static không tính |
 
 - Lý do: viết `X(int x)` = muốn mọi object đều có `x`.
-- `struct` khác: `new S()` luôn dùng được, mọi field = 0.
 
-## 4. Phần static chạy khi nào
+## 4. Khởi tạo class chạy khi nào
 
-- Chạy khi **chính class đó** được dùng lần đầu (tạo object hoặc dùng static member); tối đa 1 lần.
-- Không nối chuỗi lên cha:
-  - Static của `Derived` chỉ khởi tạo field static của riêng `Derived` → không cần gì từ `Base`.
-  - Khác object: object con chứa field của cha → bắt buộc gọi `base()`.
-- ⇒ `new Derived()`: static `Derived` trước; static `Base` chen vào lúc `base()` được gọi, sau field initializer của `Derived`.
-- Chỉ chắc chắn khi class **có static constructor viết tay**; không có → thời điểm không chắc chắn (lan ra, chưa đào).
-- Vì sao field initializer chạy trước `base()` → [[C.5_Goi_virtual_method_trong_constructor]].
-- Java ngược lại: `super()` trước, rồi mới tới field initializer của lớp con.
+- Chạy khi class được **dùng chủ động lần đầu**; tối đa 1 lần:
+  - `new X()`;
+  - gọi static method;
+  - đọc / ghi static field (trừ hằng compile-time);
+  - reflection `Class.forName("X")`;
+  - khởi tạo một lớp con của `X`.
+- Nối chuỗi lên cha: khởi tạo `Derived` → `Base` trước (nếu chưa).
+  - C#: static không nối chuỗi lên cha → `new Derived()` chạy static của con trước cha.
+- Thời điểm xác định theo đặc tả (lười, lúc dùng lần đầu) — không phụ thuộc có viết `static { }` hay không.
+- ⭐ Bẫy hằng: `static final String TAG = "x";` (giá trị hằng) → javac chép thẳng `"x"` vào chỗ đọc → đọc `Derived.TAG` **không** khởi tạo `Derived`.
+  - Ví dụ ở mục 1 dùng `L.log(...)` để `TAG` không phải hằng.
+- Đọc static field của cha qua tên lớp con (`Derived.sb`) → chỉ khởi tạo class **khai báo** field đó (`Base`), không khởi tạo `Derived`.
+- JVM giữ khóa trong lúc khởi tạo class → an toàn đa luồng, chỉ một thread chạy `<clinit>` (nền của kiểu singleton lười "holder class").
+- `static { }` ném exception → lần đầu `ExceptionInInitializerError`; các lần dùng sau → `NoClassDefFoundError` (class hỏng tới hết lần chạy).
+- Vì sao field initializer chạy sau `super()`, và cái giá → [[C.5_Goi_virtual_method_trong_constructor]].
 
-## 5. Object initializer chạy sau constructor
+## 5. Không có object initializer
 
-```csharp
-var d = new Derived { Name = "an", Age = 30 };
+- C#: `new Derived { Name = "an" }` gán property sau khi constructor chạy xong; Java không có cú pháp này.
+- Thay thế:
+  - Giá trị constructor cần dùng (kiểm tra hợp lệ, tính field khác) → nhận qua **tham số constructor**.
+  - Nhiều tham số tùy chọn → builder, vd `HttpRequest.newBuilder().uri(...).build()`.
+  - Dữ liệu thuần → `record` + constructor (B.5).
+- ⚠️ Trông giống nhưng khác hẳn: "double brace initialization".
 
-// compiler hiểu là (ý tưởng)
-var tmp = new Derived();   // chạy trọn chuỗi constructor
-tmp.Name = "an";           // rồi mới gán, theo thứ tự viết
-tmp.Age = 30;
-var d = tmp;               // gán xong hết mới vào d
+```java
+var list = new ArrayList<String>() {{ add("a"); add("b"); }};
+System.out.println(list.getClass() == ArrayList.class);   // false
 ```
 
-| Bước | Chạy gì |
-| --- | --- |
-| 1 | Cấp bộ nhớ: field = 0 / `null`, ghi type pointer |
-| 2 | Field initializer: con lên cha |
-| 3 | Thân constructor: cha xuống con |
-| 4 | **Object initializer** `{ ... }`: theo thứ tự viết |
-| 5 | Gán vào biến `d` |
-
-- Constructor (kể cả thân `Derived`) **không thấy** giá trị gán qua `{ }`.
-- Property `init`, `required` cũng gán ở bước 4.
-- Giá trị constructor cần dùng (kiểm tra hợp lệ, tính field khác) → nhận qua **tham số constructor**.
-- Phép gán trong `{ }` ném exception → `d` không được gán (chưa tới bước 5).
+- Ngoặc ngoài = **lớp con ẩn danh** của `ArrayList`; ngoặc trong = instance initializer block của lớp con đó.
+  - Chạy sau `super()` của lớp con ẩn danh = sau toàn bộ constructor `ArrayList` (mục 2) → cùng thứ tự như object initializer của C#.
+- Cái giá:
+  - Mỗi chỗ viết sinh thêm một class.
+  - Viết trong instance method → lớp ẩn danh giữ reference ngầm tới object bao ngoài → dễ rò bộ nhớ.
+  - `getClass()` không còn là `ArrayList`.
+- ⇒ Dùng `List.of(...)` / `new ArrayList<>(List.of(...))` thay cho double brace.

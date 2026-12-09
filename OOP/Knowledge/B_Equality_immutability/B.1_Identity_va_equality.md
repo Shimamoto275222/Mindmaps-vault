@@ -1,124 +1,135 @@
 # B.1 Identity và equality
 
-Liên quan: [[oop_learning_plan]] · Trước: [[A.6_Struct_mutable]] · Sau: [[B.2_Hop_dong_Equals_GetHashCode]] · Nền: [[A.4_Boxing_unboxing]] (`==` trên 2 hộp) · IL: [[B.1.1_IL_equality_va_Object]]
+Liên quan: [[oop_learning_plan]] · Trước: [[A.6_Object_mutable_va_aliasing]] · Sau: [[B.2_Hop_dong_equals_hashCode]] · Nền: [[A.4_Boxing_unboxing]] (cache `Integer`) · Bytecode: [[B.1.1_Bytecode_equality_va_Object]]
 
 > - **Identity** = cùng một object (cùng địa chỉ).
 > - **Equality** = hai object được coi là bằng nhau theo nghĩa nghiệp vụ.
-> - C# có 3 cách so:
->   - `ReferenceEquals` luôn so identity.
->   - `Equals` là **virtual** → chọn lúc chạy theo **kiểu thật**.
->   - `==` là **static** (`op_Equality`) → chọn lúc compile theo **kiểu khai báo**; class không overload thì so reference.
-> - Vì vậy cùng 2 object `Money`, khai báo `object` thì `==` ra `False` còn `Equals` ra `True`.
-> - Java không cho overload operator → `==` trên object **luôn** so reference, so giá trị phải `.equals()`.
+> - Java có 2 cách so:
+>   - `==` trên reference **luôn** so identity — Java không cho overload toán tử.
+>   - `equals` là method **virtual** của `Object` → chọn code lúc chạy theo **class thật** của object; bản mặc định của `Object` so identity.
+> - Vì vậy 2 object `Money` cùng số tiền: `==` ra `false`, `equals` ra `true` — khai báo `Money` hay `Object` đều vậy.
+> - Gọi `a.equals(b)` khi `a` là `null` → `NullPointerException`; `Objects.equals(a, b)` an toàn null.
+> - Bẫy: `==` trên `Integer` (cache -128..127) và `String` (string pool) đôi khi ra `true` — trùng hợp identity, không phải so giá trị.
+> - C#: `==` overload được và chọn theo kiểu khai báo — Java không có chuyện đó.
 
-```csharp
-var m1 = new Money(10);
-var m2 = new Money(10);
-object o1 = m1, o2 = m2;
+```java
+import java.util.*;
 
-Console.WriteLine(m1 == m2);                   // (1) True
-Console.WriteLine(m1.Equals(m2));              // (2) True
-Console.WriteLine(ReferenceEquals(m1, m2));    // (3) False
-Console.WriteLine(o1 == o2);                   // (4) False
-Console.WriteLine(o1.Equals(o2));              // (5) True
+class Lab {
+    void main() {
+        var m1 = new Money(10);
+        var m2 = new Money(10);
+        Object o1 = m1, o2 = m2;
 
-class Money
-{
-    public decimal Amount;
-    public Money(decimal amount) => Amount = amount;
+        System.out.println(m1 == m2);                  // (1) false
+        System.out.println(m1.equals(m2));             // (2) true
+        System.out.println(o1 == o2);                  // (3) false
+        System.out.println(o1.equals(o2));             // (4) true
+        System.out.println(o1 == m1);                  // (5) true
 
-    public override bool Equals(object? obj) => obj is Money m && m.Amount == Amount;
-    public override int GetHashCode() => Amount.GetHashCode();
+        Money none = null;
+        System.out.println(Objects.equals(none, m1));  // (6) false
+        System.out.println(none.equals(m1));           // (7) NullPointerException
+    }
+}
 
-    public static bool operator ==(Money? a, Money? b) => a?.Amount == b?.Amount;
-    public static bool operator !=(Money? a, Money? b) => !(a == b);
+class Money {
+    final int amount;
+    Money(int amount) { this.amount = amount; }
+
+    @Override
+    public boolean equals(Object obj) {
+        return obj instanceof Money m && m.amount == amount;
+    }
+
+    @Override
+    public int hashCode() { return Integer.hashCode(amount); }
 }
 ```
 
 | Câu hỏi | Đáp |
 | --- | --- |
-| 1. (1)–(5) in gì? | `True` · `True` · `False` · `False` · `True`<br>(4) khai báo `object` → `==` của `object` so reference.<br>(5) virtual → `Money.Equals` |
-| 2. Java viết lại `Money`, `m1 == m2` in gì? | `false` — Java không overload operator, `==` trên object luôn so reference |
-| 3. `op_Equality` là hàm `Equals` à? | Không — là **tên method compiler đặt cho `operator ==`**, static, độc lập với `Equals` (virtual) |
-| 4. `Money` không kế thừa gì sao override được `Equals`? | Compiler tự cho lớp cha là `System.Object` — mọi class đều có gốc `Object` |
+| 1. (1)–(7) in gì? | `false` · `true` · `false` · `true` · `true` · `false` · `NullPointerException`<br>(1), (3): 2 object khác nhau → `==` so địa chỉ.<br>(5): `o1` và `m1` trỏ cùng một object |
+| 2. (4) khai báo `Object` mà vẫn chạy `Money.equals`? | Có — `equals` virtual, chọn theo **klass pointer** của object thật, không theo kiểu khai báo |
+| 3. Sao không cho `m1 == m2` so `amount` như C#? | Java không có operator overloading → `==` trên reference luôn so địa chỉ, so giá trị phải gọi `equals` |
+| 4. `Money` không `extends` gì sao override được `equals`? | javac tự ghi lớp cha là `java.lang.Object` — mọi class đều có gốc `Object` |
 
-## 1. `==` chọn lúc compile, `Equals` chọn lúc chạy
-| | `==` | `Equals` |
+## 1. `==` so identity, `equals` chọn lúc chạy
+| | `==` | `equals` |
 | --- | --- | --- |
-| Bản chất | **static** method `op_Equality` | **virtual** method |
-| Chọn lúc | **compile**, theo **kiểu khai báo** | **runtime**, theo **type pointer** của object thật |
-| (1) `m1 == m2` — khai báo `Money` | `Money.op_Equality` → so `Amount` → `True` | |
-| (4) `o1 == o2` — khai báo `object` | `==` của `object` → so reference → `False` | |
-| (5) `o1.Equals(o2)` | | theo type pointer → `Money.Equals` → `True` |
+| Bản chất | **toán tử** của ngôn ngữ, không overload được | **instance method virtual** của `Object` |
+| Trên reference so gì | 2 địa chỉ (identity) — luôn vậy | do class tự viết.<br>Không override → bản của `Object`: `this == obj` |
+| Chọn lúc | không có gì để chọn — javac sinh sẵn lệnh so 2 reference | **runtime**, theo **klass pointer** của object thật → vtable |
+| (1) `m1 == m2`, (3) `o1 == o2` | so địa chỉ → `false` | |
+| (2) `m1.equals(m2)`, (4) `o1.equals(o2)` | | `Money.equals` → `true` |
 
-IL từng lệnh, theo dõi stack: [[B.1.1_IL_equality_va_Object]].
+Bytecode từng lệnh, theo dõi stack: [[B.1.1_Bytecode_equality_va_Object]].
 
-- ⭐ `==` **không có polymorphism** — biến khai báo `object` thì so reference, dù object thật là `Money`.
-- `ReferenceEquals(a, b)` luôn so identity, không override được.
-  - `a is null` cũng không bao giờ gọi `==` đã overload.
-- ⭐ Bẫy `==` trong generic — compile `Same` thì chưa biết `T` có overload `==` không → chỉ chọn được `==` của `object`:
-  ```csharp
-  static bool Same<T>(T a, T b) where T : class => a == b;
-  Same(new Money(10), new Money(10));   // False — so reference, kể cả T = string
+- ⭐ Kiểu khai báo **không** làm đổi `==`: biến `Money` hay `Object` đều so reference.
+- ⭐ `equals` có polymorphism: biến khai báo `Object` vẫn chạy `Money.equals` (vtable — C.1).
+- Code generic (`<T> boolean same(T a, T b)`) cũng vậy: `a == b` so reference, so giá trị → `a.equals(b)` / `Objects.equals(a, b)`.
+- `==` trên primitive (`int`, `double`…) so **giá trị** — primitive không có identity.
+- `==` an toàn và đúng khi: so với `null`, so hằng `enum` (mỗi hằng một object duy nhất), cố ý so identity.
+
+## 2. `equals` tự viết và `null`
+- Gọi method trên biến `null` → `NullPointerException` → (7) `none.equals(m1)` nổ trước khi vào `equals`.
+- `Objects.equals(a, b)` (JDK 7) xử lý null giúp:
+  ```java
+  // java.util.Objects.equals — source JDK
+  return (a == b) || (a != null && a.equals(b));
+  // cùng object / cả 2 null → true · a null, b không → false · còn lại → a.equals(b) (virtual)
   ```
-  - Code generic muốn so giá trị → `EqualityComparer<T>.Default.Equals(a, b)`.
-
-## 2. `op_Equality` và `Equals` — 2 method độc lập
-```csharp
-public static bool operator ==(Money? a, Money? b) => ...;
-// compiler dịch thành static method bình thường, tên theo quy ước:
-public static bool op_Equality(Money? a, Money? b) => ...;
-```
-
-| | `op_Equality` (`operator ==`) | `Equals` |
-| --- | --- | --- |
-| Loại | **static**, 2 tham số, không `this` | **instance virtual**, `this` + 1 tham số |
-| Có từ đâu | chỉ khi class **tự viết** `operator ==` | **mọi** object — thừa kế từ `object` |
-| Mặc định của class | không có → compiler so 2 địa chỉ (reference) | `object.Equals` — so reference |
-| Gọi | chỉ qua ký hiệu `==` (gọi thẳng `Money.op_Equality(...)` → **CS0571**) | `a.Equals(b)` |
-
-- Tên operator khác: `!=` → `op_Inequality` · `+` → `op_Addition` · ép kiểu ngầm → `op_Implicit`.
-- Độc lập ⇒ dễ **lệch nhau** (`==` so giá trị, `Equals` so reference).
-  - Compiler chỉ cảnh báo: **CS0660** (có `==`, chưa override `Equals`), **CS0661** (chưa override `GetHashCode` — B.2).
-- ⭐ Quy ước: logic so sánh viết **một lần** trong `Equals`, `==` gọi lại:
-  ```csharp
-  public static bool operator ==(Money? a, Money? b) => Equals(a, b);
-  // object.Equals(a, b) static: cùng object → true · 1 bên null → false · còn lại → a.Equals(b) (virtual)
-  ```
-- `record` (B.5) sinh sẵn `Equals`, `GetHashCode`, `==`, `!=` khớp nhau.
+- So với hằng: đặt hằng đứng trước — `"admin".equals(role)` không nổ khi `role` là `null`.
+- Viết `equals` chuẩn: tham số **`Object`**, kiểm tra kiểu bằng `instanceof` (pattern `obj instanceof Money m`, Java 16).
+  - `null instanceof Money` → `false` → tự xử lý trường hợp `obj` null.
+- `@Override` chỉ để javac kiểm tra chữ ký — ghi sai (`equals(Money)`) thì báo lỗi thay vì âm thầm thành overload (bẫy ở B.2 mục 6).
+- Override `equals` thì phải override `hashCode` đi cặp (B.2).
+- `record` (B.5) sinh sẵn `equals`, `hashCode`, `toString` khớp nhau.
 
 ## 3. Mọi class ngầm kế thừa `Object`
-- Class không ghi lớp cha → compiler tự ghi lớp cha là `System.Object`.
+- Class không ghi `extends` → javac tự ghi lớp cha là `java.lang.Object`.
   - Constructor nào cũng gọi constructor của `Object` trước (C.4).
-  - IL: [[B.1.1_IL_equality_va_Object]].
+  - Bytecode: [[B.1.1_Bytecode_equality_va_Object]].
 
-| Viết | Lớp cha compiler ghi |
+| Viết | Lớp cha javac ghi |
 | --- | --- |
-| `class Money` | `System.Object` |
-| `struct Point` | `System.ValueType` (→ `Object`) |
-| `enum Color` | `System.Enum` |
-| `int[]` | `System.Array` |
-| `delegate void D()` | `System.MulticastDelegate` |
-| `interface IFoo` | không có lớp cha.<br>Nhưng object implement nó luôn là `Object` → biến `IFoo` vẫn gọi được `Equals`/`ToString` |
+| `class Money` | `java.lang.Object` |
+| `enum Color` | `java.lang.Enum<Color>` (→ `Object`) |
+| `record Point(int x, int y)` | `java.lang.Record` (→ `Object`) — B.5 |
+| `int[]`, `String[]` | `Object` — mảng là object, JVM tự tạo class mảng |
+| `interface Shape` | không có lớp cha.<br>Nhưng object cài nó luôn là `Object` → biến `Shape` vẫn gọi được `equals` / `toString` |
 
 | Member của `Object` | Override? |
 | --- | --- |
-| `Equals(object)`, `GetHashCode()`, `ToString()` | ✅ `virtual` |
-| `Finalize()` | ✅ qua cú pháp `~Money()` (E.4) |
-| `GetType()`, `MemberwiseClone()` | ❌ không virtual |
-| `ReferenceEquals(a, b)`, `Equals(a, b)` | ❌ static |
+| `equals(Object)`, `hashCode()`, `toString()` | ✅ |
+| `clone()` (`protected`) | ✅ — kèm `implements Cloneable` |
+| `finalize()` | ✅ nhưng deprecated (sắp bỏ) |
+| `getClass()`, `wait(…)`, `notify()`, `notifyAll()` | ❌ `final` |
 
-- MethodTable của `Money` **chép các slot virtual của `Object`**.
-  - Override `Equals` → slot `Equals` trỏ sang code của `Money` → gọi qua biến `object` vẫn tới đúng `Money.Equals` (vtable — C.1).
+- `Klass` của `Money` **chép vtable của `Object`** (các method virtual: `equals`, `hashCode`, `toString`…).
+  - Override `equals` → ô `equals` trỏ sang code của `Money` → gọi qua biến `Object` vẫn tới đúng `Money.equals` (vtable — C.1).
 
-## 4. Java
-| | C# | Java |
-| --- | --- | --- |
-| `==` trên class | reference — **trừ khi** class overload (`string`, `Money` trên) | **luôn** reference |
-| So giá trị | `Equals` (hoặc `==` nếu overload) | `.equals()` |
-| So identity chắc chắn | `ReferenceEquals(a, b)`, `a is null` | `==` |
-| Gốc mọi class | `System.Object` | `java.lang.Object` (ngầm `extends Object`) |
-| Override | phải ghi `override` | method mặc định virtual.<br>`@Override` chỉ để compiler kiểm tra |
-
-- Bẫy `Integer` (A.4): `Integer a = 127, b = 127; a == b` → `true` (cache) · `1000` → `false`.
-- `String` `==` cũng so reference (B.3).
+## 4. Bẫy `==`: cache `Integer` và `String`
+- `Integer` là object → `==` so reference như mọi object.
+- Autobox `Integer a = 127` chạy `Integer.valueOf(127)` — **cache sẵn hộp -128..127** (A.4):
+  ```java
+  Integer a = 127, b = 127;
+  System.out.println(a == b);       // true  — cùng hộp trong cache
+  Integer c = 128, d = 128;
+  System.out.println(c == d);       // false — 2 hộp mới
+  System.out.println(c.equals(d));  // true
+  int e = 128;
+  System.out.println(c == e);       // true  — 1 bên là int → unbox c, so giá trị
+  ```
+  - `Long`, `Short`, `Byte` cũng cache -128..127, `Character` cache 0..127; `Double` / `Float` không cache.
+  - Test với số nhỏ thì pass, lên production số lớn thì sai → bug khó thấy.
+- `String`: literal được **intern** (string pool) → 2 literal giống nhau là cùng object (B.3):
+  ```java
+  String s = "hi";
+  System.out.println(s == "hi");              // true  — cùng object trong pool
+  System.out.println(s == new String("hi"));  // false — object mới
+  String part = "h";
+  System.out.println(s == part + "i");        // false — nối lúc chạy → object mới
+  ```
+- ⭐ Quy tắc: so giá trị object (kể cả `Integer`, `String`) **luôn** dùng `equals` / `Objects.equals`.
+  - `==` chỉ cho primitive, `null`, `enum`, hoặc khi cố ý so identity.

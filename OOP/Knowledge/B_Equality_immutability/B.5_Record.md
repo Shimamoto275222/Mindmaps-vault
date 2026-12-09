@@ -1,91 +1,168 @@
 # B.5 `record`
 
-Liên quan: [[oop_learning_plan]] · Trước: [[B.4_Immutability]] · Sau: [[C.1_Static_dispatch_va_dynamic_dispatch]] · Nền: [[B.1_Identity_va_equality]], [[B.2_Hop_dong_Equals_GetHashCode]]
+Liên quan: [[oop_learning_plan]] · Trước: [[B.4_Immutability]] · Sau: [[C.1_Static_dispatch_va_dynamic_dispatch]] · Nền: [[B.1_Identity_va_equality]], [[B.2_Hop_dong_equals_hashCode]]
 
-> - `record` = cách khai báo ngắn cho **class chỉ chứa dữ liệu**.
-> - Một dòng `record Money(decimal Amount, string Currency);` → compiler sinh ctor, property `{ get; init; }`, `Equals` / `GetHashCode` / `==` / `!=` **theo property** (đúng hợp đồng B.2, không quên `==` của B.1), `ToString`, hỗ trợ `with`.
-> - Vẫn là **reference type**: đổi cách so **bằng nhau**, không đổi **identity**.
-> - So và khóa đều **nông**: property `List` → so reference, vẫn sửa được (B.4).
+> - `record` (Java 16) = cách khai báo ngắn cho **class chỉ chứa dữ liệu**.
+> - Một dòng `record Money(long amount, String currency) {}` → javac sinh:
+>   - class **`final`** ngầm, lớp cha `java.lang.Record`.
+>   - field **`private final`** + **canonical constructor** + accessor `amount()` / `currency()` (không phải `getAmount`).
+>   - `equals` / `hashCode` theo **từng component** (đúng hợp đồng B.2), `toString`.
+> - Vẫn là **reference type**: `equals` so giá trị, nhưng `==` **vẫn so identity** (B.1 — Java không overload toán tử).
+> - Không có `with`: muốn "đổi" thì tạo record mới.
+> - Immutable **nông**: component `List` mutable vẫn sửa được, và sửa thì **hash đổi theo** → copy ở compact constructor.
+> - Dùng cho value object / DTO / message; không dùng cho entity (JPA).
 
-```csharp
-var a = new Money(10, "VND");
-var b = new Money(10, "VND");
+```java
+import java.util.*;
 
-Console.WriteLine(a == b);                    // (1) True
-Console.WriteLine(ReferenceEquals(a, b));     // (2) False
+class Lab {
+    void main() {
+        var a = new Money(10, "VND");
+        var b = new Money(10, "VND");
 
-var set = new HashSet<Money> { a };
-Console.WriteLine(set.Contains(b));           // (3) True
+        System.out.println(a == b);              // (1) false
+        System.out.println(a.equals(b));         // (2) true
 
-var c = a with { Amount = 20 };               // with: tạo object MỚI copy từ a, chỉ đổi Amount
-Console.WriteLine(a.Amount);                  // (4) 10
+        var set = new HashSet<Money>();
+        set.add(a);
+        System.out.println(set.contains(b));     // (3) true
 
-record Money(decimal Amount, string Currency);
+        System.out.println(a);                   // (4) Money[amount=10, currency=VND]
+        System.out.println(a.amount());          // (5) 10
+
+        var c = new Money(20, a.currency());     // không có with → tạo object mới
+        System.out.println(a.amount());          // (6) 10
+    }
+}
+
+record Money(long amount, String currency) {}
 ```
 
 | Câu hỏi | Đáp |
 | --- | --- |
-| 1. (1)–(4) in gì? | `True` · `False` · `True` · `10` |
-| 2. Compiler sinh gì để (1), (3) ra `True`? | override `Equals` + `GetHashCode` theo property.<br>Sinh `operator ==` / `!=` gọi `Equals` |
+| 1. (1)–(6) in gì? | `false` · `true` · `true` · `Money[amount=10, currency=VND]` · `10` · `10` |
+| 2. Sao (1) vẫn `false`? | `==` trên reference luôn so identity (B.1); record chỉ sinh `equals` / `hashCode`, không đổi được `==`.<br>C#: record sinh cả `==` → ra `True` |
+| 3. javac sinh gì để (2), (3) ra `true`? | override `equals` + `hashCode` theo từng component |
+| 4. Muốn đổi `amount` thì sao? | Field `final`, không setter → tạo record mới: `new Money(20, a.currency())` hoặc tự viết method `withAmount(…)` trả record mới |
 
-## 1. Bạn viết — compiler sinh
+## 1. Bạn viết — javac sinh
 
-| Bạn viết | Compiler sinh |
+| Bạn viết | javac sinh |
 | --- | --- |
-| `(decimal Amount, string Currency)` sau tên | ctor 2 tham số + 2 property `{ get; init; }` (`init` = chỉ gán được lúc tạo object: ctor, `with`) |
-| *(không viết)* | `Equals`, `GetHashCode`, `==`, `!=` — so **từng property** |
-| *(không viết)* | `ToString()` → `Money { Amount = 10, Currency = VND }` |
-| *(không viết)* | copy ctor + `Clone` cho `with`.<br>`Deconstruct` |
+| `record Money(…)` | `final class Money extends java.lang.Record` |
+| component `(long amount, String currency)` | field `private final long amount`, `private final String currency` |
+| *(không viết)* | **canonical constructor** `Money(long amount, String currency)` — đủ component, đúng thứ tự |
+| *(không viết)* | accessor `amount()`, `currency()` — trả thẳng field |
+| *(không viết)* | `equals`, `hashCode` — so / băm **từng component** |
+| *(không viết)* | `toString()` → `Money[amount=10, currency=VND]` |
+| `Money { … }` (**compact constructor**) | thân chạy trước, javac tự gán `this.amount = amount; …` ở **cuối** — chỗ validate / chuẩn hoá |
 
 Rút gọn (đúng ý, không đúng từng ký tự):
 
-```csharp
-class Money : IEquatable<Money>
-{
-    public decimal Amount { get; init; }
-    public string Currency { get; init; }
+```java
+final class Money extends Record {
+    private final long amount;
+    private final String currency;
 
-    public Money(decimal Amount, string Currency) { this.Amount = Amount; this.Currency = Currency; }
+    Money(long amount, String currency) {          // canonical constructor
+        this.amount = amount;
+        this.currency = currency;
+    }
 
-    // B.2: Equals và GetHashCode đi cặp, dựa trên CÙNG các field
-    public virtual bool Equals(Money? other) =>
-        other is not null
-        && EqualityContract == other.EqualityContract           // cùng kiểu runtime
-        && EqualityComparer<decimal>.Default.Equals(Amount, other.Amount)
-        && EqualityComparer<string>.Default.Equals(Currency, other.Currency);
-    public override bool Equals(object? obj) => Equals(obj as Money);
-    public override int GetHashCode() => /* kết hợp hash của EqualityContract, Amount, Currency */;
+    public long amount() { return amount; }
+    public String currency() { return currency; }
 
-    // B.1: == là static, chọn lúc compile → phải sinh riêng, không thì vẫn so reference
-    public static bool operator ==(Money? l, Money? r) => ReferenceEquals(l, r) || (l?.Equals(r) ?? false);
-    public static bool operator !=(Money? l, Money? r) => !(l == r);
+    // B.2: equals và hashCode đi cặp, dựa trên CÙNG các component
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof Money m                // record là final → instanceof = cùng class
+            && amount == m.amount
+            && Objects.equals(currency, m.currency);
+    }
 
-    public override string ToString() => "Money { Amount = 10, Currency = VND }";
+    @Override
+    public int hashCode() { /* kết hợp hash của amount, currency */ }
+
+    @Override
+    public String toString() { return "Money[amount=" + amount + ", currency=" + currency + "]"; }
 }
 ```
+
+Compact constructor — validate một lần, invariant đúng mãi (B.4 mục 4):
+```java
+record Money(long amount, String currency) {
+    Money {                                        // không ghi danh sách tham số
+        if (amount < 0) throw new IllegalArgumentException("amount < 0");
+        Objects.requireNonNull(currency);
+        currency = currency.toUpperCase(Locale.ROOT);   // gán lại THAM SỐ, không phải field
+    }                                              // javac gán field từ tham số ở đây
+}
+```
+
+- Thêm được: method, field / method `static`, constructor khác (phải gọi `this(…)` về canonical), cài `interface`.
+- Không thêm được field instance — state chỉ là các component.
+- Tách component bằng **record pattern** (Java 21): `if (o instanceof Money(long amt, String cur)) { … }`.
 
 ## 2. `class` thường và `record`
 
 | | `class` thường | `record` |
 | --- | --- | --- |
-| `==` / `Equals` | so **identity** (B.1) | so **giá trị** từng property |
-| Mặc định | sửa được nếu có setter | immutable (nông) |
+| `==` | so **identity** (B.1) | **vẫn** so identity |
+| `equals` / `hashCode` | identity (bản của `Object`) | so **giá trị** từng component |
+| Field | tự khai, sửa được nếu không `final` | `private final` ngầm — immutable (nông) |
+| Lớp cha | `extends` được 1 class | không `extends` được — đã ngầm `extends Record` |
+| Lớp con | được, trừ khi `final` | không — record là `final` |
+| `implements` interface | được | được |
 | Reference type? | có | có — 2 lần `new` = 2 object trên heap |
 
+- Record là `final` + so theo component → không có bẫy lớp con phá đối xứng `equals` (B.2 mục 5).
+- Không có `with`: "sửa" = `new Money(20, a.currency())`.
+  - Hay gặp: tự viết `Money withAmount(long amount) { return new Money(amount, currency); }`.
+
 ## 3. Khi nào dùng
-- ✅ Object **chỉ là dữ liệu của nó** — cùng dữ liệu = coi như một: `Money`, `Address`, DTO request / response, command, query, event.
-  - Ví dụ EShopMicroservices (Basket): `record GetBasketQuery(string UserName)`, `record DeleteBasketCommand(string UserName)` — message chở dữ liệu từ endpoint sang handler, tạo xong không đổi.
+- ✅ Object **chỉ là dữ liệu của nó** — cùng dữ liệu = coi như một:
+  - Value object: `Money`, `Address`, `Point`.
+  - DTO request / response, command, query, event — message chở dữ liệu giữa các tầng, tạo xong không đổi: `record CreateOrderCommand(String customerId, List<String> productIds)`.
+  - Key ghép của `HashMap` (khi mọi component immutable).
+  - Trả nhiều giá trị từ một method.
 - ❌ **Entity** có danh tính riêng, state đổi theo thời gian: `Product`, `Order`.
-  - 2 `Product` cùng tên, giá vẫn là 2 sản phẩm; `Id` quyết định.
+  - 2 `Product` cùng tên, giá vẫn là 2 sản phẩm; `id` quyết định.
+- ❌ Entity JPA (`@Entity`): JPA cần constructor không tham số, field gán được lúc nạp từ DB, tạo lớp con proxy cho lazy loading — record `final` + field `final` không đáp ứng.
+  - Record vẫn hợp làm DTO / projection đọc ra từ query.
 
 ## 4. Cạm bẫy: nông
-- Mỗi property so bằng `Equals` **của kiểu property đó** → property `List` so reference:
-  - `new Order("1", ["a"]) == new Order("1", ["a"])` → `False` (với `record Order(string Id, List<string> Items)`).
-- `init` khóa **property**, không khóa object `List` → `order.Items.Add(...)` vẫn chạy.
-  - Hash **không** đổi theo: `List<T>` không override `GetHashCode` → hash tính theo reference của list (đã chạy thử .NET 10: hash trước / sau `Add` bằng nhau).
-  - ⇒ Không thành phần tử ma trong `HashSet` (B.2): `Contains` vẫn `True`.
-  - Cái giá: equality / hash **không nhìn thấy** nội dung list — chính là cạm bẫy `==` ở trên.
-- `with` copy **reference** của property (A.1.1) → object mới và object cũ **chung** `List` `Items`.
-- ⇒ Value equality thật + immutable thật: **mọi property** phải immutable **và** tự so theo giá trị (`string`, `decimal`, `record` khác).
-  - Collection thì không có sẵn: kể cả `ImmutableArray<T>` (B.4) cũng so reference → phải tự override `Equals` / `GetHashCode` trong record.
-- `record struct`: bản value type — cũng tự sinh `Equals` / `GetHashCode` theo field, không box như `ValueType.Equals` (B.2 vòng 3).
+- Mỗi component so bằng `equals` **của kiểu component đó**:
+  - Component `List` → `ArrayList.equals` so **nội dung** → `new Order("1", List.of("a")).equals(new Order("1", List.of("a")))` → `true` (với `record Order(String id, List<String> items)`).
+  - Component **mảng** (`int[]`, `String[]`) → mảng không override `equals` → so **reference**; `toString` in kiểu `[I@1b6d3586` → tránh mảng trong record, dùng `List`.
+- `final` khoá **field**, không khoá object `List` → `order.items().add(…)` vẫn chạy nếu list truyền vào là `ArrayList`.
+  - ⚠️ Hash **đổi theo**: `ArrayList.hashCode` tính từ nội dung → record đang nằm trong `HashSet` thành **phần tử ma** (B.2 mục 4).
+  - C#: `List<T>` so / băm theo reference nên hash không đổi khi sửa list — Java ngược lại.
+
+```java
+import java.util.*;
+
+class Lab {
+    void main() {
+        var items = new ArrayList<String>(List.of("a"));
+        var order = new Order("1", items);
+        var set = new HashSet<Order>();
+        set.add(order);
+
+        order.items().add("b");                      // final không khoá object List
+        System.out.println(set.contains(order));     // false — hash đổi theo nội dung list
+        System.out.println(set.size());              // 1
+    }
+}
+
+record Order(String id, List<String> items) {}
+```
+
+- Sửa: copy ở compact constructor → accessor trả list không sửa được, bên ngoài giữ list gốc cũng không ảnh hưởng (B.4 mục 2):
+  ```java
+  record Order(String id, List<String> items) {
+      Order {
+          items = List.copyOf(items);
+      }
+  }
+  ```
+- ⇒ Value equality thật + immutable thật: **mọi component** phải immutable **và** tự so theo giá trị (`String`, `Integer`, `long`, record khác, `List.copyOf` chứa phần tử immutable).
