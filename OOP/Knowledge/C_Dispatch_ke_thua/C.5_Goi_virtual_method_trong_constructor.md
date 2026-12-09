@@ -53,6 +53,7 @@ Derived ctor
 | 2. `prefix` có initializer `= "Hello"`, sao còn `null`? | Field initializer của `Derived` chạy **sau** khi `super()` trả về (C.4) — lúc `describe()` chạy nó chưa tới lượt.<br>C#: field initializer chạy trước `base()` → in `prefix=Hello` |
 | 3. Vì sao `name` là `null`, `size` là 0? | Chưa ai gán: thân `Derived(...)` và initializer `size = 3` đều chạy sau `Base()`.<br>Giá trị đang thấy có sẵn từ lúc cấp bộ nhớ |
 | 4. Đổi thành `final String prefix = "Hello";` thì sao? | In `prefix=Hello`: field `final` + giá trị hằng = **hằng compile-time** → javac chép thẳng `"Hello"` vào chỗ dùng, không đọc field |
+| 5. `prefix=null` hay `prefix=` (rỗng)? | `prefix=null`: Java nối chuỗi với reference `null` ra chữ `"null"`.<br>C#: `"a" + null` → `"a"` (null thành chuỗi rỗng) |
 
 ## 2. Vì sao nguy hiểm
 

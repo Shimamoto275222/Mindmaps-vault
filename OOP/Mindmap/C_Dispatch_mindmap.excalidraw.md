@@ -10,17 +10,17 @@ tags: [excalidraw]
 # Excalidraw Data
 
 ## Text Elements
-JAVAC · chỉ thấy KIỂU KHAI BÁO của biến ^vwT9OQsO
+JAVAC · chỉ thấy KIỂU KHAI BÁO của biến ^4ql55P5I
 
-JVM (HotSpot) · lúc chạy, đi từ OBJECT thật ^jatF8Uyq
+JVM (HotSpot) · lúc chạy, đi từ OBJECT thật ^IATRKxmt
 
-JAVAC · chỉ thấy KIỂU KHAI BÁO của biến ^pra1Lxfx
+JAVAC · chỉ thấy KIỂU KHAI BÁO của biến ^7v7mIkey
 
-JVM (HotSpot) · lúc chạy, đi từ OBJECT thật ^JcvvIkMn
+JVM (HotSpot) · lúc chạy, đi từ OBJECT thật ^WUMdfZ9C
 
-Dispatch trong Java: javac chốt gì rồi dừng, JVM làm tiếp gì · C.1–C.3 (Keeper) · D.3 (Bag) ^Kmg8YB1s
+Dispatch trong Java: javac chốt gì rồi dừng, JVM làm tiếp gì · C.1–C.3 (Keeper) · D.3 (Bag kế thừa) ^J6vNKq6l
 
-A. Keeper / SeniorKeeper — overload chốt lúc compile, override chọn lúc chạy ^gBFyMCHV
+A. Keeper / SeniorKeeper — overload chốt lúc compile, override chọn lúc chạy ^cGmo9woN
 
 class Lab {
     void main() {
@@ -47,98 +47,98 @@ class Keeper {
 class SeniorKeeper extends Keeper {
     @Override void feed(Animal x) { … }
     void feed(Object x) { … }   // overload mới, cũng virtual
-} ^97avRJJt
+} ^kg2zx1Ba
 
 (A1) k.feed(a)
 k: Keeper · a: Animal → chỉ feed(Animal) nhận Animal
-→ chốt Keeper.feed(Animal) ^NdD0ECGP
+→ chốt Keeper.feed(Animal) ^HXKYprVR
 
 (A2) k.feed(d)
 k: Keeper · d: Dog → feed(Dog) cụ thể hơn feed(Animal)
-→ chốt Keeper.feed(Dog) ^OxuFS4Wy
+→ chốt Keeper.feed(Dog) ^WtRkU9Ji
 
 (A3) s.feed(d)
 s: SeniorKeeper → xét MỌI overload, cả kế thừa:
 feed(Animal), feed(Dog), feed(Object)
-→ feed(Dog) cụ thể nhất (C#: chọn feed(object)) ^p2O3jmIY
+→ feed(Dog) cụ thể nhất (C#: chọn feed(object)) ^uiRfChjb
 
 ⛔ JAVAC DỪNG
 ghi vào Lab.class: tên method,
-chưa có số ô vtable ^0YO3Vpwe
+chưa có số ô vtable ^OIET4chG
 
 A1: gọi virtual
-Keeper.feed(Animal) ^IqFvTRgO
+Keeper.feed(Animal) ^kumelXAX
 
 A2: gọi virtual
-Keeper.feed(Dog) ^JTPPcMEc
+Keeper.feed(Dog) ^7e6fpptz
 
 A3: gọi virtual
-SeniorKeeper.feed(Dog) ^bopRZkag
+SeniorKeeper.feed(Dog) ^yjXiThpy
 
 biến k
-khai báo: Keeper ^nJ5ODZ1U
+khai báo: Keeper ^Vx0wVpT4
 
 biến s
-khai báo: SeniorKeeper ^gzd4Xect
+khai báo: SeniorKeeper ^QrJs2vo1
 
-null? ^WsYob5T3
+null? ^HSIhiGTg
 
-❌ NullPointerException ^lYYk1Naf
+❌ NullPointerException ^eVDR2t2l
 
-null ^MFBwZBKV
+null ^aKZW5X88
 
-object SeniorKeeper ^9f5divgH
+object SeniorKeeper ^JqB6Kkki
 
-mark word ^VKd8lVfi
+mark word ^e1gdLujf
 
-klass pointer ^uKqJSoJJ
+klass pointer ^5z6mFghT
 
-field … (nếu có) ^2hUCplfe
+field … (nếu có) ^jLAwnpSn
 
-A1 A2 A3 ^C9rrAAxz
+A1 A2 A3 ^ozUuoQHe
 
-JVM dựng khi nạp class · lần đầu chạy lời gọi: resolve tên → ô vtable ^qsOjqyI9
+JVM dựng khi nạp class · lần đầu chạy lời gọi: resolve tên → ô vtable ^L5QKthLc
 
-Klass SeniorKeeper (Metaspace) ^hgZWEHHI
+Klass SeniorKeeper (Metaspace) ^0ZEKaw4N
 
-ô 0–4: equals, hashCode, toString… (của Object) ^g9SDipsu
+ô 0–4: equals, hashCode, toString… (của Object) ^JVxGaAUB
 
-ô 5: feed(Animal) → SeniorKeeper.feed(Animal)   ◄ A1 ^Sez6YgXg
+ô 5: feed(Animal) → SeniorKeeper.feed(Animal)   ◄ A1 ^jbaN3MAA
 
-ô 6: feed(Dog) → Keeper.feed(Dog)   ◄ A2 A3 ^WGdDeXad
+ô 6: feed(Dog) → Keeper.feed(Dog)   ◄ A2 A3 ^qO8lSvat
 
-ô 7: feed(Object) → SeniorKeeper.feed(Object) ^hPbnQvCx
+ô 7: feed(Object) → SeniorKeeper.feed(Object) ^32VyT6an
 
-super ──► Klass Keeper (không dùng khi gọi) ^GOxVKNOQ
+super ──► Klass Keeper (không dùng khi gọi) ^Lc2ea7Yb
 
-Klass Keeper ^dgu8y5FB
+Klass Keeper ^pOzqTSeI
 
-ô 0–4: của Object ^hVmbnocP
+ô 0–4: của Object ^mkc4OykR
 
-ô 5: feed(Animal) → Keeper.feed(Animal) ^iav182kA
+ô 5: feed(Animal) → Keeper.feed(Animal) ^TulGV37U
 
-ô 6: feed(Dog) → Keeper.feed(Dog) ^dU0VS8NH
+ô 6: feed(Dog) → Keeper.feed(Dog) ^wmJazxm0
 
 ■ JVM DỪNG: nhảy vào code
-(interpreter / code JIT dịch) ^AuARXimF
+(interpreter / code JIT dịch) ^Mzn30rvK
 
-A1 → SeniorKeeper.feed(Animal) ^ZfWclZxs
+A1 → SeniorKeeper.feed(Animal) ^PQL2mJ2h
 
-A2 A3 → Keeper.feed(Dog) ^Ws14TDlP
+A2 A3 → Keeper.feed(Dog) ^MHWnYMGa
 
-SeniorKeeper.feed(Object) (không chạy) ^5L6Mw2mC
+SeniorKeeper.feed(Object) (không chạy) ^jJo0RemG
 
-Keeper.feed(Animal) (không chạy) ^Y7qicohk
+Keeper.feed(Animal) (không chạy) ^iNU0cgP3
 
-B. Bag / CountingBag (D.3) — this trong method lớp cha, super gọi thẳng, composition ^yTlljDek
+B. Bag / CountingBag kế thừa (D.3) — this trong method lớp cha, super gọi thẳng ^wzZ0Q1Ez
 
 import java.util.*;
 
 class Lab {
     void main() {
-        var bag = new CountingBag();
-        bag.addAll(List.of("a", "b", "c"));   // (B1)
-        System.out.println(bag.added);        // 6
+        CountingBag bag = new CountingBag();
+        bag.addAll(List.of("a", "b", "c"));      // (B1)
+        System.out.println(bag.getAddCount());   // 6
     }
 }
 
@@ -151,151 +151,108 @@ class Bag {                       // thư viện bag.jar, bản 1.0
 }
 
 class CountingBag extends Bag {
-    int added;
+    private int addCount;
     @Override public void addAll(Collection<String> xs) {
-        added += xs.size(); super.addAll(xs);   // (B2)
+        addCount += xs.size(); super.addAll(xs);   // (B2)
     }
     @Override public void add(String x) {
-        added++; super.add(x);                  // (B4)
+        addCount++; super.add(x);                  // (B4)
     }
-} ^XX2D4Fk2
+    public int getAddCount() { return addCount; }
+} ^Z3FX4V2s
 
-// composition: không kế thừa Bag
-class CountingBag {
-    private final Bag inner = new Bag();   // object Bag riêng
-    int added;
-    public void addAll(Collection<String> xs) {
-        added += xs.size(); inner.addAll(xs);   // (B5)
-    }
-    public void add(String x) { added++; inner.add(x); }
-}
-// trong Bag.addAll: this.add(x), this = inner   // (B6) ^blbEMnfm
+gọi virtual → JVM đi từ object thật ^WbNvK9u1
 
 (B1) bag.addAll(xs)
 bag: CountingBag → CountingBag.addAll (override)
-→ chốt gọi virtual ^fT7oBwOm
+→ chốt gọi virtual ^QMK97hdX
 
 (B3) add(x) trong Bag.addAll = this.add(x)
 this: Bag (compile 1 lần trong bag.jar, chưa có CountingBag)
-→ chốt gọi virtual Bag.add ^RbKwbFz4
+→ chốt gọi virtual Bag.add ^Simt0vV5
 
-(B5) inner.addAll(xs) — composition
-inner: Bag → chốt gọi virtual Bag.addAll ^FUAxWG0m
-
-(B6) chính lời gọi B3, không compile lại
-this: Bag → vẫn "gọi virtual Bag.add" ^2jMMcilg
+gọi super → JVM gọi thẳng code, không tra vtable ^7kjpRUYN
 
 (B2) super.addAll(xs) trong CountingBag.addAll
-→ chốt đúng Bag.addAll, gọi thẳng ^8q0g5Q1y
+→ chốt đúng Bag.addAll, gọi thẳng ^7FeESwJI
 
 (B4) super.add(x) trong CountingBag.add
-→ chốt đúng Bag.add, gọi thẳng ^LyFo6pkI
+→ chốt đúng Bag.add, gọi thẳng ^YYDJ19uq
 
 ⛔ JAVAC DỪNG
-ghi vào .class: tên method ^xxxgOEPv
+ghi vào .class: tên method ^ZAFQhyO3
 
 B1 (Lab.class): gọi virtual
-CountingBag.addAll ^8vKyMFC8
+CountingBag.addAll ^xKD4Ze8V
 
 B3 (Bag.class, bag.jar):
-gọi virtual Bag.add ^q2Yhnxy6
+gọi virtual Bag.add ^n4OIvwUW
 
-B5 (Lab.class): gọi virtual
-Bag.addAll ^yjZmBu4b
+B2 (CountingBag.class):
+gọi thẳng Bag.addAll ^wyZZadTs
 
-B6 = B3: cùng chỗ
-trong Bag.class ^rIKrPs5c
+B4 (CountingBag.class):
+gọi thẳng Bag.add ^yCLKAtYX
 
-B2 (Lab.class): gọi thẳng
-Bag.addAll (super) ^llX2ihR6
+bag (biến của main)
+khai báo: CountingBag ^afWX6gqY
 
-B4 (Lab.class): gọi thẳng
-Bag.add (super) ^uDUUJr5z
+this trong Bag.addAll
+khai báo: Bag (= this của B2) ^O3enhVxL
 
-bag
-khai báo: CountingBag ^stYuFwGf
+object CountingBag ^itPPkTd8
 
-this trong CountingBag.addAll
-khai báo: CountingBag ^7h0ggvtL
+mark word ^anclVebD
 
-this trong Bag.addAll (kế thừa)
-khai báo: Bag ^6YhP6y6u
+klass pointer ^spEL2TKn
 
-inner (field, bản composition)
-khai báo: Bag ^onQ4s8vF
+items (field của Bag) ^ewpNJaii
 
-this trong Bag.addAll (composition)
-khai báo: Bag ^gshZxQ5l
+addCount (field CountingBag) ^OGafqivM
 
-object CountingBag ^bHd08XUu
+2 biến, 1 object ^In7CAwmq
 
-mark word ^ZaLZY2Mp
+Klass CountingBag ^qNeOaqx8
 
-klass pointer ^vdB3oGDW
+ô 0–4: của Object ^fxNIJuSD
 
-items (field của Bag) ^lYNZERsf
+ô 5: addAll → CountingBag.addAll   ◄ B1 ^24xPV7aB
 
-added (field của CountingBag) ^Ar8pC4cG
+ô 6: add → CountingBag.add   ◄ B3 ^zGjYdo0Y
 
-object Bag (inner) ^1nhgsqj1
-
-mark word ^MHbSUaoD
-
-klass pointer ^rpatFYaB
-
-items ^JtWMulv6
-
-JVM dựng khi nạp class · resolve tên → ô vtable ^TcHPF38S
-
-Klass CountingBag ^Xgh9kbhV
-
-ô 0–4: của Object ^sL1nrbIK
-
-ô 5: addAll → CountingBag.addAll   ◄ B1 ^odLtGooY
-
-ô 6: add → CountingBag.add   ◄ B3 ^dvyTAhSq
-
-super ──► Klass Bag (không dùng khi gọi) ^diTGMup6
-
-Klass Bag ^uIYBVA0S
-
-ô 0–4: của Object ^nTPNsQp8
-
-ô 5: addAll → Bag.addAll   ◄ B5 ^UbZrNYfh
-
-ô 6: add → Bag.add   ◄ B6 ^zNZC0RdP
+super ──► Klass Bag (B2, B4 không tra ở đây) ^6YFOvgrE
 
 ■ JVM DỪNG: nhảy vào code
-(interpreter / code JIT dịch) ^2oO0exEE
+(interpreter / code JIT dịch) ^be0jF8HC
 
 B1 → CountingBag.addAll
-added += 3; super.addAll(xs) ^7fE1kNDU
+addCount += 3; super.addAll(xs) ^EtPGvWD7
 
-B2 B5 → Bag.addAll
-for: this.add(x) ^l6c4sEw9
+B2 → Bag.addAll
+for: this.add(x) ^KgIZ7mP4
 
-B3 → CountingBag.add
-added++; super.add(x) ^JL36jWx6
+B3 → CountingBag.add (×3)
+addCount++; super.add(x) ^RnuWZusY
 
-B4 B6 → Bag.add
-items.add(x) ^V9yP8BvS
+B4 → Bag.add (×3)
+items.add(x) ^UUi2cSwn
 
-B2 gọi thẳng ^PeiGaXf2
+B2 ^1k8M7sUV
 
-B3 this.add → ô 6 ^CKii6WXf
+B3: this.add → ô 6 ^7DVcw8XV
 
-B4 gọi thẳng ^RSvbUMoR
+B4 ^2IOnr22l
 
-B6 ^0wk0lMQs
+B2, B4: gọi thẳng code Bag, không qua object / Klass ^nOmiLXqX
 
 bag.jar 1.1: addAll gọi items.addAll → mất bước B3
-→ CountingBag chỉ override add: added = 0 ^emQT9cA5
+→ CountingBag chỉ override add: addCount = 0 ^tPidZ2AY
 
-Kế thừa: added = 3 (B1) + 3 (B3 ×3) = 6
-Composition: added = 3 (B6 không về code đếm) ^VGjU6iPs
+Kế thừa: addCount = 3 (B1) + 3 (B3 ×3) = 6
+Composition (sơ đồ D.3): this ở B3 là object Bag riêng → 3 ^q3ixOQaF
 
 Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM dừng · xanh: object / Klass · trắng: ô trong đó · xám: code
-◄ X: ô nằm trên luồng của lời gọi X · nét đứt: super / code không chạy · số ô vtable để minh hoạ ^7x9IANjO
+◄ X: ô nằm trên luồng của lời gọi X · nét đứt: super / code không chạy · số ô vtable để minh hoạ ^OPB1K9Xx
 
 %%
 ## Drawing
@@ -306,7 +263,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 	"source": "https://github.com/zsviczian/obsidian-excalidraw-plugin/releases/tag/2.28.1",
 	"elements": [
 		{
-			"id": "iD6W67DD",
+			"id": "4MENlPVZ",
 			"type": "rectangle",
 			"x": 840,
 			"y": -90,
@@ -326,19 +283,19 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1483032122,
+			"seed": 123907941,
 			"version": 1,
-			"versionNonce": 475006174,
+			"versionNonce": 1085540410,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "vwT9OQsO",
+			"id": "4ql55P5I",
 			"type": "text",
 			"x": 856,
 			"y": -80,
@@ -356,13 +313,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b01",
 			"roundness": null,
-			"seed": 266957626,
+			"seed": 1683997224,
 			"version": 1,
-			"versionNonce": 453706717,
+			"versionNonce": 121111971,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -380,7 +337,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"baseFontSize": null
 		},
 		{
-			"id": "funthxsU",
+			"id": "EkDrN8gv",
 			"type": "rectangle",
 			"x": 1800,
 			"y": -90,
@@ -400,19 +357,19 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1255676494,
+			"seed": 1659988508,
 			"version": 1,
-			"versionNonce": 594342636,
+			"versionNonce": 1207257739,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "kQJ67BRG",
+			"id": "EGNZFn26",
 			"type": "rectangle",
 			"x": 2300,
 			"y": -90,
@@ -432,19 +389,19 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1461496912,
+			"seed": 1484987530,
 			"version": 1,
-			"versionNonce": 1960296366,
+			"versionNonce": 1949431557,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "jatF8Uyq",
+			"id": "IATRKxmt",
 			"type": "text",
 			"x": 2316,
 			"y": -80,
@@ -462,13 +419,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b04",
 			"roundness": null,
-			"seed": 844562140,
+			"seed": 1324571474,
 			"version": 1,
-			"versionNonce": 745784700,
+			"versionNonce": 1556052575,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -486,12 +443,12 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"baseFontSize": null
 		},
 		{
-			"id": "QS9O2tvS",
+			"id": "e4yGO9UW",
 			"type": "rectangle",
 			"x": 840,
 			"y": 900,
 			"width": 920,
-			"height": 1040,
+			"height": 890,
 			"angle": 0,
 			"strokeColor": "#868e96",
 			"backgroundColor": "transparent",
@@ -506,19 +463,19 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 370103989,
+			"seed": 2097028321,
 			"version": 1,
-			"versionNonce": 624362701,
+			"versionNonce": 1507073831,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "pra1Lxfx",
+			"id": "7v7mIkey",
 			"type": "text",
 			"x": 856,
 			"y": 910,
@@ -536,13 +493,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b06",
 			"roundness": null,
-			"seed": 332560890,
+			"seed": 386175871,
 			"version": 1,
-			"versionNonce": 731437799,
+			"versionNonce": 1114973281,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -560,12 +517,12 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"baseFontSize": null
 		},
 		{
-			"id": "BAXi0jDn",
+			"id": "5kn5FyOX",
 			"type": "rectangle",
 			"x": 1800,
 			"y": 900,
 			"width": 460,
-			"height": 1040,
+			"height": 890,
 			"angle": 0,
 			"strokeColor": "#e03131",
 			"backgroundColor": "transparent",
@@ -580,24 +537,24 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 948096216,
+			"seed": 339628037,
 			"version": 1,
-			"versionNonce": 3284488,
+			"versionNonce": 1754825956,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "GlFd0cCK",
+			"id": "MXCR622P",
 			"type": "rectangle",
 			"x": 2300,
 			"y": 900,
 			"width": 2700,
-			"height": 1040,
+			"height": 890,
 			"angle": 0,
 			"strokeColor": "#868e96",
 			"backgroundColor": "transparent",
@@ -612,19 +569,19 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 766792343,
+			"seed": 580019354,
 			"version": 1,
-			"versionNonce": 1655172209,
+			"versionNonce": 936450817,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "JcvvIkMn",
+			"id": "WUMdfZ9C",
 			"type": "text",
 			"x": 2316,
 			"y": 910,
@@ -642,13 +599,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b09",
 			"roundness": null,
-			"seed": 1166130549,
+			"seed": 741305499,
 			"version": 1,
-			"versionNonce": 1283060986,
+			"versionNonce": 362333106,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -666,7 +623,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"baseFontSize": null
 		},
 		{
-			"id": "dgk8PR4q",
+			"id": "8Eh9Jo1c",
 			"type": "rectangle",
 			"x": 1150,
 			"y": -330,
@@ -686,28 +643,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 7300661,
+			"seed": 110778237,
 			"version": 1,
-			"versionNonce": 909335774,
+			"versionNonce": 1974864284,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "Kmg8YB1s"
+					"id": "J6vNKq6l"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "Kmg8YB1s",
+			"id": "J6vNKq6l",
 			"type": "text",
-			"x": 1648.24,
+			"x": 1573.3600000000001,
 			"y": -306.0,
-			"width": 1703.52,
+			"width": 1853.28,
 			"height": 45.0,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -721,31 +678,31 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0B",
 			"roundness": null,
-			"seed": 1111286882,
+			"seed": 830177451,
 			"version": 1,
-			"versionNonce": 9612237,
+			"versionNonce": 1132606792,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "Dispatch trong Java: javac chốt gì rồi dừng, JVM làm tiếp gì · C.1–C.3 (Keeper) · D.3 (Bag)",
-			"rawText": "Dispatch trong Java: javac chốt gì rồi dừng, JVM làm tiếp gì · C.1–C.3 (Keeper) · D.3 (Bag)",
-			"originalText": "Dispatch trong Java: javac chốt gì rồi dừng, JVM làm tiếp gì · C.1–C.3 (Keeper) · D.3 (Bag)",
+			"text": "Dispatch trong Java: javac chốt gì rồi dừng, JVM làm tiếp gì · C.1–C.3 (Keeper) · D.3 (Bag kế thừa)",
+			"rawText": "Dispatch trong Java: javac chốt gì rồi dừng, JVM làm tiếp gì · C.1–C.3 (Keeper) · D.3 (Bag kế thừa)",
+			"originalText": "Dispatch trong Java: javac chốt gì rồi dừng, JVM làm tiếp gì · C.1–C.3 (Keeper) · D.3 (Bag kế thừa)",
 			"fontSize": 36,
 			"fontFamily": 5,
 			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "dgk8PR4q",
+			"containerId": "8Eh9Jo1c",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "XpU5wPEp",
+			"id": "ZOPxkEh5",
 			"type": "rectangle",
 			"x": 0,
 			"y": -190,
@@ -765,24 +722,24 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1160964891,
+			"seed": 1535150039,
 			"version": 1,
-			"versionNonce": 1025984302,
+			"versionNonce": 32491385,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "gBFyMCHV"
+					"id": "cGmo9woN"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "gBFyMCHV",
+			"id": "cGmo9woN",
 			"type": "text",
 			"x": 326.72,
 			"y": -172.5,
@@ -800,13 +757,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0D",
 			"roundness": null,
-			"seed": 48652853,
+			"seed": 796996352,
 			"version": 1,
-			"versionNonce": 1395050154,
+			"versionNonce": 136492299,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -817,14 +774,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "XpU5wPEp",
+			"containerId": "ZOPxkEh5",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "EITgtHG5",
+			"id": "3Mt8qxIo",
 			"type": "rectangle",
 			"x": 0,
 			"y": -90,
@@ -844,24 +801,24 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 821252811,
+			"seed": 666456332,
 			"version": 1,
-			"versionNonce": 263608132,
+			"versionNonce": 974509906,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "97avRJJt"
+					"id": "kg2zx1Ba"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "97avRJJt",
+			"id": "kg2zx1Ba",
 			"type": "text",
 			"x": 5,
 			"y": -78.0,
@@ -879,13 +836,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0F",
 			"roundness": null,
-			"seed": 1724072355,
+			"seed": 690451193,
 			"version": 1,
-			"versionNonce": 1323697983,
+			"versionNonce": 1423062547,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -896,14 +853,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "EITgtHG5",
+			"containerId": "3Mt8qxIo",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "ohvVyRWa",
+			"id": "rLhB9D4Y",
 			"type": "rectangle",
 			"x": 870,
 			"y": 40,
@@ -923,28 +880,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 822190945,
+			"seed": 1078380602,
 			"version": 1,
-			"versionNonce": 1027666348,
+			"versionNonce": 2132794245,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "NdD0ECGP"
+					"id": "HXKYprVR"
 				},
 				{
-					"id": "LKAwdSa5",
+					"id": "aw9U7flD",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "NdD0ECGP",
+			"id": "HXKYprVR",
 			"type": "text",
 			"x": 875,
 			"y": 56.0,
@@ -962,13 +919,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0H",
 			"roundness": null,
-			"seed": 1671685719,
+			"seed": 629489283,
 			"version": 1,
-			"versionNonce": 1177864725,
+			"versionNonce": 930207491,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -979,14 +936,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "ohvVyRWa",
+			"containerId": "rLhB9D4Y",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "mGPRTyZ4",
+			"id": "FGQO1GJs",
 			"type": "rectangle",
 			"x": 870,
 			"y": 190,
@@ -1006,28 +963,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1354201467,
+			"seed": 377378511,
 			"version": 1,
-			"versionNonce": 1434030469,
+			"versionNonce": 2142162957,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "OxuFS4Wy"
+					"id": "WtRkU9Ji"
 				},
 				{
-					"id": "rmfPJm2q",
+					"id": "qU8W0IHQ",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "OxuFS4Wy",
+			"id": "WtRkU9Ji",
 			"type": "text",
 			"x": 875,
 			"y": 206.0,
@@ -1045,13 +1002,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0J",
 			"roundness": null,
-			"seed": 900143889,
+			"seed": 499093462,
 			"version": 1,
-			"versionNonce": 1893944080,
+			"versionNonce": 958173845,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -1062,14 +1019,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "mGPRTyZ4",
+			"containerId": "FGQO1GJs",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "3lAmfVCr",
+			"id": "FyEUWaTM",
 			"type": "rectangle",
 			"x": 870,
 			"y": 340,
@@ -1089,28 +1046,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1048174121,
+			"seed": 1164291620,
 			"version": 1,
-			"versionNonce": 46633755,
+			"versionNonce": 608217127,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "p2O3jmIY"
+					"id": "uiRfChjb"
 				},
 				{
-					"id": "l3vorUd9",
+					"id": "mJLCUZqF",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "p2O3jmIY",
+			"id": "uiRfChjb",
 			"type": "text",
 			"x": 875,
 			"y": 356.0,
@@ -1128,13 +1085,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0L",
 			"roundness": null,
-			"seed": 844735706,
+			"seed": 1723383743,
 			"version": 1,
-			"versionNonce": 943859126,
+			"versionNonce": 753844033,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -1145,14 +1102,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "3lAmfVCr",
+			"containerId": "FyEUWaTM",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "vatmc2UL",
+			"id": "3ikjgcJ8",
 			"type": "rectangle",
 			"x": 1840,
 			"y": -75,
@@ -1172,24 +1129,24 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1115281501,
+			"seed": 414126034,
 			"version": 1,
-			"versionNonce": 259934126,
+			"versionNonce": 2030285741,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "0YO3Vpwe"
+					"id": "OIET4chG"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "0YO3Vpwe",
+			"id": "OIET4chG",
 			"type": "text",
 			"x": 1858.4,
 			"y": -59.0,
@@ -1207,13 +1164,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0N",
 			"roundness": null,
-			"seed": 1947416052,
+			"seed": 1598204122,
 			"version": 1,
-			"versionNonce": 982001989,
+			"versionNonce": 1350922421,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -1224,14 +1181,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "vatmc2UL",
+			"containerId": "3ikjgcJ8",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "7zFFwGJt",
+			"id": "QItUlasX",
 			"type": "rectangle",
 			"x": 1840,
 			"y": 56.25,
@@ -1251,32 +1208,32 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1019837919,
+			"seed": 502080529,
 			"version": 1,
-			"versionNonce": 1034598939,
+			"versionNonce": 532833161,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "IqFvTRgO"
+					"id": "kumelXAX"
 				},
 				{
-					"id": "LKAwdSa5",
+					"id": "aw9U7flD",
 					"type": "arrow"
 				},
 				{
-					"id": "P0o5tgfy",
+					"id": "vEG6Bgso",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "IqFvTRgO",
+			"id": "kumelXAX",
 			"type": "text",
 			"x": 1845,
 			"y": 72.25,
@@ -1294,13 +1251,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0P",
 			"roundness": null,
-			"seed": 737737186,
+			"seed": 1229877265,
 			"version": 1,
-			"versionNonce": 1498869647,
+			"versionNonce": 1568773175,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -1311,14 +1268,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "7zFFwGJt",
+			"containerId": "QItUlasX",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "2dZaeCf5",
+			"id": "GMO89rE5",
 			"type": "rectangle",
 			"x": 1840,
 			"y": 206.25,
@@ -1338,32 +1295,32 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 105896575,
+			"seed": 1788689686,
 			"version": 1,
-			"versionNonce": 203276087,
+			"versionNonce": 1611245293,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "JTPPcMEc"
+					"id": "7e6fpptz"
 				},
 				{
-					"id": "rmfPJm2q",
+					"id": "qU8W0IHQ",
 					"type": "arrow"
 				},
 				{
-					"id": "uEa22NL7",
+					"id": "FuAmDhx4",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "JTPPcMEc",
+			"id": "7e6fpptz",
 			"type": "text",
 			"x": 1845,
 			"y": 222.25,
@@ -1381,13 +1338,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0R",
 			"roundness": null,
-			"seed": 55345936,
+			"seed": 1624836594,
 			"version": 1,
-			"versionNonce": 1831681384,
+			"versionNonce": 1984840531,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -1398,14 +1355,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "2dZaeCf5",
+			"containerId": "GMO89rE5",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "negFptZ1",
+			"id": "5KmeJ9EE",
 			"type": "rectangle",
 			"x": 1840,
 			"y": 370.0,
@@ -1425,32 +1382,32 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 452160679,
+			"seed": 1860485702,
 			"version": 1,
-			"versionNonce": 1641505190,
+			"versionNonce": 1209301842,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "bopRZkag"
+					"id": "yjXiThpy"
 				},
 				{
-					"id": "l3vorUd9",
+					"id": "mJLCUZqF",
 					"type": "arrow"
 				},
 				{
-					"id": "K5DslZxS",
+					"id": "SVLcrrWy",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "bopRZkag",
+			"id": "yjXiThpy",
 			"type": "text",
 			"x": 1845,
 			"y": 386.0,
@@ -1468,13 +1425,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0T",
 			"roundness": null,
-			"seed": 1013150535,
+			"seed": 93681037,
 			"version": 1,
-			"versionNonce": 513844667,
+			"versionNonce": 99832392,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -1485,14 +1442,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "negFptZ1",
+			"containerId": "5KmeJ9EE",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "LKAwdSa5",
+			"id": "aw9U7flD",
 			"type": "arrow",
 			"x": 1730,
 			"y": 97.25,
@@ -1512,13 +1469,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 2047413938,
+			"seed": 750641136,
 			"version": 1,
-			"versionNonce": 1393436477,
+			"versionNonce": 1171450917,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -1534,7 +1491,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "ohvVyRWa",
+				"elementId": "rLhB9D4Y",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -1542,7 +1499,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "7zFFwGJt",
+				"elementId": "QItUlasX",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -1555,7 +1512,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "rmfPJm2q",
+			"id": "qU8W0IHQ",
 			"type": "arrow",
 			"x": 1730,
 			"y": 247.25,
@@ -1575,13 +1532,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 1913381384,
+			"seed": 28669117,
 			"version": 1,
-			"versionNonce": 135818379,
+			"versionNonce": 623747111,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -1597,7 +1554,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "mGPRTyZ4",
+				"elementId": "FGQO1GJs",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -1605,7 +1562,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "2dZaeCf5",
+				"elementId": "GMO89rE5",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -1618,7 +1575,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "l3vorUd9",
+			"id": "mJLCUZqF",
 			"type": "arrow",
 			"x": 1730,
 			"y": 411.0,
@@ -1638,13 +1595,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 1011071081,
+			"seed": 1361668289,
 			"version": 1,
-			"versionNonce": 1330543154,
+			"versionNonce": 2081116143,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -1660,7 +1617,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "3lAmfVCr",
+				"elementId": "FyEUWaTM",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -1668,7 +1625,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "negFptZ1",
+				"elementId": "5KmeJ9EE",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -1681,7 +1638,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "TrYpDaDw",
+			"id": "vaZbHUFP",
 			"type": "rectangle",
 			"x": 2340,
 			"y": 250,
@@ -1701,36 +1658,36 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 428571725,
+			"seed": 597761572,
 			"version": 1,
-			"versionNonce": 268985905,
+			"versionNonce": 943646766,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "nJ5ODZ1U"
+					"id": "Vx0wVpT4"
 				},
 				{
-					"id": "P0o5tgfy",
+					"id": "vEG6Bgso",
 					"type": "arrow"
 				},
 				{
-					"id": "uEa22NL7",
+					"id": "FuAmDhx4",
 					"type": "arrow"
 				},
 				{
-					"id": "GOTOLogt",
+					"id": "Bl77NGiD",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "nJ5ODZ1U",
+			"id": "Vx0wVpT4",
 			"type": "text",
 			"x": 2345,
 			"y": 266.0,
@@ -1748,13 +1705,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0Y",
 			"roundness": null,
-			"seed": 979913554,
+			"seed": 32017107,
 			"version": 1,
-			"versionNonce": 564081446,
+			"versionNonce": 1265850724,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -1765,14 +1722,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "TrYpDaDw",
+			"containerId": "vaZbHUFP",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "lRbGPu1r",
+			"id": "e3UEXoMk",
 			"type": "rectangle",
 			"x": 2340,
 			"y": 440,
@@ -1792,32 +1749,32 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1698584516,
+			"seed": 821827711,
 			"version": 1,
-			"versionNonce": 137792525,
+			"versionNonce": 697556661,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "gzd4Xect"
+					"id": "QrJs2vo1"
 				},
 				{
-					"id": "K5DslZxS",
+					"id": "SVLcrrWy",
 					"type": "arrow"
 				},
 				{
-					"id": "vmSyM2Xs",
+					"id": "RLguuR8n",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "gzd4Xect",
+			"id": "QrJs2vo1",
 			"type": "text",
 			"x": 2345,
 			"y": 456.0,
@@ -1835,13 +1792,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0a",
 			"roundness": null,
-			"seed": 755769301,
+			"seed": 1678482851,
 			"version": 1,
-			"versionNonce": 7983660,
+			"versionNonce": 1344794873,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -1852,14 +1809,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "lRbGPu1r",
+			"containerId": "e3UEXoMk",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "P0o5tgfy",
+			"id": "vEG6Bgso",
 			"type": "arrow",
 			"x": 2220,
 			"y": 97.25,
@@ -1879,13 +1836,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 2130847857,
+			"seed": 778685735,
 			"version": 1,
-			"versionNonce": 1971175107,
+			"versionNonce": 2034444991,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -1901,7 +1858,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "7zFFwGJt",
+				"elementId": "QItUlasX",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -1909,7 +1866,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "TrYpDaDw",
+				"elementId": "vaZbHUFP",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -1922,7 +1879,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "uEa22NL7",
+			"id": "FuAmDhx4",
 			"type": "arrow",
 			"x": 2220,
 			"y": 247.25,
@@ -1942,13 +1899,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 227630637,
+			"seed": 379204221,
 			"version": 1,
-			"versionNonce": 1327200961,
+			"versionNonce": 538493624,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -1964,7 +1921,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "2dZaeCf5",
+				"elementId": "GMO89rE5",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -1972,7 +1929,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "TrYpDaDw",
+				"elementId": "vaZbHUFP",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -1985,7 +1942,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "K5DslZxS",
+			"id": "SVLcrrWy",
 			"type": "arrow",
 			"x": 2220,
 			"y": 411.0,
@@ -2005,13 +1962,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 1616859723,
+			"seed": 2081298621,
 			"version": 1,
-			"versionNonce": 826553166,
+			"versionNonce": 438061864,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -2027,7 +1984,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "negFptZ1",
+				"elementId": "5KmeJ9EE",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -2035,7 +1992,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "lRbGPu1r",
+				"elementId": "e3UEXoMk",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -2048,7 +2005,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "BcvyOlwQ",
+			"id": "MMrDx0gV",
 			"type": "diamond",
 			"x": 2830,
 			"y": 240,
@@ -2068,40 +2025,40 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 1182646006,
+			"seed": 1038928666,
 			"version": 1,
-			"versionNonce": 806582106,
+			"versionNonce": 128429627,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "WsYob5T3"
+					"id": "HSIhiGTg"
 				},
 				{
-					"id": "GOTOLogt",
+					"id": "Bl77NGiD",
 					"type": "arrow"
 				},
 				{
-					"id": "vmSyM2Xs",
+					"id": "RLguuR8n",
 					"type": "arrow"
 				},
 				{
-					"id": "Zv3OEnt4",
+					"id": "iYE5agLH",
 					"type": "arrow"
 				},
 				{
-					"id": "oWxVNDQy",
+					"id": "sPgTT08K",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "WsYob5T3",
+			"id": "HSIhiGTg",
 			"type": "text",
 			"x": 2908.8,
 			"y": 295.0,
@@ -2119,13 +2076,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0f",
 			"roundness": null,
-			"seed": 353182781,
+			"seed": 978667615,
 			"version": 1,
-			"versionNonce": 1191813279,
+			"versionNonce": 330468546,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -2136,14 +2093,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "BcvyOlwQ",
+			"containerId": "MMrDx0gV",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "a9dWLigv",
+			"id": "2meGZNR6",
 			"type": "rectangle",
 			"x": 2790,
 			"y": 430,
@@ -2163,28 +2120,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1476533610,
+			"seed": 2130668231,
 			"version": 1,
-			"versionNonce": 1341036801,
+			"versionNonce": 952615599,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "lYYk1Naf"
+					"id": "eVDR2t2l"
 				},
 				{
-					"id": "Zv3OEnt4",
+					"id": "iYE5agLH",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "lYYk1Naf",
+			"id": "eVDR2t2l",
 			"type": "text",
 			"x": 2825.6,
 			"y": 442.0,
@@ -2202,13 +2159,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0h",
 			"roundness": null,
-			"seed": 619355248,
+			"seed": 1998145855,
 			"version": 1,
-			"versionNonce": 26697932,
+			"versionNonce": 1989522256,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -2219,14 +2176,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "a9dWLigv",
+			"containerId": "2meGZNR6",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "GOTOLogt",
+			"id": "Bl77NGiD",
 			"type": "arrow",
 			"x": 2760,
 			"y": 293.5,
@@ -2246,13 +2203,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 265112961,
+			"seed": 1725151614,
 			"version": 1,
-			"versionNonce": 871906595,
+			"versionNonce": 765838736,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -2268,7 +2225,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "TrYpDaDw",
+				"elementId": "vaZbHUFP",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -2276,7 +2233,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "BcvyOlwQ",
+				"elementId": "MMrDx0gV",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -2289,7 +2246,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "vmSyM2Xs",
+			"id": "RLguuR8n",
 			"type": "arrow",
 			"x": 2760,
 			"y": 483.5,
@@ -2309,13 +2266,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 863834725,
+			"seed": 147522903,
 			"version": 1,
-			"versionNonce": 144529418,
+			"versionNonce": 1646367172,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -2331,7 +2288,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "lRbGPu1r",
+				"elementId": "e3UEXoMk",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -2339,7 +2296,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "BcvyOlwQ",
+				"elementId": "MMrDx0gV",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -2352,7 +2309,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "Zv3OEnt4",
+			"id": "iYE5agLH",
 			"type": "arrow",
 			"x": 2940.0,
 			"y": 380,
@@ -2372,13 +2329,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 1855518926,
+			"seed": 378910663,
 			"version": 1,
-			"versionNonce": 1637064344,
+			"versionNonce": 349667703,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -2394,7 +2351,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "BcvyOlwQ",
+				"elementId": "MMrDx0gV",
 				"mode": "orbit",
 				"fixedPoint": [
 					0.5,
@@ -2402,7 +2359,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "a9dWLigv",
+				"elementId": "2meGZNR6",
 				"mode": "orbit",
 				"fixedPoint": [
 					0.5,
@@ -2415,7 +2372,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "MFBwZBKV",
+			"id": "aKZW5X88",
 			"type": "text",
 			"x": 2950,
 			"y": 385,
@@ -2433,13 +2390,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0l",
 			"roundness": null,
-			"seed": 103948283,
+			"seed": 1112888886,
 			"version": 1,
-			"versionNonce": 131908871,
+			"versionNonce": 1335978356,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -2457,7 +2414,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"baseFontSize": null
 		},
 		{
-			"id": "LSlLn90S",
+			"id": "wu74cBJA",
 			"type": "rectangle",
 			"x": 3120,
 			"y": 250,
@@ -2477,28 +2434,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1226417838,
+			"seed": 1140688322,
 			"version": 1,
-			"versionNonce": 841882476,
+			"versionNonce": 657232064,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "9f5divgH"
+					"id": "JqB6Kkki"
 				},
 				{
-					"id": "oWxVNDQy",
+					"id": "sPgTT08K",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "9f5divgH",
+			"id": "JqB6Kkki",
 			"type": "text",
 			"x": 3171.56,
 			"y": 263.25,
@@ -2516,13 +2473,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0n",
 			"roundness": null,
-			"seed": 850257843,
+			"seed": 1691591371,
 			"version": 1,
-			"versionNonce": 712881610,
+			"versionNonce": 297464758,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -2533,14 +2490,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "LSlLn90S",
+			"containerId": "wu74cBJA",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "JDmQA7px",
+			"id": "t4g3HLtq",
 			"type": "rectangle",
 			"x": 3120,
 			"y": 309,
@@ -2560,24 +2517,24 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1106569648,
+			"seed": 860905299,
 			"version": 1,
-			"versionNonce": 494972354,
+			"versionNonce": 979554066,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "VKd8lVfi"
+					"id": "e1gdLujf"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "VKd8lVfi",
+			"id": "e1gdLujf",
 			"type": "text",
 			"x": 3125,
 			"y": 321.0,
@@ -2595,13 +2552,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0p",
 			"roundness": null,
-			"seed": 968590773,
+			"seed": 1921432183,
 			"version": 1,
-			"versionNonce": 1228156069,
+			"versionNonce": 407554095,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -2612,14 +2569,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "JDmQA7px",
+			"containerId": "t4g3HLtq",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "HPq0SFK3",
+			"id": "BXZvxTpZ",
 			"type": "rectangle",
 			"x": 3120,
 			"y": 358,
@@ -2639,28 +2596,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 2046131749,
+			"seed": 176690228,
 			"version": 1,
-			"versionNonce": 210044476,
+			"versionNonce": 974080839,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "uKqJSoJJ"
+					"id": "5z6mFghT"
 				},
 				{
-					"id": "dyIC2Nnm",
+					"id": "0Ng8Qy8j",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "uKqJSoJJ",
+			"id": "5z6mFghT",
 			"type": "text",
 			"x": 3125,
 			"y": 370.0,
@@ -2678,13 +2635,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0r",
 			"roundness": null,
-			"seed": 2127853233,
+			"seed": 1050588316,
 			"version": 1,
-			"versionNonce": 1275090482,
+			"versionNonce": 1838282780,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -2695,14 +2652,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "HPq0SFK3",
+			"containerId": "BXZvxTpZ",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "eHzRFrz7",
+			"id": "N65TrdD4",
 			"type": "rectangle",
 			"x": 3120,
 			"y": 407,
@@ -2722,24 +2679,24 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 203024308,
+			"seed": 290973737,
 			"version": 1,
-			"versionNonce": 1451548454,
+			"versionNonce": 600749111,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "2hUCplfe"
+					"id": "jLAwnpSn"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "2hUCplfe",
+			"id": "jLAwnpSn",
 			"type": "text",
 			"x": 3125,
 			"y": 419.0,
@@ -2757,13 +2714,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0t",
 			"roundness": null,
-			"seed": 868925810,
+			"seed": 678687614,
 			"version": 1,
-			"versionNonce": 1560467729,
+			"versionNonce": 49002948,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -2774,14 +2731,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "eHzRFrz7",
+			"containerId": "N65TrdD4",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "oWxVNDQy",
+			"id": "sPgTT08K",
 			"type": "arrow",
 			"x": 3050,
 			"y": 310.0,
@@ -2801,13 +2758,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 872949165,
+			"seed": 685737884,
 			"version": 1,
-			"versionNonce": 1328896430,
+			"versionNonce": 78570243,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -2823,7 +2780,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "BcvyOlwQ",
+				"elementId": "MMrDx0gV",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -2831,7 +2788,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "LSlLn90S",
+				"elementId": "wu74cBJA",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -2844,7 +2801,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "C9rrAAxz",
+			"id": "ozUuoQHe",
 			"type": "text",
 			"x": 3054,
 			"y": 222,
@@ -2862,13 +2819,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0v",
 			"roundness": null,
-			"seed": 1437997518,
+			"seed": 1454892000,
 			"version": 1,
-			"versionNonce": 1096990109,
+			"versionNonce": 1844578451,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -2886,7 +2843,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"baseFontSize": null
 		},
 		{
-			"id": "oAWUi4cs",
+			"id": "JeQqDN19",
 			"type": "rectangle",
 			"x": 3530,
 			"y": 60,
@@ -2906,19 +2863,19 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1675337718,
+			"seed": 1917833685,
 			"version": 1,
-			"versionNonce": 419007722,
+			"versionNonce": 598278189,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "qsOjqyI9",
+			"id": "L5QKthLc",
 			"type": "text",
 			"x": 3546,
 			"y": 70,
@@ -2936,13 +2893,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0x",
 			"roundness": null,
-			"seed": 1210919780,
+			"seed": 1797817416,
 			"version": 1,
-			"versionNonce": 1729986602,
+			"versionNonce": 1031994586,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -2960,7 +2917,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"baseFontSize": null
 		},
 		{
-			"id": "OVf8o7vc",
+			"id": "xvCvHmRC",
 			"type": "rectangle",
 			"x": 3560,
 			"y": 120,
@@ -2980,28 +2937,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1621908275,
+			"seed": 516415088,
 			"version": 1,
-			"versionNonce": 1961517246,
+			"versionNonce": 1685667243,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "hgZWEHHI"
+					"id": "0ZEKaw4N"
 				},
 				{
-					"id": "dyIC2Nnm",
+					"id": "0Ng8Qy8j",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "hgZWEHHI",
+			"id": "0ZEKaw4N",
 			"type": "text",
 			"x": 3757.2,
 			"y": 133.25,
@@ -3019,13 +2976,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b0z",
 			"roundness": null,
-			"seed": 232156136,
+			"seed": 308251280,
 			"version": 1,
-			"versionNonce": 453246921,
+			"versionNonce": 28404405,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -3036,14 +2993,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "OVf8o7vc",
+			"containerId": "xvCvHmRC",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "B9EAGvgL",
+			"id": "Y1fNaYVY",
 			"type": "rectangle",
 			"x": 3560,
 			"y": 179,
@@ -3063,24 +3020,24 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 943214120,
+			"seed": 799177863,
 			"version": 1,
-			"versionNonce": 1889640406,
+			"versionNonce": 410255309,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "g9SDipsu"
+					"id": "JVxGaAUB"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "g9SDipsu",
+			"id": "JVxGaAUB",
 			"type": "text",
 			"x": 3565,
 			"y": 191.0,
@@ -3098,13 +3055,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b11",
 			"roundness": null,
-			"seed": 1515247817,
+			"seed": 553923119,
 			"version": 1,
-			"versionNonce": 472592597,
+			"versionNonce": 1829016683,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -3115,14 +3072,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "B9EAGvgL",
+			"containerId": "Y1fNaYVY",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "JnSKBu09",
+			"id": "kMKvyMnz",
 			"type": "rectangle",
 			"x": 3560,
 			"y": 228,
@@ -3142,28 +3099,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 985376836,
+			"seed": 1400588433,
 			"version": 1,
-			"versionNonce": 1751537644,
+			"versionNonce": 1483725139,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "Sez6YgXg"
+					"id": "jbaN3MAA"
 				},
 				{
-					"id": "3wq12Q14",
+					"id": "p15ltsnG",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "Sez6YgXg",
+			"id": "jbaN3MAA",
 			"type": "text",
 			"x": 3565,
 			"y": 240.0,
@@ -3181,13 +3138,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b13",
 			"roundness": null,
-			"seed": 1268602017,
+			"seed": 445630358,
 			"version": 1,
-			"versionNonce": 648321700,
+			"versionNonce": 255452231,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -3198,14 +3155,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "JnSKBu09",
+			"containerId": "kMKvyMnz",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "ZxCAoIx7",
+			"id": "LEFCGFGw",
 			"type": "rectangle",
 			"x": 3560,
 			"y": 277,
@@ -3225,28 +3182,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1643537837,
+			"seed": 297535566,
 			"version": 1,
-			"versionNonce": 1499360827,
+			"versionNonce": 1455671233,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "WGdDeXad"
+					"id": "qO8lSvat"
 				},
 				{
-					"id": "b6a2oPU4",
+					"id": "hO6UF96m",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "WGdDeXad",
+			"id": "qO8lSvat",
 			"type": "text",
 			"x": 3565,
 			"y": 289.0,
@@ -3264,13 +3221,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b15",
 			"roundness": null,
-			"seed": 1163069243,
+			"seed": 1953931670,
 			"version": 1,
-			"versionNonce": 1443005111,
+			"versionNonce": 1891917440,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -3281,14 +3238,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "ZxCAoIx7",
+			"containerId": "LEFCGFGw",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "X2yDwbB6",
+			"id": "iIOSt7Da",
 			"type": "rectangle",
 			"x": 3560,
 			"y": 326,
@@ -3308,28 +3265,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 495589378,
+			"seed": 475230225,
 			"version": 1,
-			"versionNonce": 2122142895,
+			"versionNonce": 1439898217,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "hPbnQvCx"
+					"id": "32VyT6an"
 				},
 				{
-					"id": "kcHZGr3D",
+					"id": "TGrTjcWN",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "hPbnQvCx",
+			"id": "32VyT6an",
 			"type": "text",
 			"x": 3565,
 			"y": 338.0,
@@ -3347,13 +3304,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b17",
 			"roundness": null,
-			"seed": 463511110,
+			"seed": 1879458408,
 			"version": 1,
-			"versionNonce": 1330787620,
+			"versionNonce": 2076542976,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -3364,14 +3321,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "X2yDwbB6",
+			"containerId": "iIOSt7Da",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "3Kge6zpL",
+			"id": "glEedFkW",
 			"type": "rectangle",
 			"x": 3560,
 			"y": 375,
@@ -3391,28 +3348,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 933821357,
+			"seed": 1137197775,
 			"version": 1,
-			"versionNonce": 1473751763,
+			"versionNonce": 1944298610,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "GOxVKNOQ"
+					"id": "Lc2ea7Yb"
 				},
 				{
-					"id": "mRIerUQm",
+					"id": "x82tlJXI",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "GOxVKNOQ",
+			"id": "Lc2ea7Yb",
 			"type": "text",
 			"x": 3565,
 			"y": 387.0,
@@ -3430,13 +3387,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b19",
 			"roundness": null,
-			"seed": 853347917,
+			"seed": 1869742221,
 			"version": 1,
-			"versionNonce": 1378011108,
+			"versionNonce": 1970068168,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -3447,14 +3404,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "3Kge6zpL",
+			"containerId": "glEedFkW",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "18uLWiSW",
+			"id": "7Lfce4yY",
 			"type": "rectangle",
 			"x": 3560,
 			"y": 490,
@@ -3474,28 +3431,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1585464994,
+			"seed": 74605834,
 			"version": 1,
-			"versionNonce": 656685340,
+			"versionNonce": 1588546667,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "dgu8y5FB"
+					"id": "pOzqTSeI"
 				},
 				{
-					"id": "mRIerUQm",
+					"id": "x82tlJXI",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "dgu8y5FB",
+			"id": "pOzqTSeI",
 			"type": "text",
 			"x": 3878.88,
 			"y": 503.25,
@@ -3513,13 +3470,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b1B",
 			"roundness": null,
-			"seed": 1917501518,
+			"seed": 1160351224,
 			"version": 1,
-			"versionNonce": 1769327924,
+			"versionNonce": 284227175,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -3530,14 +3487,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "18uLWiSW",
+			"containerId": "7Lfce4yY",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "ihiEztn5",
+			"id": "neMDYSLo",
 			"type": "rectangle",
 			"x": 3560,
 			"y": 549,
@@ -3557,24 +3514,24 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 479377800,
+			"seed": 1321228819,
 			"version": 1,
-			"versionNonce": 2112893452,
+			"versionNonce": 1784194652,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "hVmbnocP"
+					"id": "mkc4OykR"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "hVmbnocP",
+			"id": "mkc4OykR",
 			"type": "text",
 			"x": 3565,
 			"y": 561.0,
@@ -3592,13 +3549,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b1D",
 			"roundness": null,
-			"seed": 182347085,
+			"seed": 390186992,
 			"version": 1,
-			"versionNonce": 2065795487,
+			"versionNonce": 788630955,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -3609,14 +3566,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "ihiEztn5",
+			"containerId": "neMDYSLo",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "VuVSu1ZC",
+			"id": "hbm2LGSY",
 			"type": "rectangle",
 			"x": 3560,
 			"y": 598,
@@ -3636,28 +3593,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 553335604,
+			"seed": 1358563653,
 			"version": 1,
-			"versionNonce": 1325090881,
+			"versionNonce": 1617021800,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "iav182kA"
+					"id": "TulGV37U"
 				},
 				{
-					"id": "LOMZSqGZ",
+					"id": "DvsnTkDB",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "iav182kA",
+			"id": "TulGV37U",
 			"type": "text",
 			"x": 3565,
 			"y": 610.0,
@@ -3675,13 +3632,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b1F",
 			"roundness": null,
-			"seed": 1126975381,
+			"seed": 176574576,
 			"version": 1,
-			"versionNonce": 1711542250,
+			"versionNonce": 1578170107,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -3692,14 +3649,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "VuVSu1ZC",
+			"containerId": "hbm2LGSY",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "Ek66o5NL",
+			"id": "RShjXsmZ",
 			"type": "rectangle",
 			"x": 3560,
 			"y": 647,
@@ -3719,24 +3676,24 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1816314446,
+			"seed": 1339571917,
 			"version": 1,
-			"versionNonce": 1692903567,
+			"versionNonce": 1123738901,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "dU0VS8NH"
+					"id": "wmJazxm0"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "dU0VS8NH",
+			"id": "wmJazxm0",
 			"type": "text",
 			"x": 3565,
 			"y": 659.0,
@@ -3754,13 +3711,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b1H",
 			"roundness": null,
-			"seed": 1067765089,
+			"seed": 648185128,
 			"version": 1,
-			"versionNonce": 142256573,
+			"versionNonce": 830611364,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -3771,14 +3728,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "Ek66o5NL",
+			"containerId": "RShjXsmZ",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "dyIC2Nnm",
+			"id": "0Ng8Qy8j",
 			"type": "arrow",
 			"x": 3480,
 			"y": 382.5,
@@ -3798,13 +3755,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 384759397,
+			"seed": 1933340362,
 			"version": 1,
-			"versionNonce": 1723859138,
+			"versionNonce": 803674790,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -3820,7 +3777,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "HPq0SFK3",
+				"elementId": "BXZvxTpZ",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -3828,7 +3785,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "OVf8o7vc",
+				"elementId": "xvCvHmRC",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -3841,7 +3798,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "mRIerUQm",
+			"id": "x82tlJXI",
 			"type": "arrow",
 			"x": 3960.0,
 			"y": 424,
@@ -3861,13 +3818,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 1710039629,
+			"seed": 1116486828,
 			"version": 1,
-			"versionNonce": 342189044,
+			"versionNonce": 1153311279,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -3883,7 +3840,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "3Kge6zpL",
+				"elementId": "glEedFkW",
 				"mode": "orbit",
 				"fixedPoint": [
 					0.5,
@@ -3891,7 +3848,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "18uLWiSW",
+				"elementId": "7Lfce4yY",
 				"mode": "orbit",
 				"fixedPoint": [
 					0.5,
@@ -3904,7 +3861,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "Mvj2migV",
+			"id": "WoTAVsN0",
 			"type": "rectangle",
 			"x": 4460,
 			"y": -70,
@@ -3924,24 +3881,24 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 598290375,
+			"seed": 17524512,
 			"version": 1,
-			"versionNonce": 1340328763,
+			"versionNonce": 72016562,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "AuARXimF"
+					"id": "Mzn30rvK"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "AuARXimF",
+			"id": "Mzn30rvK",
 			"type": "text",
 			"x": 4534.12,
 			"y": -54.0,
@@ -3959,13 +3916,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b1L",
 			"roundness": null,
-			"seed": 415738963,
+			"seed": 101604846,
 			"version": 1,
-			"versionNonce": 1262673575,
+			"versionNonce": 1368120475,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -3976,14 +3933,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "Mvj2migV",
+			"containerId": "WoTAVsN0",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "83tOIla4",
+			"id": "V4bIOtcX",
 			"type": "rectangle",
 			"x": 4460,
 			"y": 232,
@@ -4003,28 +3960,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1202634259,
+			"seed": 1273674550,
 			"version": 1,
-			"versionNonce": 205354820,
+			"versionNonce": 253919188,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "ZfWclZxs"
+					"id": "PQL2mJ2h"
 				},
 				{
-					"id": "3wq12Q14",
+					"id": "p15ltsnG",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "ZfWclZxs",
+			"id": "PQL2mJ2h",
 			"type": "text",
 			"x": 4544.0,
 			"y": 240.0,
@@ -4042,13 +3999,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b1N",
 			"roundness": null,
-			"seed": 575334066,
+			"seed": 1919256476,
 			"version": 1,
-			"versionNonce": 1353029342,
+			"versionNonce": 2069338934,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -4059,14 +4016,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "83tOIla4",
+			"containerId": "V4bIOtcX",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "tt0awIjL",
+			"id": "Xymp46JY",
 			"type": "rectangle",
 			"x": 4460,
 			"y": 281,
@@ -4086,28 +4043,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1799401491,
+			"seed": 264600109,
 			"version": 1,
-			"versionNonce": 1055307386,
+			"versionNonce": 31429716,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "Ws14TDlP"
+					"id": "MHWnYMGa"
 				},
 				{
-					"id": "b6a2oPU4",
+					"id": "hO6UF96m",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "Ws14TDlP",
+			"id": "MHWnYMGa",
 			"type": "text",
 			"x": 4575.2,
 			"y": 289.0,
@@ -4125,13 +4082,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b1P",
 			"roundness": null,
-			"seed": 1734788415,
+			"seed": 745188636,
 			"version": 1,
-			"versionNonce": 1835277626,
+			"versionNonce": 2075744387,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -4142,14 +4099,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "tt0awIjL",
+			"containerId": "Xymp46JY",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "3AIyOFc0",
+			"id": "inqfZw85",
 			"type": "rectangle",
 			"x": 4460,
 			"y": 330,
@@ -4169,28 +4126,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 505971255,
+			"seed": 1487830071,
 			"version": 1,
-			"versionNonce": 626755981,
+			"versionNonce": 40127260,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "5L6Mw2mC"
+					"id": "jJo0RemG"
 				},
 				{
-					"id": "kcHZGr3D",
+					"id": "TGrTjcWN",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "5L6Mw2mC",
+			"id": "jJo0RemG",
 			"type": "text",
 			"x": 4502.4,
 			"y": 338.0,
@@ -4208,13 +4165,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b1R",
 			"roundness": null,
-			"seed": 1649356553,
+			"seed": 412758059,
 			"version": 1,
-			"versionNonce": 875801875,
+			"versionNonce": 113355565,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -4225,14 +4182,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "3AIyOFc0",
+			"containerId": "inqfZw85",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "qBWo5nwy",
+			"id": "36KTzDCA",
 			"type": "rectangle",
 			"x": 4460,
 			"y": 602,
@@ -4252,28 +4209,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1713435277,
+			"seed": 996713039,
 			"version": 1,
-			"versionNonce": 1036272267,
+			"versionNonce": 759254033,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "Y7qicohk"
+					"id": "iNU0cgP3"
 				},
 				{
-					"id": "LOMZSqGZ",
+					"id": "DvsnTkDB",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "Y7qicohk",
+			"id": "iNU0cgP3",
 			"type": "text",
 			"x": 4533.6,
 			"y": 610.0,
@@ -4291,13 +4248,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b1T",
 			"roundness": null,
-			"seed": 785601492,
+			"seed": 1185236562,
 			"version": 1,
-			"versionNonce": 892969772,
+			"versionNonce": 1084756956,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -4308,14 +4265,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "qBWo5nwy",
+			"containerId": "36KTzDCA",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "3wq12Q14",
+			"id": "p15ltsnG",
 			"type": "arrow",
 			"x": 4360,
 			"y": 252.5,
@@ -4335,13 +4292,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 866718072,
+			"seed": 646961610,
 			"version": 1,
-			"versionNonce": 228519382,
+			"versionNonce": 1960850225,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -4357,7 +4314,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "JnSKBu09",
+				"elementId": "kMKvyMnz",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -4365,7 +4322,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "83tOIla4",
+				"elementId": "V4bIOtcX",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -4378,7 +4335,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "b6a2oPU4",
+			"id": "hO6UF96m",
 			"type": "arrow",
 			"x": 4360,
 			"y": 301.5,
@@ -4398,13 +4355,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 1661935532,
+			"seed": 246464183,
 			"version": 1,
-			"versionNonce": 1561730082,
+			"versionNonce": 414004133,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -4420,7 +4377,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "ZxCAoIx7",
+				"elementId": "LEFCGFGw",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -4428,7 +4385,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "tt0awIjL",
+				"elementId": "Xymp46JY",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -4441,7 +4398,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "kcHZGr3D",
+			"id": "TGrTjcWN",
 			"type": "arrow",
 			"x": 4360,
 			"y": 350.5,
@@ -4461,13 +4418,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 914134162,
+			"seed": 475035729,
 			"version": 1,
-			"versionNonce": 2002105785,
+			"versionNonce": 2019211058,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -4483,7 +4440,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "X2yDwbB6",
+				"elementId": "iIOSt7Da",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -4491,7 +4448,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "3AIyOFc0",
+				"elementId": "inqfZw85",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -4504,7 +4461,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "LOMZSqGZ",
+			"id": "DvsnTkDB",
 			"type": "arrow",
 			"x": 4360,
 			"y": 622.5,
@@ -4524,13 +4481,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 1647365253,
+			"seed": 638878383,
 			"version": 1,
-			"versionNonce": 295528419,
+			"versionNonce": 38199328,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -4546,7 +4503,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "VuVSu1ZC",
+				"elementId": "hbm2LGSY",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -4554,7 +4511,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "qBWo5nwy",
+				"elementId": "36KTzDCA",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -4567,7 +4524,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "urNRUqD1",
+			"id": "ecqwkstY",
 			"type": "rectangle",
 			"x": 0,
 			"y": 810,
@@ -4587,28 +4544,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 273307694,
+			"seed": 1824065967,
 			"version": 1,
-			"versionNonce": 1375097618,
+			"versionNonce": 745259202,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "yTlljDek"
+					"id": "wzZ0Q1Ez"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "yTlljDek",
+			"id": "wzZ0Q1Ez",
 			"type": "text",
-			"x": 268.48,
+			"x": 304.88,
 			"y": 827.5,
-			"width": 1223.04,
+			"width": 1150.24,
 			"height": 35.0,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -4622,36 +4579,36 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b1Z",
 			"roundness": null,
-			"seed": 799303764,
+			"seed": 847117502,
 			"version": 1,
-			"versionNonce": 558941741,
+			"versionNonce": 821257184,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "B. Bag / CountingBag (D.3) — this trong method lớp cha, super gọi thẳng, composition",
-			"rawText": "B. Bag / CountingBag (D.3) — this trong method lớp cha, super gọi thẳng, composition",
-			"originalText": "B. Bag / CountingBag (D.3) — this trong method lớp cha, super gọi thẳng, composition",
+			"text": "B. Bag / CountingBag kế thừa (D.3) — this trong method lớp cha, super gọi thẳng",
+			"rawText": "B. Bag / CountingBag kế thừa (D.3) — this trong method lớp cha, super gọi thẳng",
+			"originalText": "B. Bag / CountingBag kế thừa (D.3) — this trong method lớp cha, super gọi thẳng",
 			"fontSize": 28,
 			"fontFamily": 5,
 			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "urNRUqD1",
+			"containerId": "ecqwkstY",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "HnzMYUGm",
+			"id": "vRg6ZYk9",
 			"type": "rectangle",
 			"x": 0,
 			"y": 900,
 			"width": 780,
-			"height": 699.0,
+			"height": 724.0,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#e9ecef",
@@ -4666,29 +4623,29 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 972600094,
+			"seed": 533441061,
 			"version": 1,
-			"versionNonce": 343293224,
+			"versionNonce": 1514243832,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "XX2D4Fk2"
+					"id": "Z3FX4V2s"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "XX2D4Fk2",
+			"id": "Z3FX4V2s",
 			"type": "text",
 			"x": 5,
 			"y": 912.0,
 			"width": 644.8000000000001,
-			"height": 675.0,
+			"height": 700.0,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4701,75 +4658,38 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b1b",
 			"roundness": null,
-			"seed": 1814275422,
+			"seed": 167529556,
 			"version": 1,
-			"versionNonce": 1528265549,
+			"versionNonce": 1569721333,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "import java.util.*;\n\nclass Lab {\n    void main() {\n        var bag = new CountingBag();\n        bag.addAll(List.of(\"a\", \"b\", \"c\"));   // (B1)\n        System.out.println(bag.added);        // 6\n    }\n}\n\nclass Bag {                       // thư viện bag.jar, bản 1.0\n    private final List<String> items = new ArrayList<>();\n    public void addAll(Collection<String> xs) {\n        for (String x : xs) add(x);   // (B3) this.add(x)\n    }\n    public void add(String x) { items.add(x); }\n}\n\nclass CountingBag extends Bag {\n    int added;\n    @Override public void addAll(Collection<String> xs) {\n        added += xs.size(); super.addAll(xs);   // (B2)\n    }\n    @Override public void add(String x) {\n        added++; super.add(x);                  // (B4)\n    }\n}",
-			"rawText": "import java.util.*;\n\nclass Lab {\n    void main() {\n        var bag = new CountingBag();\n        bag.addAll(List.of(\"a\", \"b\", \"c\"));   // (B1)\n        System.out.println(bag.added);        // 6\n    }\n}\n\nclass Bag {                       // thư viện bag.jar, bản 1.0\n    private final List<String> items = new ArrayList<>();\n    public void addAll(Collection<String> xs) {\n        for (String x : xs) add(x);   // (B3) this.add(x)\n    }\n    public void add(String x) { items.add(x); }\n}\n\nclass CountingBag extends Bag {\n    int added;\n    @Override public void addAll(Collection<String> xs) {\n        added += xs.size(); super.addAll(xs);   // (B2)\n    }\n    @Override public void add(String x) {\n        added++; super.add(x);                  // (B4)\n    }\n}",
-			"originalText": "import java.util.*;\n\nclass Lab {\n    void main() {\n        var bag = new CountingBag();\n        bag.addAll(List.of(\"a\", \"b\", \"c\"));   // (B1)\n        System.out.println(bag.added);        // 6\n    }\n}\n\nclass Bag {                       // thư viện bag.jar, bản 1.0\n    private final List<String> items = new ArrayList<>();\n    public void addAll(Collection<String> xs) {\n        for (String x : xs) add(x);   // (B3) this.add(x)\n    }\n    public void add(String x) { items.add(x); }\n}\n\nclass CountingBag extends Bag {\n    int added;\n    @Override public void addAll(Collection<String> xs) {\n        added += xs.size(); super.addAll(xs);   // (B2)\n    }\n    @Override public void add(String x) {\n        added++; super.add(x);                  // (B4)\n    }\n}",
+			"text": "import java.util.*;\n\nclass Lab {\n    void main() {\n        CountingBag bag = new CountingBag();\n        bag.addAll(List.of(\"a\", \"b\", \"c\"));      // (B1)\n        System.out.println(bag.getAddCount());   // 6\n    }\n}\n\nclass Bag {                       // thư viện bag.jar, bản 1.0\n    private final List<String> items = new ArrayList<>();\n    public void addAll(Collection<String> xs) {\n        for (String x : xs) add(x);   // (B3) this.add(x)\n    }\n    public void add(String x) { items.add(x); }\n}\n\nclass CountingBag extends Bag {\n    private int addCount;\n    @Override public void addAll(Collection<String> xs) {\n        addCount += xs.size(); super.addAll(xs);   // (B2)\n    }\n    @Override public void add(String x) {\n        addCount++; super.add(x);                  // (B4)\n    }\n    public int getAddCount() { return addCount; }\n}",
+			"rawText": "import java.util.*;\n\nclass Lab {\n    void main() {\n        CountingBag bag = new CountingBag();\n        bag.addAll(List.of(\"a\", \"b\", \"c\"));      // (B1)\n        System.out.println(bag.getAddCount());   // 6\n    }\n}\n\nclass Bag {                       // thư viện bag.jar, bản 1.0\n    private final List<String> items = new ArrayList<>();\n    public void addAll(Collection<String> xs) {\n        for (String x : xs) add(x);   // (B3) this.add(x)\n    }\n    public void add(String x) { items.add(x); }\n}\n\nclass CountingBag extends Bag {\n    private int addCount;\n    @Override public void addAll(Collection<String> xs) {\n        addCount += xs.size(); super.addAll(xs);   // (B2)\n    }\n    @Override public void add(String x) {\n        addCount++; super.add(x);                  // (B4)\n    }\n    public int getAddCount() { return addCount; }\n}",
+			"originalText": "import java.util.*;\n\nclass Lab {\n    void main() {\n        CountingBag bag = new CountingBag();\n        bag.addAll(List.of(\"a\", \"b\", \"c\"));      // (B1)\n        System.out.println(bag.getAddCount());   // 6\n    }\n}\n\nclass Bag {                       // thư viện bag.jar, bản 1.0\n    private final List<String> items = new ArrayList<>();\n    public void addAll(Collection<String> xs) {\n        for (String x : xs) add(x);   // (B3) this.add(x)\n    }\n    public void add(String x) { items.add(x); }\n}\n\nclass CountingBag extends Bag {\n    private int addCount;\n    @Override public void addAll(Collection<String> xs) {\n        addCount += xs.size(); super.addAll(xs);   // (B2)\n    }\n    @Override public void add(String x) {\n        addCount++; super.add(x);                  // (B4)\n    }\n    public int getAddCount() { return addCount; }\n}",
 			"fontSize": 20,
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "HnzMYUGm",
+			"containerId": "vRg6ZYk9",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "d4sIz7Ek",
-			"type": "rectangle",
-			"x": 0,
-			"y": 1620,
-			"width": 780,
-			"height": 274.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#e9ecef",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b1c",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 451997233,
-			"version": 1,
-			"versionNonce": 1602068031,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "blbEMnfm"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "blbEMnfm",
+			"id": "WbNvK9u1",
 			"type": "text",
-			"x": 5,
-			"y": 1632.0,
-			"width": 644.8000000000001,
-			"height": 250.0,
+			"x": 870,
+			"y": 975,
+			"width": 327.6,
+			"height": 22.5,
 			"angle": 0,
-			"strokeColor": "#1e1e1e",
+			"strokeColor": "#495057",
 			"backgroundColor": "transparent",
 			"fillStyle": "solid",
 			"strokeWidth": 1,
@@ -4778,33 +4698,33 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b1d",
+			"index": "b1c",
 			"roundness": null,
-			"seed": 1911447745,
+			"seed": 1311884827,
 			"version": 1,
-			"versionNonce": 1620973760,
+			"versionNonce": 1778796770,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "// composition: không kế thừa Bag\nclass CountingBag {\n    private final Bag inner = new Bag();   // object Bag riêng\n    int added;\n    public void addAll(Collection<String> xs) {\n        added += xs.size(); inner.addAll(xs);   // (B5)\n    }\n    public void add(String x) { added++; inner.add(x); }\n}\n// trong Bag.addAll: this.add(x), this = inner   // (B6)",
-			"rawText": "// composition: không kế thừa Bag\nclass CountingBag {\n    private final Bag inner = new Bag();   // object Bag riêng\n    int added;\n    public void addAll(Collection<String> xs) {\n        added += xs.size(); inner.addAll(xs);   // (B5)\n    }\n    public void add(String x) { added++; inner.add(x); }\n}\n// trong Bag.addAll: this.add(x), this = inner   // (B6)",
-			"originalText": "// composition: không kế thừa Bag\nclass CountingBag {\n    private final Bag inner = new Bag();   // object Bag riêng\n    int added;\n    public void addAll(Collection<String> xs) {\n        added += xs.size(); inner.addAll(xs);   // (B5)\n    }\n    public void add(String x) { added++; inner.add(x); }\n}\n// trong Bag.addAll: this.add(x), this = inner   // (B6)",
-			"fontSize": 20,
+			"text": "gọi virtual → JVM đi từ object thật",
+			"rawText": "gọi virtual → JVM đi từ object thật",
+			"originalText": "gọi virtual → JVM đi từ object thật",
+			"fontSize": 18,
 			"fontFamily": 5,
 			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "d4sIz7Ek",
+			"verticalAlign": "top",
+			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "yq8HQkLd",
+			"id": "a1IivbwZ",
 			"type": "rectangle",
 			"x": 870,
 			"y": 1010,
@@ -4820,32 +4740,32 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b1e",
+			"index": "b1d",
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1664598823,
+			"seed": 1674301805,
 			"version": 1,
-			"versionNonce": 294764096,
+			"versionNonce": 248553083,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "fT7oBwOm"
+					"id": "QMK97hdX"
 				},
 				{
-					"id": "54xk2Vji",
+					"id": "w2hFJXkF",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "fT7oBwOm",
+			"id": "QMK97hdX",
 			"type": "text",
 			"x": 875,
 			"y": 1026.0,
@@ -4861,15 +4781,15 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b1f",
+			"index": "b1e",
 			"roundness": null,
-			"seed": 1886438007,
+			"seed": 1491757579,
 			"version": 1,
-			"versionNonce": 1183415840,
+			"versionNonce": 684309866,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -4880,17 +4800,17 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "yq8HQkLd",
+			"containerId": "a1IivbwZ",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "E00ydbYh",
+			"id": "Dzkq3cvq",
 			"type": "rectangle",
 			"x": 870,
-			"y": 1160,
+			"y": 1150,
 			"width": 860,
 			"height": 114.5,
 			"angle": 0,
@@ -4903,35 +4823,35 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b1g",
+			"index": "b1f",
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1570703203,
+			"seed": 1133356028,
 			"version": 1,
-			"versionNonce": 222620427,
+			"versionNonce": 1904947293,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "RbKwbFz4"
+					"id": "Simt0vV5"
 				},
 				{
-					"id": "O9VfdI8W",
+					"id": "YoDrF1Xb",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "RbKwbFz4",
+			"id": "Simt0vV5",
 			"type": "text",
 			"x": 875,
-			"y": 1176.0,
+			"y": 1166.0,
 			"width": 686.4,
 			"height": 82.5,
 			"angle": 0,
@@ -4944,15 +4864,15 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b1h",
+			"index": "b1g",
 			"roundness": null,
-			"seed": 1342772544,
+			"seed": 1858962740,
 			"version": 1,
-			"versionNonce": 191601769,
+			"versionNonce": 1024080596,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -4963,17 +4883,59 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "E00ydbYh",
+			"containerId": "Dzkq3cvq",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "qOuJSTl9",
+			"id": "7kjpRUYN",
+			"type": "text",
+			"x": 870,
+			"y": 1300,
+			"width": 449.28000000000003,
+			"height": 22.5,
+			"angle": 0,
+			"strokeColor": "#495057",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b1h",
+			"roundness": null,
+			"seed": 644778441,
+			"version": 1,
+			"versionNonce": 329759940,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "gọi super → JVM gọi thẳng code, không tra vtable",
+			"rawText": "gọi super → JVM gọi thẳng code, không tra vtable",
+			"originalText": "gọi super → JVM gọi thẳng code, không tra vtable",
+			"fontSize": 18,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "gBa77ePT",
 			"type": "rectangle",
 			"x": 870,
-			"y": 1310,
+			"y": 1335,
 			"width": 860,
 			"height": 87.0,
 			"angle": 0,
@@ -4990,32 +4952,32 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 376214715,
+			"seed": 1189113602,
 			"version": 1,
-			"versionNonce": 1113353377,
+			"versionNonce": 143124557,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "FUAxWG0m"
+					"id": "7FeESwJI"
 				},
 				{
-					"id": "5sUzCp2Y",
+					"id": "aAHTUv1B",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "FUAxWG0m",
+			"id": "7FeESwJI",
 			"type": "text",
 			"x": 875,
-			"y": 1326.0,
-			"width": 457.6,
+			"y": 1351.0,
+			"width": 526.24,
 			"height": 55.0,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -5029,34 +4991,34 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b1j",
 			"roundness": null,
-			"seed": 192156411,
+			"seed": 283631662,
 			"version": 1,
-			"versionNonce": 2048428913,
+			"versionNonce": 1815747343,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "(B5) inner.addAll(xs) — composition\ninner: Bag → chốt gọi virtual Bag.addAll",
-			"rawText": "(B5) inner.addAll(xs) — composition\ninner: Bag → chốt gọi virtual Bag.addAll",
-			"originalText": "(B5) inner.addAll(xs) — composition\ninner: Bag → chốt gọi virtual Bag.addAll",
+			"text": "(B2) super.addAll(xs) trong CountingBag.addAll\n→ chốt đúng Bag.addAll, gọi thẳng",
+			"rawText": "(B2) super.addAll(xs) trong CountingBag.addAll\n→ chốt đúng Bag.addAll, gọi thẳng",
+			"originalText": "(B2) super.addAll(xs) trong CountingBag.addAll\n→ chốt đúng Bag.addAll, gọi thẳng",
 			"fontSize": 22,
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "qOuJSTl9",
+			"containerId": "gBa77ePT",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "aeT6BKYg",
+			"id": "7qQr5gjx",
 			"type": "rectangle",
 			"x": 870,
-			"y": 1430,
+			"y": 1450,
 			"width": 860,
 			"height": 87.0,
 			"angle": 0,
@@ -5073,32 +5035,32 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1708773735,
+			"seed": 1380787132,
 			"version": 1,
-			"versionNonce": 1671165316,
+			"versionNonce": 1781719177,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "2jMMcilg"
+					"id": "YYDJ19uq"
 				},
 				{
-					"id": "tWwBOqul",
+					"id": "WyfU1K04",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "2jMMcilg",
+			"id": "YYDJ19uq",
 			"type": "text",
 			"x": 875,
-			"y": 1446.0,
-			"width": 457.6,
+			"y": 1466.0,
+			"width": 446.16,
 			"height": 55.0,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -5112,179 +5074,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b1l",
 			"roundness": null,
-			"seed": 1214184215,
+			"seed": 135588360,
 			"version": 1,
-			"versionNonce": 373091747,
+			"versionNonce": 692855151,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "(B6) chính lời gọi B3, không compile lại\nthis: Bag → vẫn \"gọi virtual Bag.add\"",
-			"rawText": "(B6) chính lời gọi B3, không compile lại\nthis: Bag → vẫn \"gọi virtual Bag.add\"",
-			"originalText": "(B6) chính lời gọi B3, không compile lại\nthis: Bag → vẫn \"gọi virtual Bag.add\"",
-			"fontSize": 22,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "aeT6BKYg",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "twRPEPR5",
-			"type": "rectangle",
-			"x": 870,
-			"y": 1550,
-			"width": 860,
-			"height": 87.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#ffec99",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b1m",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 1244511375,
-			"version": 1,
-			"versionNonce": 1164746935,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "8q0g5Q1y"
-				},
-				{
-					"id": "7cOiM3Uz",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "8q0g5Q1y",
-			"type": "text",
-			"x": 875,
-			"y": 1566.0,
-			"width": 526.24,
-			"height": 55.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b1n",
-			"roundness": null,
-			"seed": 1085077159,
-			"version": 1,
-			"versionNonce": 182224252,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "(B2) super.addAll(xs) trong CountingBag.addAll\n→ chốt đúng Bag.addAll, gọi thẳng",
-			"rawText": "(B2) super.addAll(xs) trong CountingBag.addAll\n→ chốt đúng Bag.addAll, gọi thẳng",
-			"originalText": "(B2) super.addAll(xs) trong CountingBag.addAll\n→ chốt đúng Bag.addAll, gọi thẳng",
-			"fontSize": 22,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "twRPEPR5",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "VTwc3Pyr",
-			"type": "rectangle",
-			"x": 870,
-			"y": 1670,
-			"width": 860,
-			"height": 87.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#ffec99",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b1o",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 564671646,
-			"version": 1,
-			"versionNonce": 1460867056,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "LyFo6pkI"
-				},
-				{
-					"id": "XW1KgXXf",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "LyFo6pkI",
-			"type": "text",
-			"x": 875,
-			"y": 1686.0,
-			"width": 446.16,
-			"height": 55.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b1p",
-			"roundness": null,
-			"seed": 1711807758,
-			"version": 1,
-			"versionNonce": 313835238,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -5295,14 +5091,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "VTwc3Pyr",
+			"containerId": "7qQr5gjx",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "bRhcv5qz",
+			"id": "mQUoKMSL",
 			"type": "rectangle",
 			"x": 1840,
 			"y": 915,
@@ -5318,28 +5114,28 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b1q",
+			"index": "b1m",
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1497154965,
+			"seed": 687284884,
 			"version": 1,
-			"versionNonce": 774101955,
+			"versionNonce": 964013292,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "xxxgOEPv"
+					"id": "ZAFQhyO3"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "xxxgOEPv",
+			"id": "ZAFQhyO3",
 			"type": "text",
 			"x": 1881.28,
 			"y": 931.0,
@@ -5355,15 +5151,15 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b1r",
+			"index": "b1n",
 			"roundness": null,
-			"seed": 450446493,
+			"seed": 1444172870,
 			"version": 1,
-			"versionNonce": 2024940084,
+			"versionNonce": 2030516253,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -5374,14 +5170,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "bRhcv5qz",
+			"containerId": "mQUoKMSL",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "2VIKQoj2",
+			"id": "QVtYlavs",
 			"type": "rectangle",
 			"x": 1840,
 			"y": 1026.25,
@@ -5397,36 +5193,36 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b1s",
+			"index": "b1o",
 			"roundness": {
 				"type": 3
 			},
-			"seed": 537535451,
+			"seed": 971378314,
 			"version": 1,
-			"versionNonce": 272762124,
+			"versionNonce": 1568811351,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "8vKyMFC8"
+					"id": "xKD4Ze8V"
 				},
 				{
-					"id": "54xk2Vji",
+					"id": "w2hFJXkF",
 					"type": "arrow"
 				},
 				{
-					"id": "7hM1V8w8",
+					"id": "mdEbKAas",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "8vKyMFC8",
+			"id": "xKD4Ze8V",
 			"type": "text",
 			"x": 1845,
 			"y": 1042.25,
@@ -5442,15 +5238,15 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b1t",
+			"index": "b1p",
 			"roundness": null,
-			"seed": 1223011417,
+			"seed": 678099567,
 			"version": 1,
-			"versionNonce": 1819193102,
+			"versionNonce": 333709472,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -5461,14 +5257,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "2VIKQoj2",
+			"containerId": "QVtYlavs",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "54xk2Vji",
+			"id": "w2hFJXkF",
 			"type": "arrow",
 			"x": 1730,
 			"y": 1067.25,
@@ -5484,17 +5280,17 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b1u",
+			"index": "b1q",
 			"roundness": {
 				"type": 2
 			},
-			"seed": 1280020365,
+			"seed": 965668259,
 			"version": 1,
-			"versionNonce": 1392747021,
+			"versionNonce": 1535060992,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -5510,7 +5306,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "yq8HQkLd",
+				"elementId": "a1IivbwZ",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -5518,7 +5314,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "2VIKQoj2",
+				"elementId": "QVtYlavs",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -5531,10 +5327,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "r8lioy6e",
+			"id": "TYJohnam",
 			"type": "rectangle",
 			"x": 1840,
-			"y": 1176.25,
+			"y": 1166.25,
 			"width": 380,
 			"height": 82.0,
 			"angle": 0,
@@ -5547,39 +5343,39 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b1v",
+			"index": "b1r",
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1830910181,
+			"seed": 459291491,
 			"version": 1,
-			"versionNonce": 600592410,
+			"versionNonce": 198448910,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "q2Yhnxy6"
+					"id": "n4OIvwUW"
 				},
 				{
-					"id": "O9VfdI8W",
+					"id": "YoDrF1Xb",
 					"type": "arrow"
 				},
 				{
-					"id": "VX55u9sK",
+					"id": "qI6oDJR7",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "q2Yhnxy6",
+			"id": "n4OIvwUW",
 			"type": "text",
 			"x": 1845,
-			"y": 1192.25,
+			"y": 1182.25,
 			"width": 249.60000000000002,
 			"height": 50.0,
 			"angle": 0,
@@ -5592,15 +5388,15 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b1w",
+			"index": "b1s",
 			"roundness": null,
-			"seed": 1835552827,
+			"seed": 1819931458,
 			"version": 1,
-			"versionNonce": 57987363,
+			"versionNonce": 703086784,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -5611,22 +5407,235 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "r8lioy6e",
+			"containerId": "TYJohnam",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "O9VfdI8W",
+			"id": "YoDrF1Xb",
 			"type": "arrow",
 			"x": 1730,
-			"y": 1217.25,
+			"y": 1207.25,
 			"width": 110,
 			"height": 0,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b1t",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 30865197,
+			"version": 1,
+			"versionNonce": 1819561568,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					110,
+					0.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": {
+				"elementId": "Dzkq3cvq",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5
+				]
+			},
+			"endBinding": {
+				"elementId": "TYJohnam",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "rKi1pbPT",
+			"type": "rectangle",
+			"x": 1840,
+			"y": 1337.5,
+			"width": 380,
+			"height": 82.0,
+			"angle": 0,
+			"strokeColor": "#e03131",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b1u",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 920837582,
+			"version": 1,
+			"versionNonce": 1610733076,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "wyZZadTs"
+				},
+				{
+					"id": "aAHTUv1B",
+					"type": "arrow"
+				},
+				{
+					"id": "r4cuxuz4",
+					"type": "arrow"
+				}
+			],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "wyZZadTs",
+			"type": "text",
+			"x": 1845,
+			"y": 1353.5,
+			"width": 239.20000000000002,
+			"height": 50.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b1v",
+			"roundness": null,
+			"seed": 2139430688,
+			"version": 1,
+			"versionNonce": 460457519,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "B2 (CountingBag.class):\ngọi thẳng Bag.addAll",
+			"rawText": "B2 (CountingBag.class):\ngọi thẳng Bag.addAll",
+			"originalText": "B2 (CountingBag.class):\ngọi thẳng Bag.addAll",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "rKi1pbPT",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "aAHTUv1B",
+			"type": "arrow",
+			"x": 1730,
+			"y": 1378.5,
+			"width": 110,
+			"height": 0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b1w",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1524538821,
+			"version": 1,
+			"versionNonce": 1588532806,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					110,
+					0.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": {
+				"elementId": "gBa77ePT",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5
+				]
+			},
+			"endBinding": {
+				"elementId": "rKi1pbPT",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "khzDrSkK",
+			"type": "rectangle",
+			"x": 1840,
+			"y": 1452.5,
+			"width": 380,
+			"height": 82.0,
+			"angle": 0,
+			"strokeColor": "#e03131",
+			"backgroundColor": "#ffffff",
 			"fillStyle": "solid",
 			"strokeWidth": 2,
 			"strokeStyle": "solid",
@@ -5636,165 +5645,102 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b1x",
 			"roundness": {
-				"type": 2
+				"type": 3
 			},
-			"seed": 1221650780,
+			"seed": 1077178307,
 			"version": 1,
-			"versionNonce": 781531925,
+			"versionNonce": 2146989515,
 			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "yCLKAtYX"
+				},
+				{
+					"id": "WyfU1K04",
+					"type": "arrow"
+				},
+				{
+					"id": "HVpLsk6h",
+					"type": "arrow"
+				}
+			],
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					110,
-					0.0
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "E00ydbYh",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5
-				]
-			},
-			"endBinding": {
-				"elementId": "r8lioy6e",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.5
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"hasTextLink": false
 		},
 		{
-			"id": "kFjmxQZb",
-			"type": "rectangle",
-			"x": 1840,
-			"y": 1312.5,
-			"width": 380,
-			"height": 82.0,
+			"id": "yCLKAtYX",
+			"type": "text",
+			"x": 1845,
+			"y": 1468.5,
+			"width": 239.20000000000002,
+			"height": 50.0,
 			"angle": 0,
-			"strokeColor": "#e03131",
-			"backgroundColor": "#ffffff",
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
 			"fillStyle": "solid",
-			"strokeWidth": 2,
+			"strokeWidth": 1,
 			"strokeStyle": "solid",
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
 			"index": "b1y",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 853814328,
+			"roundness": null,
+			"seed": 415114322,
 			"version": 1,
-			"versionNonce": 1716990363,
+			"versionNonce": 2011161055,
 			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "yjZmBu4b"
-				},
-				{
-					"id": "5sUzCp2Y",
-					"type": "arrow"
-				},
-				{
-					"id": "5IzH2RE5",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
-			"hasTextLink": false
+			"hasTextLink": false,
+			"text": "B4 (CountingBag.class):\ngọi thẳng Bag.add",
+			"rawText": "B4 (CountingBag.class):\ngọi thẳng Bag.add",
+			"originalText": "B4 (CountingBag.class):\ngọi thẳng Bag.add",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "khzDrSkK",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
 		},
 		{
-			"id": "yjZmBu4b",
-			"type": "text",
-			"x": 1845,
-			"y": 1328.5,
-			"width": 280.8,
-			"height": 50.0,
+			"id": "WyfU1K04",
+			"type": "arrow",
+			"x": 1730,
+			"y": 1493.5,
+			"width": 110,
+			"height": 0,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
 			"fillStyle": "solid",
-			"strokeWidth": 1,
+			"strokeWidth": 2,
 			"strokeStyle": "solid",
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
 			"index": "b1z",
-			"roundness": null,
-			"seed": 677013204,
-			"version": 1,
-			"versionNonce": 1526622502,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "B5 (Lab.class): gọi virtual\nBag.addAll",
-			"rawText": "B5 (Lab.class): gọi virtual\nBag.addAll",
-			"originalText": "B5 (Lab.class): gọi virtual\nBag.addAll",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "kFjmxQZb",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "5sUzCp2Y",
-			"type": "arrow",
-			"x": 1730,
-			"y": 1353.5,
-			"width": 110,
-			"height": 0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b20",
 			"roundness": {
 				"type": 2
 			},
-			"seed": 1964361279,
+			"seed": 1075916025,
 			"version": 1,
-			"versionNonce": 1235234782,
+			"versionNonce": 1806156979,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -5810,7 +5756,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "qOuJSTl9",
+				"elementId": "7qQr5gjx",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -5818,7 +5764,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "kFjmxQZb",
+				"elementId": "khzDrSkK",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -5831,452 +5777,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "R6Mkyx8a",
-			"type": "rectangle",
-			"x": 1840,
-			"y": 1432.5,
-			"width": 380,
-			"height": 82.0,
-			"angle": 0,
-			"strokeColor": "#e03131",
-			"backgroundColor": "#ffffff",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b21",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 494185484,
-			"version": 1,
-			"versionNonce": 500645877,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "rIKrPs5c"
-				},
-				{
-					"id": "tWwBOqul",
-					"type": "arrow"
-				},
-				{
-					"id": "9u0eohel",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "rIKrPs5c",
-			"type": "text",
-			"x": 1845,
-			"y": 1448.5,
-			"width": 176.8,
-			"height": 50.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b22",
-			"roundness": null,
-			"seed": 1616119314,
-			"version": 1,
-			"versionNonce": 851508030,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "B6 = B3: cùng chỗ\ntrong Bag.class",
-			"rawText": "B6 = B3: cùng chỗ\ntrong Bag.class",
-			"originalText": "B6 = B3: cùng chỗ\ntrong Bag.class",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "R6Mkyx8a",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "tWwBOqul",
-			"type": "arrow",
-			"x": 1730,
-			"y": 1473.5,
-			"width": 110,
-			"height": 0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b23",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 1087765280,
-			"version": 1,
-			"versionNonce": 659025199,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					110,
-					0.0
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "aeT6BKYg",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5
-				]
-			},
-			"endBinding": {
-				"elementId": "R6Mkyx8a",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.5
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
-		},
-		{
-			"id": "Pcq7PoOZ",
-			"type": "rectangle",
-			"x": 1840,
-			"y": 1552.5,
-			"width": 380,
-			"height": 82.0,
-			"angle": 0,
-			"strokeColor": "#e03131",
-			"backgroundColor": "#ffffff",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b24",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 240382237,
-			"version": 1,
-			"versionNonce": 1082721040,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "llX2ihR6"
-				},
-				{
-					"id": "7cOiM3Uz",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "llX2ihR6",
-			"type": "text",
-			"x": 1845,
-			"y": 1568.5,
-			"width": 260.0,
-			"height": 50.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b25",
-			"roundness": null,
-			"seed": 617223327,
-			"version": 1,
-			"versionNonce": 893002295,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "B2 (Lab.class): gọi thẳng\nBag.addAll (super)",
-			"rawText": "B2 (Lab.class): gọi thẳng\nBag.addAll (super)",
-			"originalText": "B2 (Lab.class): gọi thẳng\nBag.addAll (super)",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "Pcq7PoOZ",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "7cOiM3Uz",
-			"type": "arrow",
-			"x": 1730,
-			"y": 1593.5,
-			"width": 110,
-			"height": 0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b26",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 13038474,
-			"version": 1,
-			"versionNonce": 478483122,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					110,
-					0.0
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "twRPEPR5",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5
-				]
-			},
-			"endBinding": {
-				"elementId": "Pcq7PoOZ",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.5
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
-		},
-		{
-			"id": "AIXxGgIB",
-			"type": "rectangle",
-			"x": 1840,
-			"y": 1672.5,
-			"width": 380,
-			"height": 82.0,
-			"angle": 0,
-			"strokeColor": "#e03131",
-			"backgroundColor": "#ffffff",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b27",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 231120372,
-			"version": 1,
-			"versionNonce": 1662469948,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "uDUUJr5z"
-				},
-				{
-					"id": "XW1KgXXf",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "uDUUJr5z",
-			"type": "text",
-			"x": 1845,
-			"y": 1688.5,
-			"width": 260.0,
-			"height": 50.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b28",
-			"roundness": null,
-			"seed": 890857075,
-			"version": 1,
-			"versionNonce": 11792610,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "B4 (Lab.class): gọi thẳng\nBag.add (super)",
-			"rawText": "B4 (Lab.class): gọi thẳng\nBag.add (super)",
-			"originalText": "B4 (Lab.class): gọi thẳng\nBag.add (super)",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "AIXxGgIB",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "XW1KgXXf",
-			"type": "arrow",
-			"x": 1730,
-			"y": 1713.5,
-			"width": 110,
-			"height": 0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b29",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 1162384288,
-			"version": 1,
-			"versionNonce": 1757495774,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					110,
-					0.0
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "VTwc3Pyr",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5
-				]
-			},
-			"endBinding": {
-				"elementId": "AIXxGgIB",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.5
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
-		},
-		{
-			"id": "xuyC7B8t",
+			"id": "fGPzCOCQ",
 			"type": "rectangle",
 			"x": 2340,
-			"y": 970,
+			"y": 1022,
 			"width": 480,
 			"height": 87.0,
 			"angle": 0,
@@ -6289,39 +5793,39 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b2A",
+			"index": "b20",
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1960002,
+			"seed": 755370156,
 			"version": 1,
-			"versionNonce": 797701032,
+			"versionNonce": 1029989041,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "stYuFwGf"
+					"id": "afWX6gqY"
 				},
 				{
-					"id": "7hM1V8w8",
+					"id": "mdEbKAas",
 					"type": "arrow"
 				},
 				{
-					"id": "8Rsoi1TQ",
+					"id": "5Zgr359S",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "stYuFwGf",
+			"id": "afWX6gqY",
 			"type": "text",
 			"x": 2345,
-			"y": 986.0,
+			"y": 1038.0,
 			"width": 240.24,
 			"height": 55.0,
 			"angle": 0,
@@ -6334,36 +5838,36 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b2B",
+			"index": "b21",
 			"roundness": null,
-			"seed": 1618970938,
+			"seed": 1443015075,
 			"version": 1,
-			"versionNonce": 391831659,
+			"versionNonce": 1829037789,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "bag\nkhai báo: CountingBag",
-			"rawText": "bag\nkhai báo: CountingBag",
-			"originalText": "bag\nkhai báo: CountingBag",
+			"text": "bag (biến của main)\nkhai báo: CountingBag",
+			"rawText": "bag (biến của main)\nkhai báo: CountingBag",
+			"originalText": "bag (biến của main)\nkhai báo: CountingBag",
 			"fontSize": 22,
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "xuyC7B8t",
+			"containerId": "fGPzCOCQ",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "RsSmAXD7",
+			"id": "hn4qmRCv",
 			"type": "rectangle",
 			"x": 2340,
-			"y": 1080,
+			"y": 1162,
 			"width": 480,
 			"height": 87.0,
 			"angle": 0,
@@ -6376,35 +5880,39 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b2C",
+			"index": "b22",
 			"roundness": {
 				"type": 3
 			},
-			"seed": 2003237481,
+			"seed": 1575744986,
 			"version": 1,
-			"versionNonce": 1938090033,
+			"versionNonce": 895605737,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "7h0ggvtL"
+					"id": "O3enhVxL"
 				},
 				{
-					"id": "Efm9JUnC",
+					"id": "qI6oDJR7",
+					"type": "arrow"
+				},
+				{
+					"id": "vQkBtDj8",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "7h0ggvtL",
+			"id": "O3enhVxL",
 			"type": "text",
 			"x": 2345,
-			"y": 1096.0,
+			"y": 1178.0,
 			"width": 331.76,
 			"height": 55.0,
 			"angle": 0,
@@ -6417,299 +5925,38 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b2D",
+			"index": "b23",
 			"roundness": null,
-			"seed": 1548895657,
+			"seed": 601247559,
 			"version": 1,
-			"versionNonce": 970476574,
+			"versionNonce": 1441842178,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "this trong CountingBag.addAll\nkhai báo: CountingBag",
-			"rawText": "this trong CountingBag.addAll\nkhai báo: CountingBag",
-			"originalText": "this trong CountingBag.addAll\nkhai báo: CountingBag",
+			"text": "this trong Bag.addAll\nkhai báo: Bag (= this của B2)",
+			"rawText": "this trong Bag.addAll\nkhai báo: Bag (= this của B2)",
+			"originalText": "this trong Bag.addAll\nkhai báo: Bag (= this của B2)",
 			"fontSize": 22,
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "RsSmAXD7",
+			"containerId": "hn4qmRCv",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "dQIEzdzp",
-			"type": "rectangle",
-			"x": 2340,
-			"y": 1190,
-			"width": 480,
-			"height": 87.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#ffec99",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2E",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 140630040,
-			"version": 1,
-			"versionNonce": 207197185,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "6YhP6y6u"
-				},
-				{
-					"id": "VX55u9sK",
-					"type": "arrow"
-				},
-				{
-					"id": "Rg9Rvna7",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "6YhP6y6u",
-			"type": "text",
-			"x": 2345,
-			"y": 1206.0,
-			"width": 354.64,
-			"height": 55.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2F",
-			"roundness": null,
-			"seed": 1677896958,
-			"version": 1,
-			"versionNonce": 1502437570,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "this trong Bag.addAll (kế thừa)\nkhai báo: Bag",
-			"rawText": "this trong Bag.addAll (kế thừa)\nkhai báo: Bag",
-			"originalText": "this trong Bag.addAll (kế thừa)\nkhai báo: Bag",
-			"fontSize": 22,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "dQIEzdzp",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "zbI6zqw9",
-			"type": "rectangle",
-			"x": 2340,
-			"y": 1420,
-			"width": 480,
-			"height": 87.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#ffec99",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2G",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 1298699062,
-			"version": 1,
-			"versionNonce": 1957289928,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "onQ4s8vF"
-				},
-				{
-					"id": "5IzH2RE5",
-					"type": "arrow"
-				},
-				{
-					"id": "tzAnvxti",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "onQ4s8vF",
-			"type": "text",
-			"x": 2345,
-			"y": 1436.0,
-			"width": 343.2,
-			"height": 55.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2H",
-			"roundness": null,
-			"seed": 946219273,
-			"version": 1,
-			"versionNonce": 17786755,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "inner (field, bản composition)\nkhai báo: Bag",
-			"rawText": "inner (field, bản composition)\nkhai báo: Bag",
-			"originalText": "inner (field, bản composition)\nkhai báo: Bag",
-			"fontSize": 22,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "zbI6zqw9",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "zjTZFihl",
-			"type": "rectangle",
-			"x": 2340,
-			"y": 1530,
-			"width": 480,
-			"height": 87.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#ffec99",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2I",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 121828491,
-			"version": 1,
-			"versionNonce": 2125222915,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "gshZxQ5l"
-				},
-				{
-					"id": "9u0eohel",
-					"type": "arrow"
-				},
-				{
-					"id": "w4dSIKWk",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "gshZxQ5l",
-			"type": "text",
-			"x": 2345,
-			"y": 1546.0,
-			"width": 400.40000000000003,
-			"height": 55.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2J",
-			"roundness": null,
-			"seed": 1700775809,
-			"version": 1,
-			"versionNonce": 1360591539,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "this trong Bag.addAll (composition)\nkhai báo: Bag",
-			"rawText": "this trong Bag.addAll (composition)\nkhai báo: Bag",
-			"originalText": "this trong Bag.addAll (composition)\nkhai báo: Bag",
-			"fontSize": 22,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "zjTZFihl",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "7hM1V8w8",
+			"id": "mdEbKAas",
 			"type": "arrow",
 			"x": 2220,
 			"y": 1067.25,
 			"width": 120,
-			"height": 53.75,
+			"height": 1.75,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6720,17 +5967,17 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b2K",
+			"index": "b24",
 			"roundness": {
 				"type": 2
 			},
-			"seed": 2034380669,
+			"seed": 426149850,
 			"version": 1,
-			"versionNonce": 965222431,
+			"versionNonce": 1210243689,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -6741,12 +5988,12 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				],
 				[
 					120,
-					-53.75
+					-1.75
 				]
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "2VIKQoj2",
+				"elementId": "QVtYlavs",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -6754,7 +6001,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "xuyC7B8t",
+				"elementId": "fGPzCOCQ",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -6767,12 +6014,12 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "VX55u9sK",
+			"id": "qI6oDJR7",
 			"type": "arrow",
 			"x": 2220,
-			"y": 1217.25,
+			"y": 1207.25,
 			"width": 120,
-			"height": 16.25,
+			"height": 1.75,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6783,17 +6030,17 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b2L",
+			"index": "b25",
 			"roundness": {
 				"type": 2
 			},
-			"seed": 1963354679,
+			"seed": 864644494,
 			"version": 1,
-			"versionNonce": 687075988,
+			"versionNonce": 160566319,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -6804,12 +6051,12 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				],
 				[
 					120,
-					16.25
+					-1.75
 				]
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "r8lioy6e",
+				"elementId": "TYJohnam",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -6817,7 +6064,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "dQIEzdzp",
+				"elementId": "hn4qmRCv",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
@@ -6830,137 +6077,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "5IzH2RE5",
-			"type": "arrow",
-			"x": 2220,
-			"y": 1353.5,
-			"width": 120,
-			"height": 110.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2M",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 975331318,
-			"version": 1,
-			"versionNonce": 75306256,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					120,
-					110.0
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "kFjmxQZb",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5
-				]
-			},
-			"endBinding": {
-				"elementId": "zbI6zqw9",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.5
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
-		},
-		{
-			"id": "9u0eohel",
-			"type": "arrow",
-			"x": 2220,
-			"y": 1473.5,
-			"width": 120,
-			"height": 100.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2N",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 92183353,
-			"version": 1,
-			"versionNonce": 580524967,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					120,
-					100.0
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "R6Mkyx8a",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5
-				]
-			},
-			"endBinding": {
-				"elementId": "zjTZFihl",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.5
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
-		},
-		{
-			"id": "9nkvA0l3",
+			"id": "Uj6bxWS2",
 			"type": "rectangle",
 			"x": 2900,
-			"y": 1000,
-			"width": 400,
+			"y": 1010,
+			"width": 420,
 			"height": 59,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -6972,43 +6093,39 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b2O",
+			"index": "b26",
 			"roundness": {
 				"type": 3
 			},
-			"seed": 388112941,
+			"seed": 1399364055,
 			"version": 1,
-			"versionNonce": 1020682624,
+			"versionNonce": 1876414752,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "bHd08XUu"
+					"id": "itPPkTd8"
 				},
 				{
-					"id": "8Rsoi1TQ",
+					"id": "5Zgr359S",
 					"type": "arrow"
 				},
 				{
-					"id": "Efm9JUnC",
-					"type": "arrow"
-				},
-				{
-					"id": "Rg9Rvna7",
+					"id": "vQkBtDj8",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "bHd08XUu",
+			"id": "itPPkTd8",
 			"type": "text",
-			"x": 2978.32,
-			"y": 1013.25,
+			"x": 2988.32,
+			"y": 1023.25,
 			"width": 243.36,
 			"height": 32.5,
 			"angle": 0,
@@ -7021,15 +6138,15 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b2P",
+			"index": "b27",
 			"roundness": null,
-			"seed": 504935852,
+			"seed": 1188476943,
 			"version": 1,
-			"versionNonce": 595351543,
+			"versionNonce": 1811891422,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -7040,18 +6157,18 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "9nkvA0l3",
+			"containerId": "Uj6bxWS2",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "z0Rzz3MP",
+			"id": "ZX6J5BEK",
 			"type": "rectangle",
 			"x": 2900,
-			"y": 1059,
-			"width": 400,
+			"y": 1069,
+			"width": 420,
 			"height": 49,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7063,31 +6180,31 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b2Q",
+			"index": "b28",
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1855896193,
+			"seed": 1145718955,
 			"version": 1,
-			"versionNonce": 331227373,
+			"versionNonce": 20516698,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "ZaLZY2Mp"
+					"id": "anclVebD"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "ZaLZY2Mp",
+			"id": "anclVebD",
 			"type": "text",
 			"x": 2905,
-			"y": 1071.0,
+			"y": 1081.0,
 			"width": 93.60000000000001,
 			"height": 25.0,
 			"angle": 0,
@@ -7100,15 +6217,15 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b2R",
+			"index": "b29",
 			"roundness": null,
-			"seed": 1880792106,
+			"seed": 401780088,
 			"version": 1,
-			"versionNonce": 2094302739,
+			"versionNonce": 1539328615,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -7119,18 +6236,18 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "z0Rzz3MP",
+			"containerId": "ZX6J5BEK",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "tQfy1MIW",
+			"id": "VBxyEHI3",
 			"type": "rectangle",
 			"x": 2900,
-			"y": 1108,
-			"width": 400,
+			"y": 1118,
+			"width": 420,
 			"height": 49,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7142,35 +6259,35 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b2S",
+			"index": "b2A",
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1773376525,
+			"seed": 952557244,
 			"version": 1,
-			"versionNonce": 937016707,
+			"versionNonce": 549098610,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "vdB3oGDW"
+					"id": "spEL2TKn"
 				},
 				{
-					"id": "CO8hYiuh",
+					"id": "70BIJEuV",
 					"type": "arrow"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "vdB3oGDW",
+			"id": "spEL2TKn",
 			"type": "text",
 			"x": 2905,
-			"y": 1120.0,
+			"y": 1130.0,
 			"width": 135.20000000000002,
 			"height": 25.0,
 			"angle": 0,
@@ -7183,15 +6300,15 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b2T",
+			"index": "b2B",
 			"roundness": null,
-			"seed": 369517917,
+			"seed": 1705604993,
 			"version": 1,
-			"versionNonce": 1101544746,
+			"versionNonce": 201814839,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -7202,18 +6319,18 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "tQfy1MIW",
+			"containerId": "VBxyEHI3",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "ZpjG5bS8",
+			"id": "bsdLHVZE",
 			"type": "rectangle",
 			"x": 2900,
-			"y": 1157,
-			"width": 400,
+			"y": 1167,
+			"width": 420,
 			"height": 49,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7225,31 +6342,31 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b2U",
+			"index": "b2C",
 			"roundness": {
 				"type": 3
 			},
-			"seed": 1856292203,
+			"seed": 357260608,
 			"version": 1,
-			"versionNonce": 1864015981,
+			"versionNonce": 2018547957,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "lYNZERsf"
+					"id": "ewpNJaii"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "lYNZERsf",
+			"id": "ewpNJaii",
 			"type": "text",
 			"x": 2905,
-			"y": 1169.0,
+			"y": 1179.0,
 			"width": 218.4,
 			"height": 25.0,
 			"angle": 0,
@@ -7262,15 +6379,15 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b2V",
+			"index": "b2D",
 			"roundness": null,
-			"seed": 2094747258,
+			"seed": 699116782,
 			"version": 1,
-			"versionNonce": 1438203462,
+			"versionNonce": 18490554,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -7281,18 +6398,18 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "ZpjG5bS8",
+			"containerId": "bsdLHVZE",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "8B6AAOkK",
+			"id": "JpT8qKOH",
 			"type": "rectangle",
 			"x": 2900,
-			"y": 1206,
-			"width": 400,
+			"y": 1216,
+			"width": 420,
 			"height": 49,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7304,33 +6421,837 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b2W",
+			"index": "b2E",
 			"roundness": {
 				"type": 3
 			},
-			"seed": 417011557,
+			"seed": 1395764339,
 			"version": 1,
-			"versionNonce": 381200531,
+			"versionNonce": 1907133988,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "Ar8pC4cG"
+					"id": "OGafqivM"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "Ar8pC4cG",
+			"id": "OGafqivM",
 			"type": "text",
 			"x": 2905,
-			"y": 1218.0,
-			"width": 301.6,
+			"y": 1228.0,
+			"width": 291.2,
 			"height": 25.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2F",
+			"roundness": null,
+			"seed": 1733775312,
+			"version": 1,
+			"versionNonce": 2083726404,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "addCount (field CountingBag)",
+			"rawText": "addCount (field CountingBag)",
+			"originalText": "addCount (field CountingBag)",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "JpT8qKOH",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "5Zgr359S",
+			"type": "arrow",
+			"x": 2820,
+			"y": 1065.5,
+			"width": 80,
+			"height": 40.75,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2G",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1225457564,
+			"version": 1,
+			"versionNonce": 1523846776,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					80,
+					-40.75
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": {
+				"elementId": "fGPzCOCQ",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5
+				]
+			},
+			"endBinding": {
+				"elementId": "Uj6bxWS2",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.25
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "vQkBtDj8",
+			"type": "arrow",
+			"x": 2820,
+			"y": 1205.5,
+			"width": 80,
+			"height": 151.25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2H",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 1945559765,
+			"version": 1,
+			"versionNonce": 230159507,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					80,
+					-151.25
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": {
+				"elementId": "hn4qmRCv",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5
+				]
+			},
+			"endBinding": {
+				"elementId": "Uj6bxWS2",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.75
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "In7CAwmq",
+			"type": "text",
+			"x": 2900,
+			"y": 1275,
+			"width": 149.76,
+			"height": 22.5,
+			"angle": 0,
+			"strokeColor": "#495057",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2I",
+			"roundness": null,
+			"seed": 1595583970,
+			"version": 1,
+			"versionNonce": 1501610539,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "2 biến, 1 object",
+			"rawText": "2 biến, 1 object",
+			"originalText": "2 biến, 1 object",
+			"fontSize": 18,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "akBu8pUo",
+			"type": "rectangle",
+			"x": 3400,
+			"y": 1000,
+			"width": 800,
+			"height": 59,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#a5d8ff",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2J",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 106241113,
+			"version": 1,
+			"versionNonce": 1979908566,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "qNeOaqx8"
+				},
+				{
+					"id": "70BIJEuV",
+					"type": "arrow"
+				}
+			],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "qNeOaqx8",
+			"type": "text",
+			"x": 3685.08,
+			"y": 1013.25,
+			"width": 229.84,
+			"height": 32.5,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2K",
+			"roundness": null,
+			"seed": 1590175782,
+			"version": 1,
+			"versionNonce": 1649854844,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "Klass CountingBag",
+			"rawText": "Klass CountingBag",
+			"originalText": "Klass CountingBag",
+			"fontSize": 26,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "akBu8pUo",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "aMSgP7ld",
+			"type": "rectangle",
+			"x": 3400,
+			"y": 1059,
+			"width": 800,
+			"height": 49,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2L",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 417913943,
+			"version": 1,
+			"versionNonce": 727276819,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "fxNIJuSD"
+				}
+			],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "fxNIJuSD",
+			"type": "text",
+			"x": 3405,
+			"y": 1071.0,
+			"width": 176.8,
+			"height": 25.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2M",
+			"roundness": null,
+			"seed": 1645544796,
+			"version": 1,
+			"versionNonce": 1450621158,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "ô 0–4: của Object",
+			"rawText": "ô 0–4: của Object",
+			"originalText": "ô 0–4: của Object",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "aMSgP7ld",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "yKZYDJpU",
+			"type": "rectangle",
+			"x": 3400,
+			"y": 1108,
+			"width": 800,
+			"height": 49,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2N",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1041363196,
+			"version": 1,
+			"versionNonce": 407755324,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "24xPV7aB"
+				},
+				{
+					"id": "QYN3eqqA",
+					"type": "arrow"
+				}
+			],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "24xPV7aB",
+			"type": "text",
+			"x": 3405,
+			"y": 1120.0,
+			"width": 405.6,
+			"height": 25.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2O",
+			"roundness": null,
+			"seed": 1865425937,
+			"version": 1,
+			"versionNonce": 200782623,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "ô 5: addAll → CountingBag.addAll   ◄ B1",
+			"rawText": "ô 5: addAll → CountingBag.addAll   ◄ B1",
+			"originalText": "ô 5: addAll → CountingBag.addAll   ◄ B1",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "yKZYDJpU",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "MgRU1DSR",
+			"type": "rectangle",
+			"x": 3400,
+			"y": 1157,
+			"width": 800,
+			"height": 49,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2P",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 2011470959,
+			"version": 1,
+			"versionNonce": 317758182,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "zGjYdo0Y"
+				},
+				{
+					"id": "mOpNTKxB",
+					"type": "arrow"
+				}
+			],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "zGjYdo0Y",
+			"type": "text",
+			"x": 3405,
+			"y": 1169.0,
+			"width": 343.2,
+			"height": 25.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2Q",
+			"roundness": null,
+			"seed": 1648730481,
+			"version": 1,
+			"versionNonce": 2024576654,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "ô 6: add → CountingBag.add   ◄ B3",
+			"rawText": "ô 6: add → CountingBag.add   ◄ B3",
+			"originalText": "ô 6: add → CountingBag.add   ◄ B3",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "MgRU1DSR",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "OcUbhrKx",
+			"type": "rectangle",
+			"x": 3400,
+			"y": 1206,
+			"width": 800,
+			"height": 49,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#ffffff",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2R",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 960153149,
+			"version": 1,
+			"versionNonce": 561242622,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "6YFOvgrE"
+				}
+			],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "6YFOvgrE",
+			"type": "text",
+			"x": 3405,
+			"y": 1218.0,
+			"width": 457.6,
+			"height": 25.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2S",
+			"roundness": null,
+			"seed": 1174150314,
+			"version": 1,
+			"versionNonce": 1839893251,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "super ──► Klass Bag (B2, B4 không tra ở đây)",
+			"rawText": "super ──► Klass Bag (B2, B4 không tra ở đây)",
+			"originalText": "super ──► Klass Bag (B2, B4 không tra ở đây)",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "middle",
+			"containerId": "OcUbhrKx",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "70BIJEuV",
+			"type": "arrow",
+			"x": 3320,
+			"y": 1142.5,
+			"width": 80,
+			"height": 113.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2T",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 822364008,
+			"version": 1,
+			"versionNonce": 1816111007,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					80,
+					-113.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": {
+				"elementId": "VBxyEHI3",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5
+				]
+			},
+			"endBinding": {
+				"elementId": "akBu8pUo",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "DZLDE8QI",
+			"type": "rectangle",
+			"x": 4280,
+			"y": 915,
+			"width": 560,
+			"height": 87.0,
+			"angle": 0,
+			"strokeColor": "#e03131",
+			"backgroundColor": "#ffc9c9",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2U",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1364960528,
+			"version": 1,
+			"versionNonce": 526986091,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "be0jF8HC"
+				}
+			],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "be0jF8HC",
+			"type": "text",
+			"x": 4394.12,
+			"y": 931.0,
+			"width": 331.76,
+			"height": 55.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2V",
+			"roundness": null,
+			"seed": 655283542,
+			"version": 1,
+			"versionNonce": 1265257120,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "■ JVM DỪNG: nhảy vào code\n(interpreter / code JIT dịch)",
+			"rawText": "■ JVM DỪNG: nhảy vào code\n(interpreter / code JIT dịch)",
+			"originalText": "■ JVM DỪNG: nhảy vào code\n(interpreter / code JIT dịch)",
+			"fontSize": 22,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "DZLDE8QI",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "npa4rAix",
+			"type": "rectangle",
+			"x": 4280,
+			"y": 1020,
+			"width": 560,
+			"height": 82.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#e9ecef",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2W",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 270975889,
+			"version": 1,
+			"versionNonce": 988421613,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "EtPGvWD7"
+				},
+				{
+					"id": "QYN3eqqA",
+					"type": "arrow"
+				},
+				{
+					"id": "jp2NyVYC",
+					"type": "arrow"
+				}
+			],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "EtPGvWD7",
+			"type": "text",
+			"x": 4398.8,
+			"y": 1036.0,
+			"width": 322.40000000000003,
+			"height": 50.0,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7343,39 +7264,39 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b2X",
 			"roundness": null,
-			"seed": 238560308,
+			"seed": 639090899,
 			"version": 1,
-			"versionNonce": 1262870877,
+			"versionNonce": 1164831541,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "added (field của CountingBag)",
-			"rawText": "added (field của CountingBag)",
-			"originalText": "added (field của CountingBag)",
+			"text": "B1 → CountingBag.addAll\naddCount += 3; super.addAll(xs)",
+			"rawText": "B1 → CountingBag.addAll\naddCount += 3; super.addAll(xs)",
+			"originalText": "B1 → CountingBag.addAll\naddCount += 3; super.addAll(xs)",
 			"fontSize": 20,
 			"fontFamily": 5,
-			"textAlign": "left",
+			"textAlign": "center",
 			"verticalAlign": "middle",
-			"containerId": "8B6AAOkK",
+			"containerId": "npa4rAix",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "8Rsoi1TQ",
-			"type": "arrow",
-			"x": 2820,
-			"y": 1013.5,
-			"width": 80,
-			"height": 1.7000000000000455,
+			"id": "xtlDweJL",
+			"type": "rectangle",
+			"x": 4280,
+			"y": 1150,
+			"width": 560,
+			"height": 82.0,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
+			"backgroundColor": "#e9ecef",
 			"fillStyle": "solid",
 			"strokeWidth": 2,
 			"strokeStyle": "solid",
@@ -7385,123 +7306,88 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b2Y",
 			"roundness": {
-				"type": 2
+				"type": 3
 			},
-			"seed": 1250463117,
+			"seed": 1031607179,
 			"version": 1,
-			"versionNonce": 1391824242,
+			"versionNonce": 1859836476,
 			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "KgIZ7mP4"
+				},
+				{
+					"id": "jp2NyVYC",
+					"type": "arrow"
+				},
+				{
+					"id": "BsCN4EIG",
+					"type": "arrow"
+				},
+				{
+					"id": "r4cuxuz4",
+					"type": "arrow"
+				}
+			],
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					80,
-					-1.7000000000000455
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "xuyC7B8t",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5
-				]
-			},
-			"endBinding": {
-				"elementId": "9nkvA0l3",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.2
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"hasTextLink": false
 		},
 		{
-			"id": "Efm9JUnC",
-			"type": "arrow",
-			"x": 2820,
-			"y": 1123.5,
-			"width": 80,
-			"height": 94.0,
+			"id": "KgIZ7mP4",
+			"type": "text",
+			"x": 4476.8,
+			"y": 1166.0,
+			"width": 166.4,
+			"height": 50.0,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
 			"fillStyle": "solid",
-			"strokeWidth": 2,
+			"strokeWidth": 1,
 			"strokeStyle": "solid",
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
 			"index": "b2Z",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 273451589,
+			"roundness": null,
+			"seed": 198982816,
 			"version": 1,
-			"versionNonce": 191507408,
+			"versionNonce": 113927583,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					80,
-					-94.0
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "RsSmAXD7",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5
-				]
-			},
-			"endBinding": {
-				"elementId": "9nkvA0l3",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.5
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"text": "B2 → Bag.addAll\nfor: this.add(x)",
+			"rawText": "B2 → Bag.addAll\nfor: this.add(x)",
+			"originalText": "B2 → Bag.addAll\nfor: this.add(x)",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "xtlDweJL",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
 		},
 		{
-			"id": "Rg9Rvna7",
-			"type": "arrow",
-			"x": 2820,
-			"y": 1233.5,
-			"width": 80,
-			"height": 186.29999999999995,
+			"id": "HekdPd4e",
+			"type": "rectangle",
+			"x": 4280,
+			"y": 1280,
+			"width": 560,
+			"height": 82.0,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
+			"backgroundColor": "#e9ecef",
 			"fillStyle": "solid",
 			"strokeWidth": 2,
 			"strokeStyle": "solid",
@@ -7511,15 +7397,193 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b2a",
 			"roundness": {
-				"type": 2
+				"type": 3
 			},
-			"seed": 814865242,
+			"seed": 2136435317,
 			"version": 1,
-			"versionNonce": 574556222,
+			"versionNonce": 1226254120,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "RnuWZusY"
+				},
+				{
+					"id": "mOpNTKxB",
+					"type": "arrow"
+				},
+				{
+					"id": "BsCN4EIG",
+					"type": "arrow"
+				},
+				{
+					"id": "af4BQS66",
+					"type": "arrow"
+				}
+			],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "RnuWZusY",
+			"type": "text",
+			"x": 4430.0,
+			"y": 1296.0,
+			"width": 260.0,
+			"height": 50.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2b",
+			"roundness": null,
+			"seed": 1933966484,
+			"version": 1,
+			"versionNonce": 2003669688,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "B3 → CountingBag.add (×3)\naddCount++; super.add(x)",
+			"rawText": "B3 → CountingBag.add (×3)\naddCount++; super.add(x)",
+			"originalText": "B3 → CountingBag.add (×3)\naddCount++; super.add(x)",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "HekdPd4e",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "YeuesfOt",
+			"type": "rectangle",
+			"x": 4280,
+			"y": 1410,
+			"width": 560,
+			"height": 82.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "#e9ecef",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2c",
+			"roundness": {
+				"type": 3
+			},
+			"seed": 267628587,
+			"version": 1,
+			"versionNonce": 1142805714,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"type": "text",
+					"id": "UUi2cSwn"
+				},
+				{
+					"id": "af4BQS66",
+					"type": "arrow"
+				},
+				{
+					"id": "HVpLsk6h",
+					"type": "arrow"
+				}
+			],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "UUi2cSwn",
+			"type": "text",
+			"x": 4471.6,
+			"y": 1426.0,
+			"width": 176.8,
+			"height": 50.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2d",
+			"roundness": null,
+			"seed": 531279137,
+			"version": 1,
+			"versionNonce": 222541812,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "B4 → Bag.add (×3)\nitems.add(x)",
+			"rawText": "B4 → Bag.add (×3)\nitems.add(x)",
+			"originalText": "B4 → Bag.add (×3)\nitems.add(x)",
+			"fontSize": 20,
+			"fontFamily": 5,
+			"textAlign": "center",
+			"verticalAlign": "middle",
+			"containerId": "YeuesfOt",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "QYN3eqqA",
+			"type": "arrow",
+			"x": 4200,
+			"y": 1132.5,
+			"width": 80,
+			"height": 71.5,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2e",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 853635643,
+			"version": 1,
+			"versionNonce": 706263071,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -7530,12 +7594,12 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				],
 				[
 					80,
-					-186.29999999999995
+					-71.5
 				]
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "dQIEzdzp",
+				"elementId": "yKZYDJpU",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -7543,11 +7607,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "9nkvA0l3",
+				"elementId": "npa4rAix",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.8
+					0.5
 				]
 			},
 			"startArrowhead": null,
@@ -7556,181 +7620,15 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "pQHIxm3N",
-			"type": "rectangle",
-			"x": 2900,
-			"y": 1430,
-			"width": 400,
-			"height": 59,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#a5d8ff",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2b",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 1402318250,
-			"version": 1,
-			"versionNonce": 1685546314,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "1nhgsqj1"
-				},
-				{
-					"id": "tzAnvxti",
-					"type": "arrow"
-				},
-				{
-					"id": "w4dSIKWk",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "1nhgsqj1",
-			"type": "text",
-			"x": 2978.32,
-			"y": 1443.25,
-			"width": 243.36,
-			"height": 32.5,
+			"id": "mOpNTKxB",
+			"type": "arrow",
+			"x": 4200,
+			"y": 1181.5,
+			"width": 80,
+			"height": 139.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2c",
-			"roundness": null,
-			"seed": 664606639,
-			"version": 1,
-			"versionNonce": 1548259874,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "object Bag (inner)",
-			"rawText": "object Bag (inner)",
-			"originalText": "object Bag (inner)",
-			"fontSize": 26,
-			"fontFamily": 5,
-			"textAlign": "center",
-			"verticalAlign": "middle",
-			"containerId": "pQHIxm3N",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "ZFItL4uw",
-			"type": "rectangle",
-			"x": 2900,
-			"y": 1489,
-			"width": 400,
-			"height": 49,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#ffffff",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2d",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 1040714086,
-			"version": 1,
-			"versionNonce": 782465916,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "MHbSUaoD"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "MHbSUaoD",
-			"type": "text",
-			"x": 2905,
-			"y": 1501.0,
-			"width": 93.60000000000001,
-			"height": 25.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2e",
-			"roundness": null,
-			"seed": 1114891673,
-			"version": 1,
-			"versionNonce": 853947801,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "mark word",
-			"rawText": "mark word",
-			"originalText": "mark word",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "ZFItL4uw",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "GE4U3uCJ",
-			"type": "rectangle",
-			"x": 2900,
-			"y": 1538,
-			"width": 400,
-			"height": 49,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#ffffff",
 			"fillStyle": "solid",
 			"strokeWidth": 2,
 			"strokeStyle": "solid",
@@ -7740,177 +7638,15 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b2f",
 			"roundness": {
-				"type": 3
-			},
-			"seed": 1124639517,
-			"version": 1,
-			"versionNonce": 1714096777,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "rpatFYaB"
-				},
-				{
-					"id": "efuWhsPl",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "rpatFYaB",
-			"type": "text",
-			"x": 2905,
-			"y": 1550.0,
-			"width": 135.20000000000002,
-			"height": 25.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2g",
-			"roundness": null,
-			"seed": 587237986,
-			"version": 1,
-			"versionNonce": 1857258978,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "klass pointer",
-			"rawText": "klass pointer",
-			"originalText": "klass pointer",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "GE4U3uCJ",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "8BXOXhTi",
-			"type": "rectangle",
-			"x": 2900,
-			"y": 1587,
-			"width": 400,
-			"height": 49,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#ffffff",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2h",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 1212215461,
-			"version": 1,
-			"versionNonce": 39774349,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "JtWMulv6"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "JtWMulv6",
-			"type": "text",
-			"x": 2905,
-			"y": 1599.0,
-			"width": 52.0,
-			"height": 25.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2i",
-			"roundness": null,
-			"seed": 890271575,
-			"version": 1,
-			"versionNonce": 213080005,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "items",
-			"rawText": "items",
-			"originalText": "items",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "8BXOXhTi",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "tzAnvxti",
-			"type": "arrow",
-			"x": 2820,
-			"y": 1463.5,
-			"width": 80,
-			"height": 15.799999999999955,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2j",
-			"roundness": {
 				"type": 2
 			},
-			"seed": 740285583,
+			"seed": 1662912798,
 			"version": 1,
-			"versionNonce": 1194560856,
+			"versionNonce": 1173430810,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -7921,12 +7657,12 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				],
 				[
 					80,
-					-15.799999999999955
+					139.5
 				]
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "zbI6zqw9",
+				"elementId": "MgRU1DSR",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -7934,11 +7670,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "pQHIxm3N",
+				"elementId": "HekdPd4e",
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.3
+					0.5
 				]
 			},
 			"startArrowhead": null,
@@ -7947,12 +7683,222 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "w4dSIKWk",
+			"id": "jp2NyVYC",
 			"type": "arrow",
-			"x": 2820,
-			"y": 1573.5,
-			"width": 80,
-			"height": 102.20000000000005,
+			"x": 4560.0,
+			"y": 1102.0,
+			"width": 0,
+			"height": 48.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2g",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 707554774,
+			"version": 1,
+			"versionNonce": 1235128770,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0.0,
+					48.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": {
+				"elementId": "npa4rAix",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5,
+					1
+				]
+			},
+			"endBinding": {
+				"elementId": "xtlDweJL",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5,
+					0
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "1k8M7sUV",
+			"type": "text",
+			"x": 4570,
+			"y": 1112,
+			"width": 18.72,
+			"height": 22.5,
+			"angle": 0,
+			"strokeColor": "#495057",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2h",
+			"roundness": null,
+			"seed": 700632232,
+			"version": 1,
+			"versionNonce": 1149685408,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "B2",
+			"rawText": "B2",
+			"originalText": "B2",
+			"fontSize": 18,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "BsCN4EIG",
+			"type": "arrow",
+			"x": 4560.0,
+			"y": 1232.0,
+			"width": 0,
+			"height": 48.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2i",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 758796683,
+			"version": 1,
+			"versionNonce": 600047499,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0.0,
+					48.0
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": {
+				"elementId": "xtlDweJL",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5,
+					1
+				]
+			},
+			"endBinding": {
+				"elementId": "HekdPd4e",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5,
+					0
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "7DVcw8XV",
+			"type": "text",
+			"x": 4570,
+			"y": 1242,
+			"width": 168.48000000000002,
+			"height": 22.5,
+			"angle": 0,
+			"strokeColor": "#495057",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2j",
+			"roundness": null,
+			"seed": 54048759,
+			"version": 1,
+			"versionNonce": 324758544,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "B3: this.add → ô 6",
+			"rawText": "B3: this.add → ô 6",
+			"originalText": "B3: this.add → ô 6",
+			"fontSize": 18,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "af4BQS66",
+			"type": "arrow",
+			"x": 4560.0,
+			"y": 1362.0,
+			"width": 0,
+			"height": 48.0,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7967,13 +7913,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"roundness": {
 				"type": 2
 			},
-			"seed": 2112682306,
+			"seed": 637728481,
 			"version": 1,
-			"versionNonce": 1183379541,
+			"versionNonce": 2086743746,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -7983,25 +7929,25 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					80,
-					-102.20000000000005
+					0.0,
+					48.0
 				]
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "zjTZFihl",
+				"elementId": "HekdPd4e",
 				"mode": "orbit",
 				"fixedPoint": [
-					1,
-					0.5
+					0.5,
+					1
 				]
 			},
 			"endBinding": {
-				"elementId": "pQHIxm3N",
+				"elementId": "YeuesfOt",
 				"mode": "orbit",
 				"fixedPoint": [
-					0,
-					0.7
+					0.5,
+					0
 				]
 			},
 			"startArrowhead": null,
@@ -8010,49 +7956,59 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "EdytjrVs",
-			"type": "rectangle",
-			"x": 3360,
-			"y": 960,
-			"width": 840,
-			"height": 680,
-			"angle": 0,
-			"strokeColor": "#868e96",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "dashed",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2l",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 1834210822,
-			"version": 1,
-			"versionNonce": 1378259961,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "TcHPF38S",
+			"id": "2IOnr22l",
 			"type": "text",
-			"x": 3376,
-			"y": 970,
-			"width": 488.8,
-			"height": 25.0,
+			"x": 4570,
+			"y": 1372,
+			"width": 18.72,
+			"height": 22.5,
 			"angle": 0,
 			"strokeColor": "#495057",
 			"backgroundColor": "transparent",
 			"fillStyle": "solid",
 			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2l",
+			"roundness": null,
+			"seed": 194664195,
+			"version": 1,
+			"versionNonce": 1741230293,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"text": "B4",
+			"rawText": "B4",
+			"originalText": "B4",
+			"fontSize": 18,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "r4cuxuz4",
+			"type": "arrow",
+			"x": 2220,
+			"y": 1378.5,
+			"width": 2710,
+			"height": 539.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
 			"strokeStyle": "solid",
 			"roughness": 0,
 			"opacity": 100,
@@ -8060,1997 +8016,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"frameId": null,
 			"index": "b2m",
 			"roundness": null,
-			"seed": 1265954680,
+			"seed": 1486872940,
 			"version": 1,
-			"versionNonce": 1202361532,
+			"versionNonce": 196390690,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "JVM dựng khi nạp class · resolve tên → ô vtable",
-			"rawText": "JVM dựng khi nạp class · resolve tên → ô vtable",
-			"originalText": "JVM dựng khi nạp class · resolve tên → ô vtable",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "cfpNj20k",
-			"type": "rectangle",
-			"x": 3380,
-			"y": 1010,
-			"width": 800,
-			"height": 59,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#a5d8ff",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2n",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 980919419,
-			"version": 1,
-			"versionNonce": 1758044791,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "Xgh9kbhV"
-				},
-				{
-					"id": "CO8hYiuh",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "Xgh9kbhV",
-			"type": "text",
-			"x": 3665.08,
-			"y": 1023.25,
-			"width": 229.84,
-			"height": 32.5,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2o",
-			"roundness": null,
-			"seed": 1028312342,
-			"version": 1,
-			"versionNonce": 1487514979,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "Klass CountingBag",
-			"rawText": "Klass CountingBag",
-			"originalText": "Klass CountingBag",
-			"fontSize": 26,
-			"fontFamily": 5,
-			"textAlign": "center",
-			"verticalAlign": "middle",
-			"containerId": "cfpNj20k",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "d4oydzmf",
-			"type": "rectangle",
-			"x": 3380,
-			"y": 1069,
-			"width": 800,
-			"height": 49,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#ffffff",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2p",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 539028532,
-			"version": 1,
-			"versionNonce": 116862227,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "sL1nrbIK"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "sL1nrbIK",
-			"type": "text",
-			"x": 3385,
-			"y": 1081.0,
-			"width": 176.8,
-			"height": 25.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2q",
-			"roundness": null,
-			"seed": 2020927362,
-			"version": 1,
-			"versionNonce": 562702225,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "ô 0–4: của Object",
-			"rawText": "ô 0–4: của Object",
-			"originalText": "ô 0–4: của Object",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "d4oydzmf",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "pgvjxLkx",
-			"type": "rectangle",
-			"x": 3380,
-			"y": 1118,
-			"width": 800,
-			"height": 49,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#ffffff",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2r",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 1753434306,
-			"version": 1,
-			"versionNonce": 1291934095,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "odLtGooY"
-				},
-				{
-					"id": "24RUJBfH",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "odLtGooY",
-			"type": "text",
-			"x": 3385,
-			"y": 1130.0,
-			"width": 405.6,
-			"height": 25.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2s",
-			"roundness": null,
-			"seed": 2094415351,
-			"version": 1,
-			"versionNonce": 403532968,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "ô 5: addAll → CountingBag.addAll   ◄ B1",
-			"rawText": "ô 5: addAll → CountingBag.addAll   ◄ B1",
-			"originalText": "ô 5: addAll → CountingBag.addAll   ◄ B1",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "pgvjxLkx",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "ZM67r2OD",
-			"type": "rectangle",
-			"x": 3380,
-			"y": 1167,
-			"width": 800,
-			"height": 49,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#ffffff",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2t",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 1661420857,
-			"version": 1,
-			"versionNonce": 2072625387,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "dvyTAhSq"
-				},
-				{
-					"id": "cd4JmoDH",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "dvyTAhSq",
-			"type": "text",
-			"x": 3385,
-			"y": 1179.0,
-			"width": 343.2,
-			"height": 25.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2u",
-			"roundness": null,
-			"seed": 2005687224,
-			"version": 1,
-			"versionNonce": 1901247669,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "ô 6: add → CountingBag.add   ◄ B3",
-			"rawText": "ô 6: add → CountingBag.add   ◄ B3",
-			"originalText": "ô 6: add → CountingBag.add   ◄ B3",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "ZM67r2OD",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "xqFKUefl",
-			"type": "rectangle",
-			"x": 3380,
-			"y": 1216,
-			"width": 800,
-			"height": 49,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#ffffff",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2v",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 1817916313,
-			"version": 1,
-			"versionNonce": 717242606,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "diTGMup6"
-				},
-				{
-					"id": "IHGbCxjp",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "diTGMup6",
-			"type": "text",
-			"x": 3385,
-			"y": 1228.0,
-			"width": 416.0,
-			"height": 25.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2w",
-			"roundness": null,
-			"seed": 1197651960,
-			"version": 1,
-			"versionNonce": 2066322237,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "super ──► Klass Bag (không dùng khi gọi)",
-			"rawText": "super ──► Klass Bag (không dùng khi gọi)",
-			"originalText": "super ──► Klass Bag (không dùng khi gọi)",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "xqFKUefl",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "msjNekZl",
-			"type": "rectangle",
-			"x": 3380,
-			"y": 1350,
-			"width": 800,
-			"height": 59,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#a5d8ff",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2x",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 1998729175,
-			"version": 1,
-			"versionNonce": 1496484735,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "uIYBVA0S"
-				},
-				{
-					"id": "efuWhsPl",
-					"type": "arrow"
-				},
-				{
-					"id": "IHGbCxjp",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "uIYBVA0S",
-			"type": "text",
-			"x": 3719.16,
-			"y": 1363.25,
-			"width": 121.68,
-			"height": 32.5,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2y",
-			"roundness": null,
-			"seed": 1741943597,
-			"version": 1,
-			"versionNonce": 1858909100,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "Klass Bag",
-			"rawText": "Klass Bag",
-			"originalText": "Klass Bag",
-			"fontSize": 26,
-			"fontFamily": 5,
-			"textAlign": "center",
-			"verticalAlign": "middle",
-			"containerId": "msjNekZl",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "Ahp5smNp",
-			"type": "rectangle",
-			"x": 3380,
-			"y": 1409,
-			"width": 800,
-			"height": 49,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#ffffff",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2z",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 1949719439,
-			"version": 1,
-			"versionNonce": 1583927706,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "nTPNsQp8"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "nTPNsQp8",
-			"type": "text",
-			"x": 3385,
-			"y": 1421.0,
-			"width": 176.8,
-			"height": 25.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b30",
-			"roundness": null,
-			"seed": 102521396,
-			"version": 1,
-			"versionNonce": 857744404,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "ô 0–4: của Object",
-			"rawText": "ô 0–4: của Object",
-			"originalText": "ô 0–4: của Object",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "Ahp5smNp",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "IPZty9rt",
-			"type": "rectangle",
-			"x": 3380,
-			"y": 1458,
-			"width": 800,
-			"height": 49,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#ffffff",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b31",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 445601721,
-			"version": 1,
-			"versionNonce": 1100540738,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "UbZrNYfh"
-				},
-				{
-					"id": "M4IGEeDB",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "UbZrNYfh",
-			"type": "text",
-			"x": 3385,
-			"y": 1470.0,
-			"width": 322.40000000000003,
-			"height": 25.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b32",
-			"roundness": null,
-			"seed": 314642808,
-			"version": 1,
-			"versionNonce": 243367428,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "ô 5: addAll → Bag.addAll   ◄ B5",
-			"rawText": "ô 5: addAll → Bag.addAll   ◄ B5",
-			"originalText": "ô 5: addAll → Bag.addAll   ◄ B5",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "IPZty9rt",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "4TFuoDlN",
-			"type": "rectangle",
-			"x": 3380,
-			"y": 1507,
-			"width": 800,
-			"height": 49,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#ffffff",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b33",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 2078298469,
-			"version": 1,
-			"versionNonce": 1905832974,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "zNZC0RdP"
-				},
-				{
-					"id": "zqRVWXkE",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "zNZC0RdP",
-			"type": "text",
-			"x": 3385,
-			"y": 1519.0,
-			"width": 260.0,
-			"height": 25.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b34",
-			"roundness": null,
-			"seed": 1435739086,
-			"version": 1,
-			"versionNonce": 24336968,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "ô 6: add → Bag.add   ◄ B6",
-			"rawText": "ô 6: add → Bag.add   ◄ B6",
-			"originalText": "ô 6: add → Bag.add   ◄ B6",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "middle",
-			"containerId": "4TFuoDlN",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "CO8hYiuh",
-			"type": "arrow",
-			"x": 3300,
-			"y": 1132.5,
-			"width": 80,
-			"height": 93.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b35",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 1473174205,
-			"version": 1,
-			"versionNonce": 1352604473,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					80,
-					-93.0
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "tQfy1MIW",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5
-				]
-			},
-			"endBinding": {
-				"elementId": "cfpNj20k",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.5
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
-		},
-		{
-			"id": "efuWhsPl",
-			"type": "arrow",
-			"x": 3300,
-			"y": 1562.5,
-			"width": 80,
-			"height": 183.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b36",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 954394631,
-			"version": 1,
-			"versionNonce": 928191963,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					80,
-					-183.0
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "GE4U3uCJ",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5
-				]
-			},
-			"endBinding": {
-				"elementId": "msjNekZl",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.5
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
-		},
-		{
-			"id": "IHGbCxjp",
-			"type": "arrow",
-			"x": 3780.0,
-			"y": 1265,
-			"width": 0,
-			"height": 85,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "dashed",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b37",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 736619249,
-			"version": 1,
-			"versionNonce": 562713345,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0.0,
-					85
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "xqFKUefl",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "msjNekZl",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
-		},
-		{
-			"id": "FbjoSLv9",
-			"type": "rectangle",
-			"x": 4280,
-			"y": 910,
-			"width": 560,
-			"height": 87.0,
-			"angle": 0,
-			"strokeColor": "#e03131",
-			"backgroundColor": "#ffc9c9",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b38",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 167708070,
-			"version": 1,
-			"versionNonce": 1971081990,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "2oO0exEE"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "2oO0exEE",
-			"type": "text",
-			"x": 4394.12,
-			"y": 926.0,
-			"width": 331.76,
-			"height": 55.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b39",
-			"roundness": null,
-			"seed": 141416409,
-			"version": 1,
-			"versionNonce": 386221003,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "■ JVM DỪNG: nhảy vào code\n(interpreter / code JIT dịch)",
-			"rawText": "■ JVM DỪNG: nhảy vào code\n(interpreter / code JIT dịch)",
-			"originalText": "■ JVM DỪNG: nhảy vào code\n(interpreter / code JIT dịch)",
-			"fontSize": 22,
-			"fontFamily": 5,
-			"textAlign": "center",
-			"verticalAlign": "middle",
-			"containerId": "FbjoSLv9",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "8aZHLDVV",
-			"type": "rectangle",
-			"x": 4280,
-			"y": 1030,
-			"width": 560,
-			"height": 82.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#e9ecef",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3A",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 749590366,
-			"version": 1,
-			"versionNonce": 393436892,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "7fE1kNDU"
-				},
-				{
-					"id": "24RUJBfH",
-					"type": "arrow"
-				},
-				{
-					"id": "4gavRN2g",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "7fE1kNDU",
-			"type": "text",
-			"x": 4414.4,
-			"y": 1046.0,
-			"width": 291.2,
-			"height": 50.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3B",
-			"roundness": null,
-			"seed": 634445304,
-			"version": 1,
-			"versionNonce": 931903031,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "B1 → CountingBag.addAll\nadded += 3; super.addAll(xs)",
-			"rawText": "B1 → CountingBag.addAll\nadded += 3; super.addAll(xs)",
-			"originalText": "B1 → CountingBag.addAll\nadded += 3; super.addAll(xs)",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "center",
-			"verticalAlign": "middle",
-			"containerId": "8aZHLDVV",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "DD3GK0fL",
-			"type": "rectangle",
-			"x": 4280,
-			"y": 1170,
-			"width": 560,
-			"height": 82.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#e9ecef",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3C",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 1754351724,
-			"version": 1,
-			"versionNonce": 1511945692,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "l6c4sEw9"
-				},
-				{
-					"id": "M4IGEeDB",
-					"type": "arrow"
-				},
-				{
-					"id": "4gavRN2g",
-					"type": "arrow"
-				},
-				{
-					"id": "Ynuo4Qqi",
-					"type": "arrow"
-				},
-				{
-					"id": "pJA8fKJp",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "l6c4sEw9",
-			"type": "text",
-			"x": 4466.4,
-			"y": 1186.0,
-			"width": 187.20000000000002,
-			"height": 50.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3D",
-			"roundness": null,
-			"seed": 1956605610,
-			"version": 1,
-			"versionNonce": 1637580707,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "B2 B5 → Bag.addAll\nfor: this.add(x)",
-			"rawText": "B2 B5 → Bag.addAll\nfor: this.add(x)",
-			"originalText": "B2 B5 → Bag.addAll\nfor: this.add(x)",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "center",
-			"verticalAlign": "middle",
-			"containerId": "DD3GK0fL",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "IQkAvOKc",
-			"type": "rectangle",
-			"x": 4280,
-			"y": 1310,
-			"width": 560,
-			"height": 82.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#e9ecef",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3E",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 633169643,
-			"version": 1,
-			"versionNonce": 1695916480,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "JL36jWx6"
-				},
-				{
-					"id": "cd4JmoDH",
-					"type": "arrow"
-				},
-				{
-					"id": "Ynuo4Qqi",
-					"type": "arrow"
-				},
-				{
-					"id": "HECcBdaN",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "JL36jWx6",
-			"type": "text",
-			"x": 4450.8,
-			"y": 1326.0,
-			"width": 218.4,
-			"height": 50.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3F",
-			"roundness": null,
-			"seed": 281895418,
-			"version": 1,
-			"versionNonce": 1933205239,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "B3 → CountingBag.add\nadded++; super.add(x)",
-			"rawText": "B3 → CountingBag.add\nadded++; super.add(x)",
-			"originalText": "B3 → CountingBag.add\nadded++; super.add(x)",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "center",
-			"verticalAlign": "middle",
-			"containerId": "IQkAvOKc",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "J3UPcSdp",
-			"type": "rectangle",
-			"x": 4280,
-			"y": 1450,
-			"width": 560,
-			"height": 82.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "#e9ecef",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3G",
-			"roundness": {
-				"type": 3
-			},
-			"seed": 192603448,
-			"version": 1,
-			"versionNonce": 1603247745,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"type": "text",
-					"id": "V9yP8BvS"
-				},
-				{
-					"id": "zqRVWXkE",
-					"type": "arrow"
-				},
-				{
-					"id": "HECcBdaN",
-					"type": "arrow"
-				},
-				{
-					"id": "pJA8fKJp",
-					"type": "arrow"
-				}
-			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "V9yP8BvS",
-			"type": "text",
-			"x": 4482.0,
-			"y": 1466.0,
-			"width": 156.0,
-			"height": 50.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3H",
-			"roundness": null,
-			"seed": 1491355434,
-			"version": 1,
-			"versionNonce": 1704146936,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "B4 B6 → Bag.add\nitems.add(x)",
-			"rawText": "B4 B6 → Bag.add\nitems.add(x)",
-			"originalText": "B4 B6 → Bag.add\nitems.add(x)",
-			"fontSize": 20,
-			"fontFamily": 5,
-			"textAlign": "center",
-			"verticalAlign": "middle",
-			"containerId": "J3UPcSdp",
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "24RUJBfH",
-			"type": "arrow",
-			"x": 4180,
-			"y": 1142.5,
-			"width": 100,
-			"height": 71.5,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3I",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 1460650944,
-			"version": 1,
-			"versionNonce": 1899063288,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					100,
-					-71.5
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "pgvjxLkx",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5
-				]
-			},
-			"endBinding": {
-				"elementId": "8aZHLDVV",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.5
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
-		},
-		{
-			"id": "cd4JmoDH",
-			"type": "arrow",
-			"x": 4180,
-			"y": 1191.5,
-			"width": 100,
-			"height": 159.5,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3J",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 1188546356,
-			"version": 1,
-			"versionNonce": 1712543843,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					100,
-					159.5
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "ZM67r2OD",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5
-				]
-			},
-			"endBinding": {
-				"elementId": "IQkAvOKc",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.5
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
-		},
-		{
-			"id": "M4IGEeDB",
-			"type": "arrow",
-			"x": 4180,
-			"y": 1482.5,
-			"width": 100,
-			"height": 271.5,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3K",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 1904203453,
-			"version": 1,
-			"versionNonce": 939935274,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					100,
-					-271.5
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "IPZty9rt",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5
-				]
-			},
-			"endBinding": {
-				"elementId": "DD3GK0fL",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.5
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
-		},
-		{
-			"id": "zqRVWXkE",
-			"type": "arrow",
-			"x": 4180,
-			"y": 1531.5,
-			"width": 100,
-			"height": 40.5,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3L",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 2144500895,
-			"version": 1,
-			"versionNonce": 2134560101,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					100,
-					-40.5
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "4TFuoDlN",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5
-				]
-			},
-			"endBinding": {
-				"elementId": "J3UPcSdp",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.5
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
-		},
-		{
-			"id": "4gavRN2g",
-			"type": "arrow",
-			"x": 4560.0,
-			"y": 1112.0,
-			"width": 0,
-			"height": 58.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3M",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 552504144,
-			"version": 1,
-			"versionNonce": 40855206,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0.0,
-					58.0
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "8aZHLDVV",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "DD3GK0fL",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
-		},
-		{
-			"id": "PeiGaXf2",
-			"type": "text",
-			"x": 4570,
-			"y": 1122,
-			"width": 112.32000000000001,
-			"height": 22.5,
-			"angle": 0,
-			"strokeColor": "#495057",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3N",
-			"roundness": null,
-			"seed": 1373928595,
-			"version": 1,
-			"versionNonce": 1239489200,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "B2 gọi thẳng",
-			"rawText": "B2 gọi thẳng",
-			"originalText": "B2 gọi thẳng",
-			"fontSize": 18,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "Ynuo4Qqi",
-			"type": "arrow",
-			"x": 4560.0,
-			"y": 1252.0,
-			"width": 0,
-			"height": 58.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3O",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 1937811955,
-			"version": 1,
-			"versionNonce": 1699825910,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0.0,
-					58.0
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "DD3GK0fL",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "IQkAvOKc",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
-		},
-		{
-			"id": "CKii6WXf",
-			"type": "text",
-			"x": 4570,
-			"y": 1262,
-			"width": 159.12,
-			"height": 22.5,
-			"angle": 0,
-			"strokeColor": "#495057",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3P",
-			"roundness": null,
-			"seed": 1478781816,
-			"version": 1,
-			"versionNonce": 1635532414,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "B3 this.add → ô 6",
-			"rawText": "B3 this.add → ô 6",
-			"originalText": "B3 this.add → ô 6",
-			"fontSize": 18,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "HECcBdaN",
-			"type": "arrow",
-			"x": 4560.0,
-			"y": 1392.0,
-			"width": 0,
-			"height": 58.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3Q",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 752606200,
-			"version": 1,
-			"versionNonce": 1535984020,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0.0,
-					58.0
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "IQkAvOKc",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "J3UPcSdp",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
-		},
-		{
-			"id": "RSvbUMoR",
-			"type": "text",
-			"x": 4570,
-			"y": 1402,
-			"width": 112.32000000000001,
-			"height": 22.5,
-			"angle": 0,
-			"strokeColor": "#495057",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3R",
-			"roundness": null,
-			"seed": 545667009,
-			"version": 1,
-			"versionNonce": 132215193,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
-			"link": null,
-			"locked": false,
-			"hasTextLink": false,
-			"text": "B4 gọi thẳng",
-			"rawText": "B4 gọi thẳng",
-			"originalText": "B4 gọi thẳng",
-			"fontSize": 18,
-			"fontFamily": 5,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"id": "pJA8fKJp",
-			"type": "arrow",
-			"x": 4840,
-			"y": 1211.0,
-			"width": 60,
-			"height": 280.0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3S",
-			"roundness": null,
-			"seed": 171781901,
-			"version": 1,
-			"versionNonce": 496646932,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
@@ -10065,16 +8037,24 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				],
 				[
 					60,
-					280.0
+					351.5
 				],
 				[
-					0,
-					280.0
+					2710,
+					351.5
+				],
+				[
+					2710,
+					-187.5
+				],
+				[
+					2620,
+					-187.5
 				]
 			],
 			"lastCommittedPoint": null,
 			"startBinding": {
-				"elementId": "DD3GK0fL",
+				"elementId": "rKi1pbPT",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -10082,7 +8062,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				]
 			},
 			"endBinding": {
-				"elementId": "J3UPcSdp",
+				"elementId": "xtlDweJL",
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
@@ -10095,11 +8075,88 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"moveMidPointsWithElement": false
 		},
 		{
-			"id": "0wk0lMQs",
+			"id": "HVpLsk6h",
+			"type": "arrow",
+			"x": 2220,
+			"y": 1493.5,
+			"width": 2670,
+			"height": 249.0,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2n",
+			"roundness": null,
+			"seed": 980721156,
+			"version": 1,
+			"versionNonce": 916646114,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796826660882,
+			"created": 1796826660882,
+			"link": null,
+			"locked": false,
+			"hasTextLink": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					25,
+					0.0
+				],
+				[
+					25,
+					206.5
+				],
+				[
+					2670,
+					206.5
+				],
+				[
+					2670,
+					-42.5
+				],
+				[
+					2620,
+					-42.5
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": {
+				"elementId": "khzDrSkK",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5
+				]
+			},
+			"endBinding": {
+				"elementId": "YeuesfOt",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"moveMidPointsWithElement": false
+		},
+		{
+			"id": "nOmiLXqX",
 			"type": "text",
-			"x": 4855,
-			"y": 1310,
-			"width": 18.72,
+			"x": 2400,
+			"y": 1742,
+			"width": 486.72,
 			"height": 22.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -10111,21 +8168,21 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b3T",
+			"index": "b2o",
 			"roundness": null,
-			"seed": 2082009880,
+			"seed": 1830459654,
 			"version": 1,
-			"versionNonce": 504717059,
+			"versionNonce": 2010204568,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "B6",
-			"rawText": "B6",
-			"originalText": "B6",
+			"text": "B2, B4: gọi thẳng code Bag, không qua object / Klass",
+			"rawText": "B2, B4: gọi thẳng code Bag, không qua object / Klass",
+			"originalText": "B2, B4: gọi thẳng code Bag, không qua object / Klass",
 			"fontSize": 18,
 			"fontFamily": 5,
 			"textAlign": "left",
@@ -10137,11 +8194,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"baseFontSize": null
 		},
 		{
-			"id": "rNhIm5bP",
+			"id": "76pAv8FT",
 			"type": "rectangle",
-			"x": 4280,
-			"y": 1600,
-			"width": 700,
+			"x": 2900,
+			"y": 1380,
+			"width": 760,
 			"height": 82.0,
 			"angle": 0,
 			"strokeColor": "#868e96",
@@ -10153,31 +8210,31 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b3U",
+			"index": "b2p",
 			"roundness": {
 				"type": 3
 			},
-			"seed": 77904493,
+			"seed": 1923170583,
 			"version": 1,
-			"versionNonce": 119815706,
+			"versionNonce": 961915625,
 			"isDeleted": false,
 			"boundElements": [
 				{
 					"type": "text",
-					"id": "emQT9cA5"
+					"id": "tPidZ2AY"
 				}
 			],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false
 		},
 		{
-			"id": "emQT9cA5",
+			"id": "tPidZ2AY",
 			"type": "text",
-			"x": 4285,
-			"y": 1616.0,
+			"x": 2905,
+			"y": 1396.0,
 			"width": 520.0,
 			"height": 50.0,
 			"angle": 0,
@@ -10190,37 +8247,37 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b3V",
+			"index": "b2q",
 			"roundness": null,
-			"seed": 1576756338,
+			"seed": 179309783,
 			"version": 1,
-			"versionNonce": 47974263,
+			"versionNonce": 1972840353,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "bag.jar 1.1: addAll gọi items.addAll → mất bước B3\n→ CountingBag chỉ override add: added = 0",
-			"rawText": "bag.jar 1.1: addAll gọi items.addAll → mất bước B3\n→ CountingBag chỉ override add: added = 0",
-			"originalText": "bag.jar 1.1: addAll gọi items.addAll → mất bước B3\n→ CountingBag chỉ override add: added = 0",
+			"text": "bag.jar 1.1: addAll gọi items.addAll → mất bước B3\n→ CountingBag chỉ override add: addCount = 0",
+			"rawText": "bag.jar 1.1: addAll gọi items.addAll → mất bước B3\n→ CountingBag chỉ override add: addCount = 0",
+			"originalText": "bag.jar 1.1: addAll gọi items.addAll → mất bước B3\n→ CountingBag chỉ override add: addCount = 0",
 			"fontSize": 20,
 			"fontFamily": 5,
 			"textAlign": "left",
 			"verticalAlign": "middle",
-			"containerId": "rNhIm5bP",
+			"containerId": "76pAv8FT",
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "VGjU6iPs",
+			"id": "q3ixOQaF",
 			"type": "text",
-			"x": 4280,
-			"y": 1710,
-			"width": 468.0,
+			"x": 2900,
+			"y": 1500,
+			"width": 603.2,
 			"height": 50.0,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -10232,21 +8289,21 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b3W",
+			"index": "b2r",
 			"roundness": null,
-			"seed": 2046334658,
+			"seed": 207646098,
 			"version": 1,
-			"versionNonce": 344008387,
+			"versionNonce": 1824962057,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "Kế thừa: added = 3 (B1) + 3 (B3 ×3) = 6\nComposition: added = 3 (B6 không về code đếm)",
-			"rawText": "Kế thừa: added = 3 (B1) + 3 (B3 ×3) = 6\nComposition: added = 3 (B6 không về code đếm)",
-			"originalText": "Kế thừa: added = 3 (B1) + 3 (B3 ×3) = 6\nComposition: added = 3 (B6 không về code đếm)",
+			"text": "Kế thừa: addCount = 3 (B1) + 3 (B3 ×3) = 6\nComposition (sơ đồ D.3): this ở B3 là object Bag riêng → 3",
+			"rawText": "Kế thừa: addCount = 3 (B1) + 3 (B3 ×3) = 6\nComposition (sơ đồ D.3): this ở B3 là object Bag riêng → 3",
+			"originalText": "Kế thừa: addCount = 3 (B1) + 3 (B3 ×3) = 6\nComposition (sơ đồ D.3): this ở B3 là object Bag riêng → 3",
 			"fontSize": 20,
 			"fontFamily": 5,
 			"textAlign": "left",
@@ -10258,10 +8315,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"baseFontSize": null
 		},
 		{
-			"id": "7x9IANjO",
+			"id": "OPB1K9Xx",
 			"type": "text",
 			"x": 0,
-			"y": 1980,
+			"y": 1830,
 			"width": 1258.4,
 			"height": 50.0,
 			"angle": 0,
@@ -10274,15 +8331,15 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b3X",
+			"index": "b2s",
 			"roundness": null,
-			"seed": 169755441,
+			"seed": 19238435,
 			"version": 1,
-			"versionNonce": 1007583722,
+			"versionNonce": 793122263,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796808443272,
-			"created": 1796808443272,
+			"updated": 1796826660882,
+			"created": 1796826660882,
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,

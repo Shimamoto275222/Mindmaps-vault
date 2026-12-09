@@ -48,6 +48,7 @@ Liên quan: [[oop_learning_plan]] · Sơ đồ: [[C_Dispatch_mindmap]], [[D.1_In
 - Bẫy riêng Java: viết `equals(Point p)` thay vì `equals(Object o)` → thành overload, `HashSet` không dùng (`@Override` bắt được).
 - Thiếu key: C#: `dict[key]` → `KeyNotFoundException` → Java: `map.get(key)` trả `null`.
 - String: C#: `string` (alias) → Java: `String` final, string pool, `intern()`; so bằng `equals`. [[B.3_String]]
+- Nối chuỗi với `null`: C#: `"a" + null` → `"a"` → Java: `"anull"`. [[C.5_Goi_virtual_method_trong_constructor]]
 - Hash của chuỗi: C#: ngẫu nhiên theo process → Java: công thức cố định (nhờ vậy `switch` trên `String` dùng hash làm hằng).
 - Khoá field: C#: `readonly` → Java: `final`; list chỉ đọc: C#: `IReadOnlyList<T>`, `ImmutableArray<T>` → Java: `List.copyOf`, `List.of`, `Collections.unmodifiableList` (view, list gốc đổi thì thấy). [[B.4_Immutability]]
 - Record: C#: `record` class / struct, có `with` → Java: `record` (16+) luôn final, field `private final`, accessor `x()` (không `getX`), không có `with`. [[B.5_Record]]

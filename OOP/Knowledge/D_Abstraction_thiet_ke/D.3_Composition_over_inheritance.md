@@ -1,6 +1,6 @@
 # D.3 Composition over inheritance
 
-Liên quan: [[oop_learning_plan]] · Trước: [[D.2_Da_ke_thua]] · Sau: [[D.4_Liskov_Substitution_Principle]] · Nền: [[C.5_Goi_virtual_method_trong_constructor]] (code lớp cha gọi virtual → rơi vào lớp con), [[D.1.1_Interface]] mục 5 (`this` là tham số) · Sơ đồ: [[C_Dispatch_mindmap]] phần B
+Liên quan: [[oop_learning_plan]] · Trước: [[D.2_Da_ke_thua]] · Sau: [[D.4_Liskov_Substitution_Principle]] · Nền: [[C.5_Goi_virtual_method_trong_constructor]] (code lớp cha gọi virtual → rơi vào lớp con), [[D.1.1_Interface]] mục 5 (`this` là tham số) · Sơ đồ: [[C_Dispatch_mindmap]] phần B (kế thừa), [[D.3_Composition_mindmap]] (composition)
 
 > - Code lớp cha gọi method virtual của **chính nó** (`add` trong `addAll`) → chạy bản override của lớp con.
 > - `this` trong method lớp cha là tham số ẩn **khai báo kiểu lớp cha**; giá trị vẫn là object lớp con.

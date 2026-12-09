@@ -1,6 +1,6 @@
 # D.1.1 Interface
 
-Liên quan: [[oop_learning_plan]] · Tách từ: [[D.1_Interface_va_abstract_class]] · Sau: [[D.1.2_Abstract_class]] · Nền: [[C.1_Static_dispatch_va_dynamic_dispatch]] (vtable, chỉ số vtable), [[0.1_Class_va_object]] (`this`) · Sơ đồ: [[D.1_Interface_mindmap]]
+Liên quan: [[oop_learning_plan]] · Tách từ: [[D.1_Interface_va_abstract_class]] · Sau: [[D.1.2_Abstract_class]] · Nền: [[C.1_Static_dispatch_va_dynamic_dispatch]] (vtable, chỉ số vtable), [[0.1_Class_va_object]] (`this`) · Sơ đồ: [[D.1_Interface_mindmap]], [[D.1.1_Default_trung_ten_mindmap]] (mục 6)
 
 > - Interface có thể có method kèm thân: **default method** (Java 8).
 > - Default method **được kế thừa xuống class** như method của lớp cha → gọi qua biến kiểu class cũng được (C#: chỉ qua biến interface).
@@ -193,4 +193,4 @@ class Circle implements IShape {
   - chữ ký khác (khác kiểu tham số) → là overload, không phải override → `s.c()` chạy code default;
   - cùng chữ ký nhưng không `public` → không im lặng như C#, mà lỗi compile weaker access (mục 2);
   - Java không có explicit interface implementation (bản riêng cho từng interface) → [[D.2_Da_ke_thua]] mục 5.
-- Sơ đồ đường đi: [[D.1_Interface_mindmap]].
+- Sơ đồ đường đi: [[D.1.1_Default_trung_ten_mindmap]].

@@ -91,6 +91,101 @@ Trả lời đúng ngay từ câu đầu thì đi nhanh qua mục đó. Hết m�
 ## Kiểm tra nhanh cuối ngày
 Claude ra 6–8 câu xoay quanh các khối trên, làm không tra cứu.
 
+## Nhật ký học
+
+Đúng / sai của từng câu; **→ hỏi lại** = đưa vào bài kiểm tra cuối ngày.
+Mục học bằng C# (06–09/12) đã đổi sang cách nói Java; phần chỉ có ở C# (`new` che method, `struct`, `ref`, `as`, `checked`, explicit implementation, mã lỗi `CS…`) đã bỏ.
+
+### Lỗi lặp lại
+- ⭐ Lẫn **kiểu khai báo** và **object thật** (C.1, C.3, giữa C.6, D.1, D.3), nhất là `this`: cùng object nhưng là biến khác, khai báo kiểu của class chứa method.
+  - 09/12 làm bằng Java (ý 1, 7, 8) đã tách đúng → vẫn hỏi lại.
+- Tóm tắt nói **javac** dựng vtable (C.1, C.2) — đúng: JVM dựng trong `Klass` lúc nạp class, javac chỉ ghi tên method vào `.class`.
+- Đoán theo luật "đứng trước thì thắng" (D.2).
+- Đoán Java bằng phản xạ C# (09/12): `==` trên `String`, `KeyNotFoundException`, nối chuỗi với `null` ra rỗng.
+
+### Đầu khoá (06/12)
+- Cần kiểm tra lại trong lab: interface và abstract class; `Map.get` trả `null` rồi unbox (lúc đó hỏi bằng `Dictionary` và `??` của C#).
+
+### A. Type system & bộ nhớ
+- Ôn đầu khối B (07/12, C#): đã chắc truyền tham số.
+  - Còn quên lambda capture (A.2 — Java: chỉ capture biến effectively final, lambda giữ bản copy) → hỏi lại.
+  - Còn quên reified và type erasure (A.5) → hỏi lại.
+
+### B. Equality & immutability
+- B.4 (07/12, C#): nhận ra 2 biến chung 1 object nhưng chưa tự nghĩ ra defensive copy.
+  - Định sửa bằng `final` (lúc đó là `readonly`): khoá biến, không khoá object.
+  - Đọc code thì hiểu A.1, **vận dụng vào thiết kế** còn yếu → hỏi lại.
+  - Quên vì sao trả list nội bộ "chỉ đọc" chưa đủ → hỏi lại bằng Java: `Collections.unmodifiableList` chỉ là view, list gốc đổi thì thấy → `List.copyOf`.
+- B.5 (07/12): chưa biết `record` trước đó → giải thích từ đầu.
+
+### C. Dispatch & kế thừa
+- C.1 (08/12, C#):
+  - Đoán `a.sound()` (biến `Animal`, object `Dog`) ra bản `Animal`, chưa nói được chọn method dựa vào gì; giải thích vtable / slot thì nắm được (09/12 Java, ý 1: đúng).
+  - Chưa biết gọi method trên biến `null` thì sao (Java: luôn `NullPointerException`).
+  - Tóm tắt nói javac dựng vtable → hỏi lại ai dựng, lúc nào.
+- C.2 (08/12, C#):
+  - Tưởng vtable chỉ chứa method kế thừa.
+  - Tóm tắt thiếu nửa compile: kiểu khai báo chọn method (slot), object thật chọn code trong slot → hỏi lại.
+  - Câu thư viện bản mới thêm method trùng tên: đúng output nhưng chưa nói vì sao là bug (fragile base class — D.3; Java còn không cảnh báo) → hỏi lại.
+  - Câu `Money` / `TaggedMoney` trong `HashSet`: cần gợi ý mới áp quy tắc slot; tưởng method đã override thì hết virtual; cách chặn chỉ nghĩ khoá `hashCode` (thiếu `equals`), chưa nghĩ tới `final class` → hỏi lại.
+  - Câu devirtualization (`areaOf`): không trả lời được, chưa nghĩ tới "JIT dịch một lần cho mọi object về sau" → hỏi lại bằng Java: HotSpot gọi thẳng được cả khi không `final` (CHA, deoptimize — C.2 mục 5).
+  - Câu `abstract`: đúng "slot không có code → cấm `new`"; chưa nói được vì sao lớp abstract khai báo lại `toString()` thành `abstract` (bỏ code mặc định của `Object`).
+- C.3 (08/12, C#):
+  - Chưa nói overload chọn theo **kiểu khai báo của đối số** (object thật của đối số bị bỏ qua).
+  - Tả slot `feed(Dog)` của lớp con "gọi từ `Keeper`" (đúng: slot chép từ cha, trỏ thẳng code cha) — hình dung "leo chuỗi cha" → hỏi lại.
+  - Câu thay thư viện mà không build lại app: chưa nói overload đã chọn ghi ở `.class` bên gọi; JVM nạp bản mới nhưng không chọn lại, chỉ tìm đúng chữ ký đã ghi.
+  - Tóm tắt nói overload chọn theo "class của object" đứng trước dấu chấm (đúng: kiểu khai báo); hỏi lại thì tưởng "kiểu khai báo" chính là class của object → hỏi lại.
+  - Tóm tắt nói thư viện thêm overload "không ảnh hưởng tới khi build lại" (thiếu: build lại thì âm thầm đổi method) → hỏi lại.
+  - Xem sơ đồ dispatch: tưởng class có "bản mẫu" mà `new` copy ra (đúng: `new` đọc kích thước từ `Klass`, cấp bộ nhớ, xoá về 0, ghi header) → hỏi lại `Klass` / `Method*` ai dùng lúc nào.
+- C.4 (08/12, C#):
+  - Chưa biết khối khởi tạo static (Java: `static { }`) và constructor lớp con tự gọi `super()` → đã giải thích (0.1).
+  - Chưa biết field initializer là code compiler chép vào constructor (09/12 Java, ý 7: đúng thứ tự `super()` → field initializer → thân).
+  - `new` lần 2 vẫn ghi dòng static dù tự nói static chỉ chạy 1 lần → hỏi lại 2 giai đoạn static / instance (Java: class cha khởi tạo trước class con; static field initializer và `static { }` chạy theo thứ tự viết).
+  - Câu chốt (`this(...)` + static từng class): không tự trả lời; chưa biết `this(...)`, chưa biết tự viết constructor thì mất default constructor → hỏi lại.
+  - Chưa tự tóm tắt (Claude viết).
+- C.5 (08/12, C#): chọn đúng `Derived.describe` nhưng không giải thích được vì sao (klass pointer ghi lúc cấp bộ nhớ) và vì sao `name` còn `null`; tóm tắt "tránh gọi virtual trong constructor" thiếu vì sao → hỏi lại (09/12 Java, ý 7: tự giải thích đúng).
+- Giữa C.6 (08/12, C#), hỏi lại C.1 — vẫn lẫn kiểu khai báo / object thật → hỏi lại cả 3:
+  - Hỏi `var d = new Derived()` thì `d` có phải kiểu cha.
+  - Tưởng `this` trong `introduce` (method của `Animal`) "là `d` nên là `Dog`" (đúng: cùng object, `this` khai báo `Animal`).
+  - Tưởng gọi method không virtual (Java: `static`, `private`) cũng tra bảng theo kiểu biến (đúng: gọi thẳng; bảng tra qua object, biến không có bảng).
+- C.6 (08/12, C#):
+  - Ép `long` tràn về `int` tưởng ra max (đúng: cắt bit, vd `-2147483648`; ép từ `double` thì Java mới kẹp ở max).
+  - `(int) 3.99` tưởng làm tròn `4` (đúng: cắt → `3`).
+  - `(long) o` với `o` là `Object` giữ `Integer` tưởng ra `42` (đúng: `ClassCastException` — lặp A.4).
+  - Câu chốt `long small = 5; int h = small;`: chưa tự nối "compile chỉ thấy kiểu khai báo" sang ép số (`error: incompatible types: possible lossy conversion from long to int`) → hỏi lại.
+  - Chưa tự tóm tắt (Claude viết).
+
+### D. Abstraction & thiết kế
+- D.1 (09/12, C#):
+  - Câu default method (`IShape.describe` có thân, `Circle` không viết): đoán `c.describe()` chạy "vì `this` là `Circle`" — Java đúng kết quả (default kế thừa xuống class) nhưng lý do sai: `this` trong method của interface khai báo kiểu interface → hỏi lại.
+  - Interface không có field: lý do cũ "interface chỉ có chữ ký" (đúng: không có phần bộ nhớ trong object; Java chỉ cho hằng `static final`); bỏ trống vế abstract class → hỏi lại.
+  - Tự tóm tắt `this` là "default param" (đúng: tham số ẩn) và "runtime ghép `this` theo object thật" (đúng: bên gọi copy reference vào `this`; runtime chỉ chọn code chạy; kiểu của `this` chốt lúc compile) → hỏi lại.
+  - Câu `Exporter` / `Invoice extends Entity`: đề xuất thêm một abstract class (không giải quyết: `Invoice` đã có lớp cha); không biết chuyển sang interface + default method; không biết cách thêm method mà không vỡ lớp con → hỏi lại.
+  - Class có method trùng tên default method: đoán gọi qua biến interface ra bản interface (đúng: cả hai ra bản class — class thắng); tả "tìm method" lúc chạy (đúng: tra bảng đã ghép lúc nạp class) → hỏi lại.
+  - Tự tóm tắt (tick): thiếu "kế thừa 1 class, cài nhiều interface"; xếp "danh sách hành vi chung" vào abstract class (đúng: interface); thiếu trường hợp class đã có lớp cha và cách kết hợp → hỏi lại.
+- D.2 (09/12, C#):
+  - Câu `class D extends B, C` (giả định): "2 ô `x`" đúng một nửa (chưa thấy `d.x` mơ hồ); "`hello` chạy bản `B` vì đứng trước" sai (hai cha cùng ghi một slot → mơ hồ); chưa nối được vì sao cấm với vị trí field / số slot cố định.
+  - Diamond interface: đoán in `A` "vì `IA` đứng trước" (đúng: lỗi compile, chọn bản cụ thể nhất theo cây kế thừa) → **cả 2 câu đoán theo luật "đứng trước thì thắng"** → hỏi lại.
+  - Câu `Robot` (2 interface cùng default `move`): làm lại bằng Java 09/12 (ý 6), cần gợi ý → hỏi lại.
+  - Chưa tự tóm tắt (Claude viết).
+- D.3 (09/12, C#), câu `Bag` / `CountingBag`:
+  - (a) đúng `6`; tả "`this` ở đây là `CountingBag`" (đúng: object `CountingBag`, `this` trong `Bag.addAll` khai báo `Bag`) → chưa thấy `this` là tham số ẩn kiểu lớp cha (giải thích bằng `addAll(Bag this, …)`) → hỏi lại.
+  - (b) đoán `3` (đúng `0`, hình dung theo bản 1.0) → hỏi lại.
+  - (c) không biết composition → hỏi lại.
+  - Chưa tự tóm tắt, chưa tick.
+
+### Đi từng ý `Khac_biet_CSharp_Java` (09/12, Java)
+- Ý 1 đúng: `Animal a = new Dog()` → `Gâu`, tách được kiểu khai báo / object thật.
+- Ý 2 đúng: trùng chữ ký là tự override → không che được method.
+- Ý 3: tưởng `==` với object giống C# (quên C# cho `string` / `record` định nghĩa lại `==`, Java không); đoán `"hi" == "hi"` ra `false` (đúng `true` — string pool) → hỏi lại.
+  - Tưởng `Integer a = 127, b = 127; a.equals(b)` ra `false` "vì khác type" (đúng `true`; `false` thật khi `Long` / `Integer`, vd `Map<Long, …>.get(5)`) → hỏi lại.
+- Ý 4 đúng cả 2: `move(Point q)` in `5`; không có `ref` thì `p = move(p)`.
+- Ý 5: `list.remove(1)` đúng `[10, 30]` nhưng không nói vì sao (pha 1 không boxing); `int n = stock.get("apple")` nói "exception vì không có key" (đúng: `get` trả `null`, NPE ở bước unbox) → hỏi lại cả 2.
+- Ý 6: `Robot` 2 default `move()` — "không biết"; gợi ý 3 câu nhỏ thì tự ra lỗi compile, nêu đúng "class thắng" → hỏi lại.
+- Ý 7: đúng thứ tự `super()` → field initializer → thân, tự giải thích vì sao chạy `Derived.describe`; chỉ ghi rỗng thay `null` (Java nối chuỗi với `null` ra `"null"`).
+- Ý 8: `s.feed(new Dog())` đúng `Keeper.feed(Dog)`, kể đủ rổ 3 `feed`; `s.count(5)` đoán `Integer` (đúng `long` — pha 1 cho nới kiểu) → hỏi lại 3 pha.
+- Chưa đi: ý 9 (runtime bên trong, đọc hiểu), ý 10 (bảng cú pháp, tra).
+
 ## Lab hoãn
 - Khối B, C (hoãn từ lúc học bằng C#): làm lại bằng Java khi có plan 7 ngày Java.
 

@@ -1,6 +1,6 @@
 # A.2 Stack và heap
 
-Liên quan: [[oop_learning_plan]] · Trước: [[A.1_Value_type_va_reference_type]] · Sau: [[A.3_Truyen_tham_so]] · Nền: [[0.1_Class_va_object]] (bản đồ vùng nhớ)
+Liên quan: [[oop_learning_plan]] · Trước: [[A.1_Value_type_va_reference_type]] · Sau: [[A.3_Truyen_tham_so]] · Nền: [[0.1_Class_va_object]] (bản đồ vùng nhớ) · Sơ đồ: [[A_Bo_nho_mindmap]]
 
 > - Mỗi thread có một **Java stack** chứa các **frame**.
 >   - Frame = biến cục bộ + tham số (kiểu nào cũng được — biến reference chứa reference) + operand stack.
