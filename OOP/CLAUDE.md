@@ -80,6 +80,10 @@ Ngày 1 của `C#/Plan/csharp_in_depth_7_day_practice_plan.md`. Danh sách mục
   `(int)` long tràn thì ra `max` (đúng: âm thầm ra `-2147483648`); (3) tưởng `(int)3.99` làm tròn ra `4` (đúng: cắt → `3`);
   (4) tưởng `(long)box` (hộp `int`) ra `42` (đúng: `InvalidCastException` — lặp lại A.4); (5) tưởng `as` sai kiểu ném lỗi
   (đúng: `null`). Không trả lời câu CS0266 và `as` / `(Cat)` → đã ra câu chốt.
+  Câu chốt (`long small = 5; int h = small;` và `x as Dog` rồi `d.Bark()`): không trả lời được cả 2 ý, kể cả sau gợi ý; cần giải
+  thích 2 lần (lần 2 từ đầu: hộp to / hộp nhỏ, chuông báo cháy). Chưa tự nối "compile chỉ thấy kiểu khai báo" (C.3) sang ép số;
+  chưa tự ghép `as` → `null` với gọi method trên `null` (C.1) → hỏi lại cả 2 ở bài kiểm tra cuối ngày.
+  Tóm tắt C.6 do Claude viết, chưa tự tóm tắt.
 
 ## Vòng hỏi–đáp (thay cho mục "Cách học" trong plan)
 
@@ -89,7 +93,7 @@ Ngày 1 của `C#/Plan/csharp_in_depth_7_day_practice_plan.md`. Danh sách mục
 3. Claude chữa, giải thích, rồi **DỪNG** chờ tôi hỏi thêm. KHÔNG ra câu tiếp trong cùng tin nhắn.
 4. Tôi OK đi tiếp → Claude **ghi kiến thức vừa học vào file note trước**, sau đó mới ra câu tiếp.
 5. Hết mục: tôi tự tóm tắt 2–3 câu → tick ✅ trong plan. Hết khối: làm lab tương ứng trong plan C#.
-   Lab hoãn thì ghi vào mục **Lab hoãn từ Ngày 1** ở Ngày 2 trong plan C# (khối B hoãn, 07/12).
+   Lab hoãn thì ghi vào mục **Lab hoãn từ Ngày 1** ở Ngày 2 trong plan C# (khối B hoãn 07/12, khối C hoãn 08/12).
 
 Chế độ tutor: gợi ý trước, lời giải sau. Không làm lab hộ trừ khi tôi bảo.
 

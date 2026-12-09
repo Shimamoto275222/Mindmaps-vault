@@ -67,7 +67,7 @@ Trả lời đúng ngay từ câu đầu thì đi nhanh qua mục đó. Hết m�
 - [x] **C.3 Overloading và overriding** — cái nào chọn lúc compile, cái nào lúc runtime.
 - [x] **C.4 Thứ tự khởi tạo** — field initializer, constructor lớp cha/lớp con, `: this(...)`, default constructor, static constructor.
 - [x] **C.5 Gọi virtual method trong constructor** — vì sao nguy hiểm.
-- [ ] **C.6 Ép kiểu** — kiểu số: ngầm định/tường minh, `checked`, tràn số; unboxing; reference: upcast, downcast, `is`, `as`, `is T t`, `InvalidCastException`.
+- [x] **C.6 Ép kiểu** — kiểu số: ngầm định/tường minh, `checked`, tràn số; unboxing; reference: upcast, downcast, `is`, `as`, `is T t`, `InvalidCastException`.
 
 ## D. Abstraction & thiết kế
 - [ ] **D.1 Interface và abstract class** — khác nhau ở đâu; default interface methods; khi nào chọn cái nào.

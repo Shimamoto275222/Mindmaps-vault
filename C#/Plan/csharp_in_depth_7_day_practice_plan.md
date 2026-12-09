@@ -170,6 +170,7 @@ Bài 1–3 viết bằng file-based app (`dotnet run`); Bài 4 chuyển code và
 
 **Lab hoãn từ Ngày 1** — làm gộp ở đây, trước Bài 1:
 - Lab khối B (`Money`: `==`/`Equals`, `HashSet`, `GetHashCode` sai, `record`) — xem *Ngày 1 › B. Equality & immutability*.
+- Lab khối C (`new` → `override`, thứ tự khởi tạo, virtual trong constructor, `(Dog)` / `as` / `is`) — xem *Ngày 1 › C. Dispatch & kế thừa*.
 
 ## Bài 1. Product
 Mở rộng từ câu 8 của bài kiểm tra đầu vào.
