@@ -1,13 +1,13 @@
 # C.2 Virtual mặc định, `final`, `abstract`
 
-Liên quan: [[oop_learning_plan]] · Trước: [[C.1_Static_dispatch_va_dynamic_dispatch]] · Sau: [[C.3_Overloading_va_overriding]] · Nền: [[C.1_Static_dispatch_va_dynamic_dispatch#3. Klass và vtable]] · So với C#: [[Khac_biet_CSharp_Java]]
+Liên quan: [[oop_learning_plan]] · Trước: [[C.1_Static_dispatch_va_dynamic_dispatch]] · Sau: [[C.3_Overloading_va_overriding]] · Nền: [[C.1_Static_dispatch_va_dynamic_dispatch#3. Klass và vtable]]
 
 > - Mọi instance method không `static` / `private` / `final` là **virtual mặc định**.
 > - Lớp con viết method trùng chữ ký (tên + kiểu tham số) = **luôn override**, ghi đè cùng ô vtable; không có `new` để "che" instance method, chỉ `static` method và field bị che.
 > - `@Override` không bắt buộc, chỉ để javac kiểm tra: sai chữ ký → `error: method does not override or implement a method from a supertype`.
 > - Chỉ **lớp cha** tự khóa được: `final` method (cấm override), `final class` (cấm kế thừa), `sealed … permits` (chỉ các lớp con liệt kê).
 > - Bẫy: thư viện bản mới thêm method trùng chữ ký method lớp con → lớp con **âm thầm override**, không lỗi, không cảnh báo, kể cả không build lại.
-> - `final class` → object thật của biến kiểu đó **luôn đúng kiểu đó** (giữ được bất biến).
+> - `final class` → object thật của biến kiểu đó **luôn đúng kiểu đó** (giữ được invariant).
 > - JIT HotSpot gọi thẳng + inline được cả method không `final` (CHA, profile); `final` biến điều đó thành **bảo đảm**.
 > - `abstract` mở ô vtable **chưa có code**: không `new` được abstract class, lớp con concrete bắt buộc override.
 > - Abstract class khai báo lại `abstract` một method cha đã có code (`toString`) → bắt lớp con viết lại.
@@ -43,7 +43,6 @@ class D extends C { @Override String f() { return "D"; } }
 | 3. Có cách nào để `C.f` là method **mới** cùng tên (như `new` của C#)? | Không: trùng chữ ký luôn là override.<br>Muốn method riêng → đặt tên khác |
 | 4. `C` viết `@Override String f(int x)` thì sao? | `error: method does not override or implement a method from a supertype`: khác tham số → overload, không phải override |
 | 5. `A` có `private String h()`, `B` viết `String h()` — override? | Không: `B` không thấy `A.h` → method mới.<br>Code trong `A` gọi `h()` luôn chạy `A.h` |
-| 6. C# ra gì nếu `C` viết `public new virtual string F()`? | C#: `new virtual` mở slot mới → (1), (2) ra `B`, (3) ra `D` |
 
 ```
 vtable A        vtable B        vtable C        vtable D
@@ -114,7 +113,6 @@ class MyButton extends Control {
 | 1. Build lỗi, cảnh báo hay im lặng? `c.render()` in gì? | **Im lặng**: không lỗi, không cảnh báo.<br>In `MyButton.validate: submit form` rồi `Control.render` |
 | 2. Không build lại `MyButton`, chỉ thay jar thư viện? | Vẫn vậy: JVM ghép override khi dựng vtable `MyButton` (cùng tên + descriptor), không cần javac |
 | 3. `@Override` có cứu được không? | Không: `@Override` chỉ bắt chiều ngược lại (ghi `@Override` mà cha không có method đó).<br>Code viết từ 1.0 không thể có `@Override` cho method cha chưa tồn tại |
-| 4. C# xử lý thế nào? | C#: cảnh báo CS0114, coi như `new` → in `Control.validate` rồi `Control.render` |
 
 - (1): `MyButton.validate` cùng tên + descriptor + `public` → JVM coi là override → ghi đè ô `validate` trong vtable `MyButton`.
   - Trong `render`, `validate()` tra ô theo object thật `MyButton` → chạy code gửi form.
@@ -137,7 +135,7 @@ class MyButton extends Control {
   - Tác giả thư viện: method không định cho override → `final`; class không định cho kế thừa → `final class` ("design and document for inheritance or else prohibit it" — Effective Java).
   - Bên dùng thư viện: ưu tiên composition thay vì kế thừa class của thư viện (D.3).
 
-## 4. `final class`: giữ lời hứa của kiểu khai báo
+## 4. `final class`: giữ contract của kiểu khai báo
 
 ```java
 import java.util.*;
@@ -184,8 +182,8 @@ class TaggedMoney extends Money {
   - Bằng chứng ngay trong code: `TaggedMoney` override tiếp vẫn compile.
 - (3): cùng một object (cùng reference) nhưng `HashSet` tìm theo hash trước → không bao giờ tới bước so sánh.
   - Object vẫn trong set (`size() == 1`) nhưng **lạc**: không tìm được, không xóa được.
-- ⭐ Lỗ hổng theo cơ chế: code cầm biến `Money` chỉ biết **kiểu khai báo**, tin rằng phần tử bất biến.
-  - `Money` immutable chỉ là lời hứa về **field của chính `Money`**, không ràng buộc được lớp con: kiểu khai báo hứa, object thật phá.
+- ⭐ Lỗ hổng theo cơ chế: code cầm biến `Money` chỉ biết **kiểu khai báo**, tin rằng phần tử immutable.
+  - `Money` immutable chỉ là contract về **field của chính `Money`**, không ràng buộc được lớp con: kiểu khai báo cam kết, object thật phá.
 
 | Cách chặn | Chặn được | Còn hở |
 | --- | --- | --- |
@@ -195,8 +193,8 @@ class TaggedMoney extends Money {
 - Chỉ khóa `hashCode` chưa đủ: lớp con override `equals` thì mất tính **đối xứng**:
   - `money.equals(tagged)` → `true` (`tagged` là `Money`, cùng `amount`).
   - `tagged.equals(money)` → `false` (`money` không phải `TaggedMoney`).
-- ⭐ Class bất biến / value object → **`final class`**.
-  - `String`, `Integer`… đều `final`: không ai viết lớp con "String mutable" phá tính bất biến, interning và việc làm key (B.3).
+- ⭐ Class immutable / value object → **`final class`**.
+  - `String`, `Integer`… đều `final`: không ai viết lớp con "String mutable" phá immutability, interning và việc làm key (B.3).
   - `record` ngầm `final` (B.5).
 
 ### `sealed` … `permits` (Java 17): giới hạn lớp con
@@ -260,7 +258,7 @@ final class Square extends Shape {
 - **Devirtualization** = JIT biết chắc (hoặc đoán có rào chắn) method nào chạy → bỏ bước tra vtable, gọi thẳng, inline.
 - Method `final`: JVM gọi thẳng ngay cả khi chưa JIT (interpreter), vì không ai ghi đè được — bytecode: [[C.1.1_Bytecode_invokevirtual_invokespecial]].
 - Tra vtable chỉ tốn vài lệnh; cái mất thật là **không inline** → JIT không tối ưu tiếp được bên trong, đáng kể trong vòng lặp nóng.
-- ⭐ Hệ quả: trong HotSpot, `final` chủ yếu là công cụ **thiết kế** (khóa hành vi, giữ bất biến — mục 3, 4); phần hiệu năng CHA + inline cache đã lo gần hết.
+- ⭐ Hệ quả: trong HotSpot, `final` chủ yếu là công cụ **thiết kế** (khóa behavior, giữ invariant — mục 3, 4); phần hiệu năng CHA + inline cache đã lo gần hết.
 - C#: JIT của CLR không đoán theo cây kế thừa kiểu CHA (không có cơ chế bỏ code đã dịch cho trường hợp này) → ở đó `sealed` quan trọng cho hiệu năng hơn.
 
 ## 6. `abstract`: ô vtable có, code chưa có
@@ -332,6 +330,6 @@ class Square extends Shape {
 | `static` method | không có ô | lớp con trùng chữ ký → che (hiding), chọn theo kiểu khai báo |
 | `private` method | không có ô | lớp con không thấy; trùng tên ở lớp con = method mới |
 
-- ⭐ vtable do **JVM** dựng lúc nạp / link class; javac chỉ ghi tên, descriptor, cờ (`ACC_FINAL`, `ACC_ABSTRACT`…).
+- ⭐ vtable do **JVM** dựng lúc nạp / link class; javac chỉ ghi tên, descriptor, cờ (final, abstract…).
 - ⭐ Gọi virtual: **javac chọn method theo kiểu khai báo**, JVM đọc ô tương ứng trong vtable của **object thật**.
 - Java mặc định virtual + trùng chữ ký là override: linh hoạt, nhưng lớp cha phải chủ động khóa (`final`, `sealed`) và trùng tên ngẫu nhiên khi thư viện lên bản mới không có cảnh báo nào.

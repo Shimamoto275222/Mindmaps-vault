@@ -6,10 +6,10 @@ Liên quan: [[oop_learning_plan]] · Trước: [[D.1_Interface_va_abstract_class
 > - Hai lớp cha thì field chung của lớp ông thành 2 ô hay 1 ô đều có vấn đề; hai lớp cha cùng override một method → một ô vtable, hai code.
 > - Không có luật "đứng trước thì thắng": thứ tự trong danh sách kế thừa không quyết định gì.
 > - Interface `implements` nhiều được: không có field, gọi qua itable chứ không qua chỉ số vtable cố định.
-> - Java 8: đa kế thừa **hành vi** (default method) được, đa kế thừa **trạng thái** (field) vẫn cấm.
+> - Java 8: đa kế thừa **behavior** (default method) được, đa kế thừa **state** (field) vẫn cấm.
 > - Luật chọn default: class thắng → interface **cụ thể nhất** thắng → còn mơ hồ thì lỗi compile, class phải override (dùng lại bản muốn bằng `IA.super.hello()`).
 > - Java gộp method theo **chữ ký** → hai interface **không liên quan** cùng có default `move()` cũng lỗi (C#: 2 method riêng, không lỗi).
-> - Java **không có** explicit interface implementation → một chữ ký chỉ có một bản trong class; cần 2 hành vi → composition (`asWalker()` / `asSwimmer()`).
+> - Java **không có** explicit interface implementation → một chữ ký chỉ có một bản trong class; cần 2 behavior → composition (`asWalker()` / `asSwimmer()`).
 
 ## 1. Ví dụ
 
@@ -88,7 +88,7 @@ class Robot implements IWalker, ISwimmer { }
   - **Ô vtable mới:** `B` thêm method mới ở chỉ số 5, `C` cũng thêm method khác ở chỉ số 5 → gọi qua biến `B` hiểu ô 5 là `B.foo`, qua biến `C` hiểu là `C.bar` → một vtable không đáp ứng được cả hai.
 - C++ cho đa kế thừa nhưng trả giá: nhiều con trỏ bảng method trong một object, chỉnh `this` khi ép kiểu, *virtual inheritance* cho lớp ông dùng chung.
 - Java (và C#) chọn đơn giản: một class cha + nhiều interface.
-  - Java 8 thêm default method → đa kế thừa **hành vi**; interface vẫn không có field instance → không có đa kế thừa **trạng thái**, nên vấn đề field ở trên không xuất hiện.
+  - Java 8 thêm default method → đa kế thừa **behavior**; interface vẫn không có field instance → không có đa kế thừa **state**, nên vấn đề field ở trên không xuất hiện.
 - ⚠️ Không có luật "đứng trước thì thắng" cho class cũng như interface.
 
 ## 3. Diamond với interface: bản cài cụ thể nhất
@@ -143,7 +143,7 @@ class Robot implements IWalker, ISwimmer {
 
 - C# viết được bản riêng cho từng interface (`void IWalker.Move()`), Java thì không: một chữ ký trong class chỉ có **một** bản.
   - Qua `IWalker` in `Robot đi`, qua `ISwimmer` in `Robot bơi` trên **cùng một object** → không làm được.
-- Cách thay 1: override một `move()`, tự chọn bên trong (`IWalker.super.move()`, mục 4) → vẫn một hành vi cho mọi vai.
+- Cách thay 1: override một `move()`, tự chọn bên trong (`IWalker.super.move()`, mục 4) → vẫn một behavior cho mọi vai.
 - ⭐ Cách thay 2: composition — `Robot` không cài cả hai, mà trả **object riêng** cho từng vai:
 
 ```java

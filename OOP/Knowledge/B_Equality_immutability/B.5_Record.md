@@ -1,12 +1,12 @@
 # B.5 `record`
 
-Liên quan: [[oop_learning_plan]] · Trước: [[B.4_Immutability]] · Sau: [[C.1_Static_dispatch_va_dynamic_dispatch]] · Nền: [[B.1_Identity_va_equality]], [[B.2_Hop_dong_equals_hashCode]]
+Liên quan: [[oop_learning_plan]] · Trước: [[B.4_Immutability]] · Sau: [[C.1_Static_dispatch_va_dynamic_dispatch]] · Nền: [[B.1_Identity_va_equality]], [[B.2_Contract_equals_hashCode]]
 
 > - `record` (Java 16) = cách khai báo ngắn cho **class chỉ chứa dữ liệu**.
 > - Một dòng `record Money(long amount, String currency) {}` → javac sinh:
 >   - class **`final`** ngầm, lớp cha `java.lang.Record`.
 >   - field **`private final`** + **canonical constructor** + accessor `amount()` / `currency()` (không phải `getAmount`).
->   - `equals` / `hashCode` theo **từng component** (đúng hợp đồng B.2), `toString`.
+>   - `equals` / `hashCode` theo **từng component** (đúng contract B.2), `toString`.
 > - Vẫn là **reference type**: `equals` so giá trị, nhưng `==` **vẫn so identity** (B.1 — Java không overload toán tử).
 > - Không có `with`: muốn "đổi" thì tạo record mới.
 > - Immutable **nông**: component `List` mutable vẫn sửa được, và sửa thì **hash đổi theo** → copy ở compact constructor.

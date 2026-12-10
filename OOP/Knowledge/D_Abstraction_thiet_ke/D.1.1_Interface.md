@@ -1,6 +1,6 @@
 # D.1.1 Interface
 
-Liên quan: [[oop_learning_plan]] · Tách từ: [[D.1_Interface_va_abstract_class]] · Sau: [[D.1.2_Abstract_class]] · Nền: [[C.1_Static_dispatch_va_dynamic_dispatch]] (vtable, chỉ số vtable), [[0.1_Class_va_object]] (`this`) · Sơ đồ: [[D.1_Interface_mindmap]], [[D.1.1_Default_trung_ten_mindmap]] (mục 6)
+Liên quan: [[oop_learning_plan]] · Tách từ: [[D.1_Interface_va_abstract_class]] · Sau: [[D.1.2_Abstract_class]] · Nền: [[C.1_Static_dispatch_va_dynamic_dispatch]] (vtable, chỉ số vtable), [[0.1_Class_va_object]] (`this`) · Sơ đồ: [[D.1_Interface_mindmap.excalidraw|D.1_Interface_mindmap]], [[D.1.1_Default_trung_ten_mindmap.excalidraw|D.1.1_Default_trung_ten_mindmap]] (mục 6)
 
 > - Interface có thể có method kèm thân: **default method** (Java 8).
 > - Default method **được kế thừa xuống class** như method của lớp cha → gọi qua biến kiểu class cũng được (C#: chỉ qua biến interface).
@@ -72,7 +72,7 @@ class Circle implements IShape {
   - Abstract class làm được việc này từ trước, bằng method có thân → [[D.1.2_Abstract_class]] mục 3.
 - Giá của việc kế thừa xuống class:
   - trùng chữ ký với method class đã có → class thắng, default **im lặng không chạy**, dù hai bên có thể khác nghĩa;
-  - default không biết bất biến của class cài: Bloch (*Effective Java* Item 21) — `removeIf` mặc định không đồng bộ, phá `SynchronizedCollection` của Apache Commons vốn khoá mọi method;
+  - default không biết invariant của class cài: Bloch (*Effective Java* Item 21) — `removeIf` mặc định không đồng bộ, phá `SynchronizedCollection` của Apache Commons vốn khoá mọi method;
   - class cài 2 interface cùng có default trùng chữ ký → lỗi compile, class phải tự override ([[D.2_Da_ke_thua]] mục 3, mục 4).
 - Trong thân default method chỉ dùng được member của interface (và của `Object`).
   - Không có field (mục 3) → chỉ tính toán từ method khác (`describe` gọi `area`), không giữ dữ liệu riêng.
@@ -97,7 +97,7 @@ class Circle implements IShape {
   - Một class cài được nhiều interface, interface không nằm trong chuỗi đó → field của interface không có chỗ cố định để đặt.
 - Không có field instance → không có constructor (không có gì để khởi tạo).
 - Cần dữ liệu → khai báo method trừu tượng, vd `double r();` → class tự cấp (Java không có property).
-- Java 8 cho đa kế thừa **hành vi** (default method) nhưng vẫn cấm đa kế thừa **trạng thái** (field instance).
+- Java 8 cho đa kế thừa **behavior** (default method) nhưng vẫn cấm đa kế thừa **state** (field instance).
 - Abstract class nằm trong chuỗi kế thừa nên có field, constructor: [[D.1.2_Abstract_class]].
 
 ## 4. Interface trong HotSpot: Klass riêng, itable
@@ -193,4 +193,4 @@ class Circle implements IShape {
   - chữ ký khác (khác kiểu tham số) → là overload, không phải override → `s.c()` chạy code default;
   - cùng chữ ký nhưng không `public` → không im lặng như C#, mà lỗi compile weaker access (mục 2);
   - Java không có explicit interface implementation (bản riêng cho từng interface) → [[D.2_Da_ke_thua]] mục 5.
-- Sơ đồ đường đi: [[D.1.1_Default_trung_ten_mindmap]].
+- Sơ đồ đường đi: [[D.1.1_Default_trung_ten_mindmap.excalidraw|D.1.1_Default_trung_ten_mindmap]].

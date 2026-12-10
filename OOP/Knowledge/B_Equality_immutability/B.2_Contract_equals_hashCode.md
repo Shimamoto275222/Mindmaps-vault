@@ -1,4 +1,4 @@
-# B.2 Hợp đồng `equals` / `hashCode`
+# B.2 Contract `equals` / `hashCode`
 
 Liên quan: [[oop_learning_plan]] · Trước: [[B.1_Identity_va_equality]] · Sau: [[B.3_String]] · Nền: [[A.6.1_Mang_va_List]] (bên trong `ArrayList`)
 
@@ -7,7 +7,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[B.1_Identity_va_equality]] · S
 >   - `HashSet` chạy trên một `HashMap` (phần tử là key).
 > - `hashCode` mặc định của `Object` dựa trên **identity** (không đọc field) → override `equals` mà quên `hashCode` thì 2 object bằng nhau nằm 2 ngăn → `HashSet` / `HashMap` **không tìm thấy**.
 >   - javac mặc định không báo gì.
-> - Hợp đồng bắt buộc: **`equals` bằng ⇒ `hashCode` bằng**.
+> - Contract bắt buộc: **`equals` bằng ⇒ `hashCode` bằng**.
 >   - Chiều ngược lại không cần (collision hợp lệ, chỉ chậm).
 > - Hash được **lưu lúc `add`**, không tính lại → sửa field dùng trong hash khi object đang ở trong set / làm key thì thành **phần tử ma**.
 >   - ⇒ `equals` / `hashCode` chỉ dựa trên **field không đổi**, key nên immutable.
@@ -196,7 +196,7 @@ ngăn 4:  [ ]
 - Tốt hơn: key **immutable** (`String`, `Integer`, `UUID`, `record` có component immutable, class có field `final`) → B.4.
 - Doc `java.util.Map`: *"Great care must be exercised if mutable objects are used as map keys. The behavior of a map is not specified if the value of an object is changed in a manner that affects equals comparisons while the object is a key in the map."*
 
-## 5. Hợp đồng
+## 5. Contract
 | Điều khoản (Javadoc `Object.hashCode`) | Bắt buộc? | Vi phạm → |
 | --- | --- | --- |
 | `a.equals(b)` ⇒ `a.hashCode() == b.hashCode()` | ✅ | **sai kết quả**: mất phần tử, trùng lặp |
@@ -205,9 +205,9 @@ ngăn 4:  [ ]
 | hash phân tán đều | nên | nhiều collision → chậm |
 
 - Phát biểu tương đương: **hash khác ⇒ chắc chắn không `equals`** → lý do `HashMap` được phép bỏ qua `equals` khi hash khác.
-- Cực đoan: `hashCode() { return 0; }` — **đúng hợp đồng** nhưng mọi phần tử chung 1 ngăn → `HashSet` thành list, O(n).
+- Cực đoan: `hashCode() { return 0; }` — **đúng contract** nhưng mọi phần tử chung 1 ngăn → `HashSet` thành list, O(n).
   - Cây hoá chỉ đỡ được khi key cài `Comparable`.
-- Bản thân `equals` cũng có hợp đồng (Javadoc `Object.equals`): **phản xạ** (`a.equals(a)`), **đối xứng**, **bắc cầu**, **nhất quán** (gọi lại ra cùng kết quả), `a.equals(null)` → `false`.
+- Bản thân `equals` cũng có contract (Javadoc `Object.equals`): **reflexive** (`a.equals(a)`), **symmetric**, **transitive**, **consistent** (gọi lại ra cùng kết quả), `a.equals(null)` → `false`.
   - Dễ vỡ đối xứng khi lớp con thêm field mà vẫn dùng `instanceof`: `cha.equals(con)` true nhưng `con.equals(cha)` false.
   - So chặt bằng `getClass() != obj.getClass()` thì lớp con không bao giờ bằng lớp cha — chọn một trong hai, ghi rõ ý định.
 - ⭐ Cách viết: `hashCode` dùng **đúng các field `equals` so** (không thêm field), nhiều field → `Objects.hash`:
@@ -222,7 +222,7 @@ ngăn 4:  [ ]
   ```
   - `Objects.hash(…)` nhận varargs → tạo mảng + box primitive mỗi lần gọi; chỗ nóng thì tự viết `31 * Integer.hashCode(amount) + currency.hashCode()`.
 - *Effective Java* Item 11: *"Always override hashCode when you override equals"*.
-- `record` (B.5) sinh sẵn cặp `equals` / `hashCode` đúng hợp đồng.
+- `record` (B.5) sinh sẵn cặp `equals` / `hashCode` đúng contract.
 
 ## 6. Vòng 3: `equals(Point)` — overload thay vì override
 - `Object.equals` có chữ ký `equals(Object)`; viết `equals(Point)` = method **mới** cùng tên (**overload**, C.3), không ghi đè ô `equals` trong vtable.

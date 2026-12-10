@@ -152,7 +152,7 @@ q    [●]───────────────────────�
 ## 2. Câu 2: không có "bản copy tạm" — trừ primitive và wrapper
 - (5) `list.get(0).x = 9;` ✅: `get(0)` trả reference, `.x` là field của object trên heap → là **biến** → gán được, sửa thật.
 - Kết quả của method luôn là **giá trị**: primitive, hoặc reference trỏ tới object thật → không có "object tạm" nào để sửa nhầm.
-- C#: struct mutable sau property / indexer gây CS1612 hoặc bug âm thầm — Java không có struct nên không có lỗi này.
+- C#: struct mutable sau property / indexer gây lỗi compile hoặc bug âm thầm — Java không có struct nên không có lỗi này.
 
 | Dòng | Compile? | Vì sao |
 | --- | --- | --- |
@@ -244,7 +244,7 @@ class Point {
 - `clone()` / `Cloneable` là thiết kế lỗi (Effective Java) → dùng copy constructor hoặc static factory (`List.copyOf`).
 - Trả collection ra ngoài:
   - `Collections.unmodifiableList(xs)` — **view** chỉ đọc, vẫn là alias: `xs` đổi thì view đổi theo.
-  - `List.copyOf(xs)` — bản copy bất biến, tách hẳn khỏi `xs`.
+  - `List.copyOf(xs)` — bản copy immutable, tách hẳn khỏi `xs`.
 
 ## 5. Câu 5: object immutable và `record`
 ```java

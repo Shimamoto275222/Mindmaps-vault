@@ -1,13 +1,13 @@
 # B.3 `String`
 
-Liên quan: [[oop_learning_plan]] · Trước: [[B.2_Hop_dong_equals_hashCode]] · Sau: [[B.4_Immutability]] · Nền: [[B.1_Identity_va_equality]] (`==` so reference) · Bytecode: [[B.1.1_Bytecode_equality_va_Object]] (mục 5: literal, `new String`, nối chuỗi)
+Liên quan: [[oop_learning_plan]] · Trước: [[B.2_Contract_equals_hashCode]] · Sau: [[B.4_Immutability]] · Nền: [[B.1_Identity_va_equality]] (`==` so reference) · Bytecode: [[B.1.1_Bytecode_equality_va_Object]] (mục 5: literal, `new String`, nối chuỗi)
 
 > - `String` là class `final`, **immutable**: mọi phép "sửa" (`+=`, `replace`, `toUpperCase`…) tạo object mới.
 > - `==` trên `String` so **reference** như mọi object (B.1) — so nội dung phải `equals`.
 > - Immutable ⇒ chia sẻ an toàn như copy ⇒ JVM gom literal và hằng lúc compile vào **string pool**: cùng nội dung → cùng một object.
 >   - Chuỗi tạo lúc chạy (`new String`, nối có biến, đọc từ input) **không** vào pool → `==` ra `false`.
 > - Bên trong: mảng `byte[]` + cờ mã hoá (**compact strings**, JDK 9) + `hash` cache sẵn.
-> - `switch` trên `String` = `hashCode` chọn nhánh + `equals` chốt — dựa đúng hợp đồng B.2.
+> - `switch` trên `String` = `hashCode` chọn nhánh + `equals` chốt — dựa đúng contract B.2.
 
 ```java
 class Lab {
@@ -73,7 +73,7 @@ s [●]───────►  "hello world"   ← object mới do +=
   - So nội dung luôn dùng `equals`.
 
 ## 2. Bên trong `String` — vì sao immutable
-- `public final class String` — không ai viết được lớp con "String mutable" phá tính bất biến (C.2).
+- `public final class String` — không ai viết được lớp con "String mutable" phá immutability (C.2).
 - Field chính (JDK 9+):
 
 | Field | Vai trò |
@@ -84,7 +84,7 @@ s [●]───────►  "hello world"   ← object mới do +=
 
 - **Compact strings** (JDK 9): chuỗi toàn ký tự Latin-1 (`"hello"`) lưu 1 byte / ký tự; có ký tự ngoài Latin-1 (`"Hiếu"`) thì cả chuỗi lưu UTF-16, 2 byte / ký tự.
   - Trước JDK 9: luôn `char[]`, 2 byte / ký tự.
-- `final` chỉ khoá biến `value`, không khoá mảng (B.4) → bất biến thật nhờ thêm:
+- `final` chỉ khoá biến `value`, không khoá mảng (B.4) → immutable thật nhờ thêm:
   - Mảng `private`, không method nào sửa nó.
   - Nhận vào thì copy (`new String(char[])`), trả ra cũng copy (`toCharArray()`, `getBytes()`) — defensive copy (B.4).
   - `new String("hello")` tạo vỏ mới nhưng dùng chung mảng `value` với bản gốc — an toàn vì không ai sửa được.
@@ -136,7 +136,7 @@ switch (idx) {
     default -> System.out.println("?");
 }
 ```
-- ⭐ Đúng hợp đồng B.2: `equals` bằng ⇒ hash bằng → chỉ cần thử `equals` trong nhánh có hash khớp.
+- ⭐ Đúng contract B.2: `equals` bằng ⇒ hash bằng → chỉ cần thử `equals` trong nhánh có hash khớp.
   - Vẫn phải `equals`: chuỗi khác có thể trùng hash (`"Aa"` / `"BB"`).
 - Hash ghi cứng làm hằng được vì công thức `String.hashCode` cố định (mục 3).
 - `cmd` là `null` → gọi `hashCode()` trên `null` → `NullPointerException`.

@@ -1,11 +1,12 @@
 # D.3 Composition over inheritance
 
-Liên quan: [[oop_learning_plan]] · Trước: [[D.2_Da_ke_thua]] · Sau: [[D.4_Liskov_Substitution_Principle]] · Nền: [[C.5_Goi_virtual_method_trong_constructor]] (code lớp cha gọi virtual → rơi vào lớp con), [[D.1.1_Interface]] mục 5 (`this` là tham số) · Sơ đồ: [[C_Dispatch_mindmap]] phần B (kế thừa), [[D.3_Composition_mindmap]] (composition)
+Liên quan: [[oop_learning_plan]] · Trước: [[D.2_Da_ke_thua]] · Sau: [[D.4_Liskov_Substitution_Principle]] · Nền: [[C.5_Goi_virtual_method_trong_constructor]] (code lớp cha gọi virtual → rơi vào lớp con), [[D.1.1_Interface]] mục 5 (`this` là tham số) · Sơ đồ: [[C_Dispatch_mindmap.excalidraw|C_Dispatch_mindmap]] phần B (kế thừa), [[D.3_Composition_mindmap.excalidraw|D.3_Composition_mindmap]] (composition)
 
 > - Code lớp cha gọi method virtual của **chính nó** (`add` trong `addAll`) → chạy bản override của lớp con.
 > - `this` trong method lớp cha là tham số ẩn **khai báo kiểu lớp cha**; giá trị vẫn là object lớp con.
 > - Lớp con đúng hay sai phụ thuộc vào chi tiết **bên trong** lớp cha ("`addAll` có gọi `add` không") → lớp cha đổi bên trong, lớp con vỡ âm thầm = **fragile base class**.
 > - Java dễ dính hơn: mọi instance method mặc định virtual → mọi lời gọi `this.m()` trong lớp cha đều là chỗ lớp con chen vào được.
+> - Lớp cha thêm method mới → lớp con có ngay method đó mà chưa override → invariant của lớp con bị lách.
 > - Composition: giữ object lớp cha bên trong, tự làm phần của mình rồi chuyển lời gọi → 2 object riêng → code của mình chỉ chạy khi chính mình gọi.
 > - Giá của composition: viết method chuyển tiếp; không còn "là" lớp cha → dùng chung interface.
 > - Đây chính là ví dụ `InstrumentedHashSet` của Bloch (*Effective Java* Item 18); cách sửa của Bloch: forwarding class + wrapper (Decorator).
@@ -47,7 +48,6 @@ class CountingBag extends Bag {               // đếm số phần tử đã th
 | 2. `bag` khai báo kiểu gì? `this` trong `Bag.addAll` khai báo kiểu gì? | `bag`: `CountingBag`<br>`this` trong `Bag.addAll`: `Bag` — biến khác, cùng object (mục 2) |
 | 3. Bỏ override `addAll`, thư viện bản 1.1 đổi `addAll` thành `items.addAll(xs)`: (a) in gì? | `0`: `Bag.addAll` không gọi `add` nữa → `CountingBag.add` không chạy (mục 3) |
 | 4. Viết lại bằng composition? | Giữ một `Bag` bên trong, tự đếm rồi chuyển lời gọi (mục 4) |
-
 ## 2. `this` trong method lớp cha
 
 - Instance method viết trong `Bag` = method có tham số ẩn đầu tiên **kiểu `Bag`**.
@@ -76,16 +76,27 @@ public void addAll(Bag this, Collection<String> xs) { for (String x : xs) this.a
 - Sửa (a) bằng cách bỏ override `addAll`, chỉ giữ override `add` → ra `3`.
 - Thư viện bản 1.1 tối ưu: `addAll` → `items.addAll(xs)`, không gọi `add` → `CountingBag.add` không chạy → `getAddCount()` = `0`.
 - ⭐ Kết quả đúng phụ thuộc vào chi tiết **bên trong** `Bag` ("`addAll` gọi lại `add`"):
-  - không nằm trong hợp đồng công khai → thư viện đổi là hợp lệ;
+  - không nằm trong contract công khai → thư viện đổi là hợp lệ;
   - lớp con vỡ **âm thầm**: không lỗi compile, không lỗi lúc chạy, chỉ sai số.
 - = **fragile base class**: lớp cha đổi bên trong trông vô hại, lớp con vẫn vỡ.
 - Lỗi (a) và (b) cùng gốc: lớp con phụ thuộc vào cách lớp cha **tự gọi các method virtual của chính nó** (self-use).
 - JDK thật: `HashSet.addAll` kế thừa từ `AbstractCollection.addAll`, vốn lặp và gọi `add` cho từng phần tử.
   - Bloch đếm bằng `InstrumentedHashSet extends HashSet` (override `add` + `addAll`) → thêm 3 phần tử ra `6`, đúng như (a).
-  - Chuyện `addAll` gọi `add` chỉ là chi tiết cài đặt của `AbstractCollection`, không phải hợp đồng của `Set` → bản JDK khác đổi được.
+  - Chuyện `addAll` gọi `add` chỉ là implementation detail của `AbstractCollection`, không phải contract của `Set` → bản JDK khác đổi được.
 - Bloch (Item 19): lớp cho phép kế thừa phải ghi rõ self-use trong Javadoc (thẻ `@implSpec`, hiện thành "Implementation Requirements"), không thì khoá bằng `final`.
 - Java dễ dính hơn C#: mọi instance method mặc định virtual (C.2) → lớp cha nào không `final` cũng đầy chỗ cho lớp con chen vào.
   - C#: method mặc định không virtual → lời gọi nội bộ phần lớn không override được.
+
+### Lớp cha thêm method mới
+
+- Ví dụ 10/12: `UpperList extends TextList` override `add` để viết HOA; thư viện 1.2 thêm `addFirst` → `UpperList` chưa override → `addFirst("z")` lưu `z` thường (cùng bản 1.2 bỏ vòng lặp trong `addAll` → `[z, A, b, c]`).
+- ⭐ Lớp con kế thừa mọi method public của lớp cha, cả method chưa có lúc viết lớp con → invariant của lớp con bị lách, không cần `this`.
+- JDK thật (Bloch Item 18): `Hashtable` / `Vector` vào Collections Framework (Java 1.2) có thêm method mới → phải vá lỗ bảo mật.
+
+### Self-use chỉ tính overridable method
+
+- `this` đọc field, gọi method `private` / `static` / `final` → gọi thẳng code lớp cha, lớp con không chen vào được.
+- Bloch Item 19: class cho kế thừa thì chuyển thân method sang private helper, nội bộ gọi helper → hết self-use.
 
 ## 4. Composition
 
@@ -117,6 +128,7 @@ class Bag {
 
 - Tránh lỗi (a): `inner` là object **`Bag` thật**, riêng với `CountingBag` → `add(x)` trong `Bag.addAll` chạy với `this` = `inner` → ô vtable `add` của `Bag` → `Bag.add`, không quay về code đếm.
 - Tránh lỗi (b): việc đếm nằm trong code của mình, chạy **trước khi** chuyển lời gọi → `Bag` bên trong làm thế nào (1.0 hay 1.1) cũng không ảnh hưởng `addCount`.
+- Tránh lỗi method mới (mục 3): class bọc ngoài chỉ có những method mình viết → `Bag` thêm `addFirst` thì bên ngoài vẫn không gọi được qua `CountingBag`, tới khi mình tự viết method chuyển tiếp (lúc đó tự đếm / tự viết HOA).
 - ⭐ Cơ chế:
   - kế thừa: code lớp cha và lớp con chạy trên **cùng một object** → lời gọi virtual từ code cha rơi vào code con;
   - composition: **2 object riêng** → code của mình chỉ chạy khi chính mình gọi.
@@ -131,7 +143,7 @@ class Bag {
   - `InstrumentedSet<E> extends ForwardingSet<E>`: override `add` / `addAll` để đếm rồi gọi `super`.
 - Kế thừa `ForwardingSet` an toàn vì nó **không tự gọi** method của chính nó (không self-use): `addAll` chuyển thẳng sang `Set` bên trong, không gọi `this.add`.
 - `InstrumentedSet` nhận `Set` qua constructor → bọc được mọi `Set` (`new InstrumentedSet<>(new TreeSet<>())`) = wrapper class.
-- Class bọc ngoài cùng cài interface với object bên trong, thêm hành vi rồi chuyển lời gọi = mẫu **Decorator** (GoF).
+- Class bọc ngoài cùng cài interface với object bên trong, thêm behavior rồi chuyển lời gọi = mẫu **Decorator** (GoF).
   - JDK: `new BufferedInputStream(new FileInputStream("a.txt"))` (`FilterInputStream` bọc stream khác), `Collections.unmodifiableList(list)`.
 - Nguồn gốc:
   - GoF (1994): "Favor object composition over class inheritance";

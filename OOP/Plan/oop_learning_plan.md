@@ -2,7 +2,7 @@
 
 **Mục tiêu:** Củng cố OOP và các cơ chế runtime của Java (JVM HotSpot): dữ liệu nằm ở đâu, method nào được gọi và vì sao, object sinh ra và mất đi thế nào. Tập trung Java; C# chỉ nhắc một dòng khi khác ở điểm quan trọng.
 
-Từ 06/12 tới 09/12 học bằng C# (Ngày 1 của [[csharp_in_depth_7_day_practice_plan]]); 09/12 chuyển hẳn sang Java. Tick ✅ = đã học khái niệm (bằng C#); phần Java khác xem [[Khac_biet_CSharp_Java]]. Plan 7 ngày cho Java: chưa có.
+Từ 06/12 tới 09/12 học bằng C# (Ngày 1 của [[csharp_in_depth_7_day_practice_plan]]); 09/12 chuyển hẳn sang Java. Tick ✅ = đã học khái niệm (bằng C#). Plan 7 ngày cho Java: chưa có.
 
 ## Cách học
 
@@ -55,7 +55,7 @@ Trả lời đúng ngay từ câu đầu thì đi nhanh qua mục đó. Hết m�
 ## B. Equality & immutability
 - [x] **B.1 Identity và equality** — `==`, `equals`; cạm bẫy cache `Integer` và `==` trên `String`.
   - **B.1.1 Bytecode: `==`, `equals`, lớp cha `Object`** (đọc thêm) — `if_acmpeq`, `invokevirtual Object.equals`, `Object.<init>`.
-- [x] **B.2 Hợp đồng `equals`/`hashCode`** — ảnh hưởng tới `HashMap`, `HashSet`.
+- [x] **B.2 Contract `equals`/`hashCode`** — ảnh hưởng tới `HashMap`, `HashSet`.
 - [x] **B.3 `String`** — immutable; string pool, `intern()`; `==` và `equals`.
 - [x] **B.4 Immutability** — `final`, defensive copy, `List.copyOf` và `unmodifiableList`, object mutable làm key.
 - [x] **B.5 `record`** — `equals`/`hashCode`/`toString` có sẵn; immutable nông; không có `with`.
@@ -74,10 +74,10 @@ Trả lời đúng ngay từ câu đầu thì đi nhanh qua mục đó. Hết m�
   - [x] **D.1.1 Interface** — default method kế thừa xuống class, field chỉ là hằng, itable, `this`, class viết trùng tên.
   - [x] **D.1.2 Abstract class** — field, constructor, method kế thừa thành member; thêm method ở bản mới không vỡ lớp con.
 - [x] **D.2 Đa kế thừa** — vì sao Java chỉ cho kế thừa một class; diamond với default method, `X.super.m()`.
-- [ ] **D.3 Composition over inheritance** — fragile base class.
-- [ ] **D.4 Liskov Substitution Principle** — ví dụ `Square`/`Rectangle`.
-- [ ] **D.5 Coupling và cohesion** — "program to an interface, not an implementation".
-- [ ] **D.6 SOLID tổng quan** — đào sâu hơn ở các ngày sau.
+- [x] **D.3 Composition over inheritance** — fragile base class; lớp cha thêm method mới.
+- [x] **D.4 Liskov Substitution Principle** — ví dụ `Square`/`Rectangle`; contract và implementation; 3 cách sửa.
+- [x] **D.5 Coupling và cohesion** — "program to an interface, not an implementation"; DI; tách class theo lý do thay đổi.
+- [x] **D.6 SOLID tổng quan** — OCP, ISP; IoC / DI / DIP khác nhau; đào sâu hơn ở các ngày sau.
 
 ## E. Vòng đời object
 - [ ] **E.1 Garbage collector** — reachability, young/old generation, G1 và humongous object.
@@ -101,7 +101,8 @@ Mục học bằng C# (06–09/12) đã đổi sang cách nói Java; phần ch�
   - 09/12 làm bằng Java (ý 1, 7, 8) đã tách đúng → vẫn hỏi lại.
 - Tóm tắt nói **javac** dựng vtable (C.1, C.2) — đúng: JVM dựng trong `Klass` lúc nạp class, javac chỉ ghi tên method vào `.class`.
 - Đoán theo luật "đứng trước thì thắng" (D.2).
-- Đoán Java bằng phản xạ C# (09/12): `==` trên `String`, `KeyNotFoundException`, nối chuỗi với `null` ra rỗng.
+- Lẫn contract (cam kết với bên gọi) và implementation (cách làm bên trong) (D.4, 2 lần).
+- Đoán Java bằng phản xạ C# (09/12): `==` trên `String`, `KeyNotFoundException`, nối chuỗi với `null` ra rỗng; 10/12: tên interface `I…`, `IEnumerable`.
 
 ### Đầu khoá (06/12)
 - Cần kiểm tra lại trong lab: interface và abstract class; `Map.get` trả `null` rồi unbox (lúc đó hỏi bằng `Dictionary` và `??` của C#).
@@ -172,7 +173,38 @@ Mục học bằng C# (06–09/12) đã đổi sang cách nói Java; phần ch�
   - (a) đúng `6`; tả "`this` ở đây là `CountingBag`" (đúng: object `CountingBag`, `this` trong `Bag.addAll` khai báo `Bag`) → chưa thấy `this` là tham số ẩn kiểu lớp cha (giải thích bằng `addAll(Bag this, …)`) → hỏi lại.
   - (b) đoán `3` (đúng `0`, hình dung theo bản 1.0) → hỏi lại.
   - (c) không biết composition → hỏi lại.
-  - Chưa tự tóm tắt, chưa tick.
+- D.3 (10/12, Java): bảo tick, bỏ qua câu `UpperList` → hỏi lại.
+  - Tự tóm tắt đúng ý chính; thiếu: chỉ overridable method mới chen vào, bản 1.0 không đổi vẫn sai (`6`), method mới vỡ không cần `this` → hỏi lại.
+- D.4 (10/12, Java), câu `Square` / `Rectangle`:
+  - (a) đúng `16`, tách đúng kiểu khai báo / object thật ✅.
+  - (b) đúng chỗ (`extends`), chưa nói được vì sao (postcondition) → hỏi lại.
+  - (c) `IResizeable` có setter cho cả hai cài → vẫn `16`; tên `I…` là phản xạ C# → hỏi lại.
+  - ⭐ Lẫn contract / implementation 2 lần ("contract là bản chất hoạt động?"; `area()` lên interface vì "cùng dài × rộng") → hỏi lại.
+  - Câu immutable: (a) đúng `20`, `4` ✅; (b) đúng "không vi phạm", lý do chung chung (thiếu: không method nào đổi object → invariant của `Square` không bị phá).
+  - Chưa tự tóm tắt (Claude viết).
+- D.5 (10/12, Java), câu `Report` / `MySqlStore`:
+  - Gọi là "case DI / IoC": code đã có constructor injection, chỗ hỏng là kiểu khai báo concrete → lẫn DI với program to an interface → hỏi lại.
+  - (a) đúng ý (gắn chặt `MySqlStore`, test phải dùng store thật); chưa chỉ đúng chỗ: kiểu field, tham số constructor, biến `ArrayList`.
+  - (b) không biết: compile lại → lỗi kiểu; không compile lại → `NoSuchMethodError` (`.class` ghi cả kiểu trả về, lặp C.3) → hỏi lại.
+  - (c) đúng hướng; `IStore`, `IEnumerable<T>` là C# → hỏi lại.
+  - Hỏi "`ArrayList` khác gì `List`" → chưa tách interface / implementation trong Java (C# `List<T>` là class) → hỏi lại.
+- D.5 cohesion (10/12), câu `OrderService.checkout`:
+  - (a) đúng chỗ sửa từng yêu cầu; nói "nhóm 2, 3 dẫm chân" (đúng: cả 3 cùng sửa một method).
+  - (b) đúng; thiếu: `checkout` trả `void` → không lấy được tổng để kiểm.
+  - (c) tách đúng hướng, thiếu tách soạn email khỏi gửi mail; đoán "cohesion giảm, coupling tăng" (đúng: cohesion tăng; số phụ thuộc tăng nhưng lỏng qua interface) → hỏi lại.
+  - Tự tóm tắt (tick): đúng coupling (kiểu khai báo), cách giảm (interface + `new` ở chỗ tạo), cohesion (bên trong một class); thiếu: tiêu chí tách là lý do thay đổi (nói "high cohesion, low coupling" — đó là mục tiêu), sau khi tách phụ thuộc nhiều hơn nhưng lỏng → hỏi lại.
+- D.6 (10/12, Java), câu `fee` / `Device`:
+  - (a) đúng `800`, đúng chỗ sửa; không biết vấn đề 10 chỗ `switch` (OCP) → hỏi lại.
+  - (b) đúng exception, nhận ra `Device` đòi mọi máy làm đủ 3 việc; chưa nói cách sửa (ISP: tách interface) → hỏi lại.
+  - (c) không trả lời, Claude giải thích S / O / L / I / D → hỏi lại.
+  - Hỏi vì sao D là DIP (Claude lỡ nói "D ở phần DI") → đã chữa; không tự tóm tắt, bảo tick.
+
+### E. Vòng đời object
+- E.1 (10/12, Java), câu vòng `A ↔ B` / `cache`:
+  - (a) đoán đúng "thu được" nhưng không nói vì sao (reachability từ GC roots, không đếm reference) → hỏi lại.
+  - (b) đúng: `cache` static còn giữ `C` ✅.
+  - (c) không biết GC roots → hỏi lại.
+- E.2 (10/12, Java), câu `BufferedWriter` không `close`: không trả lời, bảo giải thích → hỏi lại cả câu.
 
 ### Đi từng ý `Khac_biet_CSharp_Java` (09/12, Java)
 - Ý 1 đúng: `Animal a = new Dog()` → `Gâu`, tách được kiểu khai báo / object thật.
@@ -187,7 +219,7 @@ Mục học bằng C# (06–09/12) đã đổi sang cách nói Java; phần ch�
 - Chưa đi: ý 9 (runtime bên trong, đọc hiểu), ý 10 (bảng cú pháp, tra).
 
 ## Lab hoãn
-- Khối B, C (hoãn từ lúc học bằng C#): làm lại bằng Java khi có plan 7 ngày Java.
+- Khối B, C, D: làm bằng Java khi có plan 7 ngày Java (B, C hoãn từ lúc học bằng C#; D hoãn 10/12).
 
 ## API gom
 - (API Java người học chưa biết, gom ở đây trong lúc học.)

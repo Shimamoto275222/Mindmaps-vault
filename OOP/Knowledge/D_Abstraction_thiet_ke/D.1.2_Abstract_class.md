@@ -37,7 +37,7 @@ class Circle extends Shape {
 | --- | --- |
 | 1. Đổi `IShape` thành `abstract class Shape`: `c.describe()` qua biến `Circle`? | Chạy, in `Area = 12.56`: `describe` được kế thừa thành member của `Circle` (giống default method ở D.1.1)<br>Khác: thêm field, constructor vào `Shape` được |
 | 2. `Exporter` ([[D.1_Interface_va_abstract_class]] mục 1) bản 2.0 thêm `protected abstract boolean validate(String data);`? | Build lại → lỗi compile ở mọi lớp con chưa override (`error: … is not abstract and does not override abstract method validate(String) in Exporter`)<br>Không build lại → `AbstractMethodError` lúc gọi `validate`<br>Không vỡ: `protected boolean validate(String data) { return true; }` (mục 3) |
-| 3. Cần chung dữ liệu + hành vi, sao không dùng lớp cha concrete? | Concrete phải có thân giả cho phần chưa có nghĩa → lỗi dời sang lúc chạy (mục 4)<br>Abstract: `new Shape()` → `error: Shape is abstract; cannot be instantiated`<br>Quên override → `error: Circle is not abstract and does not override abstract method area() in Shape` |
+| 3. Cần chung dữ liệu + behavior, sao không dùng lớp cha concrete? | Concrete phải có thân giả cho phần chưa có nghĩa → lỗi dời sang lúc chạy (mục 4)<br>Abstract: `new Shape()` → `error: Shape is abstract; cannot be instantiated`<br>Quên override → `error: Circle is not abstract and does not override abstract method area() in Shape` |
 
 ## 2. Nằm trong chuỗi kế thừa
 
@@ -71,7 +71,7 @@ class Circle extends Shape {
 
 ## 4. Vì sao lớp cha nên abstract, không concrete
 
-- Dữ liệu + hành vi chung đặt ở lớp cha concrete hay abstract đều dùng chung được như nhau.
+- Dữ liệu + behavior chung đặt ở lớp cha concrete hay abstract đều dùng chung được như nhau.
 - Khác ở 2 điểm: có cho `new` chính lớp cha không, có ép lớp con viết phần riêng không.
 - Quy tắc: Scott Meyers, *More Effective C++* Item 33 — "Make non-leaf classes abstract": lớp còn có lớp con thì nên abstract.
 - Khung cố định ở lớp cha + các bước riêng để lớp con điền (`run()` gọi `load` / `write`) = mẫu **Template Method** (GoF).
@@ -98,7 +98,7 @@ class Exporter {                                         // concrete: phần ch�
   - `new Exporter(...)` vô nghĩa: abstract → `error: Exporter is abstract; cannot be instantiated`; concrete → compile được, chạy mới ném `UnsupportedOperationException`.
   - Lớp con quên override `load`: abstract → lỗi compile "is not abstract and does not override abstract method"; concrete → im lặng chạy thân giả.
   - Cùng tinh thần fail fast ở C.6: lỗi lúc compile tốt hơn lỗi lúc chạy.
-- Lớp cha concrete hợp lý khi **tự nó có nghĩa**, có hành vi mặc định dùng được:
+- Lớp cha concrete hợp lý khi **tự nó có nghĩa**, có behavior mặc định dùng được:
   - `Exception` concrete: `new Exception("lỗi")` có nghĩa, lớp con chỉ thêm chi tiết;
   - `InputStream` abstract (`read()` abstract): "đọc từ một stream chung chung" vô nghĩa, phải là `FileInputStream` / `ByteArrayInputStream`.
 - Abstract dù không có method `abstract` nào: `java.awt.event.MouseAdapter` toàn method rỗng, `abstract` chỉ để chặn `new MouseAdapter()` vô nghĩa — lớp con override method mình cần.

@@ -1,6 +1,6 @@
 # C.3 Overloading và overriding
 
-Liên quan: [[oop_learning_plan]] · Trước: [[C.2_Virtual_mac_dinh_final_abstract]] · Sau: [[C.4_Thu_tu_khoi_tao]] · Nền: [[C.1_Static_dispatch_va_dynamic_dispatch#3. Klass và vtable]] · So với C#: [[Khac_biet_CSharp_Java]]
+Liên quan: [[oop_learning_plan]] · Trước: [[C.2_Virtual_mac_dinh_final_abstract]] · Sau: [[C.4_Thu_tu_khoi_tao]] · Nền: [[C.1_Static_dispatch_va_dynamic_dispatch#3. Klass và vtable]]
 
 > - **Overload** (cùng tên, khác kiểu tham số) là **các method khác nhau** (descriptor khác nhau): mỗi method virtual có **ô vtable riêng**.
 > - Chọn overload = chọn method → **lúc compile**, theo **kiểu khai báo** của receiver và của đối số; javac ghi tên + descriptor vào `.class` **bên gọi**.
@@ -99,8 +99,7 @@ class SeniorKeeper extends Keeper {
 | 3. (2) chạy code của class nào? | `SeniorKeeper` không override `feed(Dog)` → ô chép từ cha → `Keeper.feed(Dog)` |
 | 4. (3): sao vào `SeniorKeeper.feed(Animal)`? | `feed(Animal)` cụ thể hơn `feed(Object)` → chọn `feed(Animal)`; object thật `SeniorKeeper` → bản override |
 | 5. Qua `k` và qua `s` có khi nào khác nhau? | Chỉ khi tập overload nhìn thấy khác nhau: qua `k` (kiểu `Keeper`) không thấy `feed(Object)`.<br>`s.feed("meat")` được, `k.feed("meat")` → `error: no suitable method found for feed(String)` |
-| 6. C# ra gì? | C#: (2), (3) đều ra `SeniorKeeper.Feed(object)` — luật "method khai báo mới ở lớp con xét trước, bỏ hết overload của lớp cha" |
-| 7. Không có luật đó, Java đánh đổi gì? | Lớp cha (thư viện) lên bản mới thêm overload sát hơn → build lại là lời gọi trong lớp con / bên gọi **âm thầm đổi** sang method mới (mục 6) |
+| 6. Java xét mọi overload, kể cả kế thừa (C#: chỉ xét method khai báo ở lớp con trước): đánh đổi gì? | Lớp cha (thư viện) lên bản mới thêm overload sát hơn → build lại là lời gọi trong lớp con / bên gọi **âm thầm đổi** sang method mới (mục 6) |
 
 ## 4. Quy tắc chọn overload
 
@@ -185,7 +184,7 @@ new Keeper().feed(new Dog());
 | Bỏ / đổi chữ ký method cũ (kể cả chỉ đổi kiểu trả về) | `NoSuchMethodError` lúc chạy | Lỗi compile, hoặc chuyển sang overload khác |
 
 - Thêm overload là **binary compatible**: app cũ không build lại vẫn chạy.
-- Nhưng build lại thì hành vi có thể đổi mà không có lỗi / cảnh báo nào → cẩn thận khi thêm overload vào thư viện dùng chung.
+- Nhưng build lại thì behavior có thể đổi mà không có lỗi / cảnh báo nào → cẩn thận khi thêm overload vào thư viện dùng chung.
 - Descriptor có cả **kiểu trả về** → đổi kiểu trả về cũng là "bỏ method cũ".
   - Ví dụ thật: JDK 9 thêm `ByteBuffer.flip()` trả `ByteBuffer` (JDK 8 chỉ có `Buffer.flip()` trả `Buffer`).
   - Code build bằng JDK 9+ với `-source 8 -target 8` ghi `ByteBuffer.flip:()Ljava/nio/ByteBuffer;` → chạy trên JDK 8 → `NoSuchMethodError`.

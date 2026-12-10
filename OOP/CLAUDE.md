@@ -1,15 +1,23 @@
 # OOP — học chuyên sâu theo hỏi–đáp
 
 Học OOP bằng **Java** (chốt 09/12: chuyển hẳn từ C#; bản C# lưu ở `D:\Doc\Temp\2026-12-09\OOP_CSharp_backup\`).
-Danh sách mục và tiến độ (checkbox): `Plan/oop_learning_plan.md`. Khác biệt C# → Java: `Knowledge/Khac_biet_CSharp_Java.md`.
+Danh sách mục và tiến độ (checkbox): `Plan/oop_learning_plan.md`.
 
 ## Người học
 
 - Đã khá chắc OOP, muốn đi sâu vào cơ chế runtime. Không giảng lại phần cơ bản.
-- Học bằng C# 06–09/12 (khối 0 → D.3) rồi chuyển hẳn sang Java; khái niệm đã học vẫn dùng, chỗ Java khác xem `Knowledge/Khac_biet_CSharp_Java.md`.
+- Học bằng C# 06–09/12 (khối 0 → D.3) rồi chuyển hẳn sang Java; khái niệm đã học vẫn dùng.
 - Đã chắc: static và instance, class là reference type, truyền tham số (sửa object / gán lại reference), thứ tự bắt `catch`.
 - Lỗi lặp lại nhiều nhất: lẫn **kiểu khai báo** và **object thật**, nhất là `this` (tham số ẩn, khai báo kiểu của class chứa method).
 - Giải thích bằng lời, tối đa 1 đoạn code nhỏ, ít bảng (chốt 08/12: nhiều code / bảng quá thì không theo được).
+- Thuật ngữ kỹ thuật / thiết kế giữ **tiếng Anh**, giải thích bằng tiếng Việt (chốt 10/12: "lời hứa", "hành vi", "code dùng" khó hiểu):
+  contract, behavior, precondition, postcondition, invariant, client code, implementation detail, self-use, subtype / supertype, is-a…
+  - Từ tiếng Việt đã quen trong note giữ nguyên: lớp cha / lớp con, kiểu khai báo / object thật.
+- Độ chính xác (chốt 10/12, sau lỗi "D của SOLID ở phần DI" — đúng là DIP):
+  - câu nối / câu tóm tắt trong chat phải đúng thuật ngữ như phần giải thích chính, không viết tắt gộp khái niệm;
+  - code, output, câu báo lỗi → chạy JDK trước khi nói;
+  - tên gọi, nguồn gốc, năm nói theo trí nhớ → ghi "(chưa kiểm)" trong chat, kiểm bằng nguồn trước khi ghi vào note.
+- Hỏi concept lúc học (chốt 10/12): trả lời **nguyên lý chung**, ví dụ Java; KHÔNG soi codebase BE (DAS) — khung 5 phần của rule hỏi concept bỏ phần "ở codebase", trừ khi tôi hỏi về codebase.
 - Nhật ký từng câu (đúng / sai, chỗ cần hỏi lại ở bài kiểm tra cuối ngày) ghi ở mục **Nhật ký học** cuối `Plan/oop_learning_plan.md`, không ghi vào file này.
 
 ## Vòng hỏi–đáp (thay cho mục "Cách học" trong plan)
@@ -39,7 +47,9 @@ Câu hỏi "sửa thế nào" (chốt 07/12): Ngày 1 hỏi **cơ chế**, khôn
 - **Mỗi mục một file**, mỗi khối một thư mục: `0_Nen_mong_OOP/0.1_Class_va_object.md`, `A_Type_system_bo_nho/A.1_….md`…
   Tên không dấu, nối bằng `_`. Đầu file: `# <mã mục> <tên>` rồi dòng `Liên quan: [[oop_learning_plan]] · Trước: [[…]] · Sau: [[…]]`.
 - Mỗi mục mở đầu bằng **đoạn code ví dụ** đã hỏi + bảng **Câu hỏi → Đáp** ngắn, rồi mới tới phần giải thích (để đọc lại có context).
+  - Bảng đặt **ngay dưới code nó hỏi** (chốt 10/12): ví dụ thứ hai ở mục sau → bảng riêng ngay dưới code đó, không dồn lên bảng đầu note.
 - Chỉ ghi ý chính: định nghĩa ngắn, cơ chế, cạm bẫy. Không chép lại hội thoại.
+  - Cô đọng (nhắc 10/12): code chỉ giữ đoạn đã hỏi, phần giải thích trong chat không chép hết vào note; nhật ký mỗi câu 1 dòng.
 - **Mỗi ý một dòng** (chốt 08/12): không viết liền nhiều ý trong một đoạn / một bullet, không ngắt dòng cứng giữa câu.
   Ý phụ → bullet con; đoạn tóm tắt `>` đầu note viết dạng bullet; ô bảng có nhiều ý → tách bằng `<br>`.
 - **Đầu mục `##` đánh số** `## 1. …`, `## 2. …` theo thứ tự trong file (chốt 08/12); `###` không đánh số.
@@ -59,8 +69,8 @@ Câu hỏi "sửa thế nào" (chốt 07/12): Ngày 1 hỏi **cơ chế**, khôn
   thêm dòng con thụt vào dưới mục đó trong plan.
 - **Bytecode không để trong note chính** (chốt 07/12 cho IL, giữ cho Java): note chính chỉ giải thích bằng lời + 1 dòng link.
   Tên lệnh (`invokevirtual` / `invokespecial`, `if_acmpeq`, `checkcast`…), cờ class file (`ACC_…`), "javac ghi gì vào `.class`"
-  đều để ở file bytecode. Note chính chỉ nói **hành vi / cơ chế** bằng lời (vd "gọi method trên biến null → NullPointerException")
-  + link sang file bytecode. File bytecode: `<mã mục>.<n>_Bytecode_…` trong thư mục riêng `Knowledge/Bytecode/` (cùng cấp các thư
+  đều để ở file bytecode. Note chính chỉ nói **behavior / cơ chế** bằng lời (vd "gọi method trên biến null → NullPointerException")
+  + link sang file bytecode. File bytecode: `<mã mục>.<n>_Bytecode_…` trong thư mục riêng `Knowledge/Z_Bytecode/` (tiền tố `Z_` để đứng cuối danh sách thư mục) (cùng cấp các thư
   mục khối), đọc bằng `javap -c -p`, mỗi lệnh một dòng trong bảng `Lệnh | Stack sau lệnh | Ghi chú` (giá trị cụ thể, đỉnh stack
   bên phải). Quy ước đọc bytecode: [[0.0.1_Doc_bytecode_may_stack]]. Plan: dòng con không checkbox, ghi "(đọc thêm)".
 

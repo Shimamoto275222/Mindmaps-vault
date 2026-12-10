@@ -95,7 +95,7 @@ vtable Object               vtable Animal                     vtable Dog
 ```
 
 - ⭐ vtable do **JVM dựng lúc nạp / link class** — không phải javac.
-  - javac chỉ ghi tên, descriptor, cờ (`ACC_STATIC`, `ACC_PRIVATE`, `ACC_FINAL`…) vào `.class`.
+  - javac chỉ ghi tên, descriptor, cờ (static, private, final…) vào `.class`.
 - `Klass` (InstanceKlass) là **của class**, nằm trong **Metaspace**; mỗi object chỉ có klass pointer trong header trỏ tới nó.
 - vtable nằm **ngay trong** `InstanceKlass` (gắn ở cuối), mỗi ô chứa một `Method*`.
 - `introduce` cũng có ô: mọi instance method không `static` / `private` / `final` đều virtual, kể cả method không ai override.
@@ -159,5 +159,5 @@ class Cat extends Animal {
 ```
 
 - `@Override` không bắt buộc, chỉ để javac kiểm tra: viết sai tên / tham số mà có `@Override` → `error: method does not override or implement a method from a supertype` (C.2).
-- ⭐ Java: **lớp con** override được mọi method cha không khóa → cha muốn giữ hành vi phải tự ghi `final` (C.2).
+- ⭐ Java: **lớp con** override được mọi method cha không khóa → cha muốn giữ behavior phải tự ghi `final` (C.2).
 - C#: lớp cha phải mở bằng `virtual` thì lớp con mới override được.

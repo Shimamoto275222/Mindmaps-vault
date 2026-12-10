@@ -1,6 +1,6 @@
 # B.1 Identity và equality
 
-Liên quan: [[oop_learning_plan]] · Trước: [[A.6_Object_mutable_va_aliasing]] · Sau: [[B.2_Hop_dong_equals_hashCode]] · Nền: [[A.4_Boxing_unboxing]] (cache `Integer`) · Bytecode: [[B.1.1_Bytecode_equality_va_Object]]
+Liên quan: [[oop_learning_plan]] · Trước: [[A.6_Object_mutable_va_aliasing]] · Sau: [[B.2_Contract_equals_hashCode]] · Nền: [[A.4_Boxing_unboxing]] (cache `Integer`) · Bytecode: [[B.1.1_Bytecode_equality_va_Object]]
 
 > - **Identity** = cùng một object (cùng địa chỉ).
 > - **Equality** = hai object được coi là bằng nhau theo nghĩa nghiệp vụ.

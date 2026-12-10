@@ -1,11 +1,11 @@
 # D.1 Interface và abstract class
 
-Liên quan: [[oop_learning_plan]] · Trước: [[C.6_Ep_kieu]] · Sau: [[D.2_Da_ke_thua]] · Chi tiết: [[D.1.1_Interface]], [[D.1.2_Abstract_class]] · Sơ đồ: [[D.1_Interface_mindmap]]
+Liên quan: [[oop_learning_plan]] · Trước: [[C.6_Ep_kieu]] · Sau: [[D.2_Da_ke_thua]] · Chi tiết: [[D.1.1_Interface]], [[D.1.2_Abstract_class]] · Sơ đồ: [[D.1_Interface_mindmap.excalidraw|D.1_Interface_mindmap]]
 
-> - Interface: **hợp đồng hành vi**, không có dữ liệu trong object; một class `implements` được nhiều → [[D.1.1_Interface]].
+> - Interface: **contract** (danh sách method), không có dữ liệu trong object; một class `implements` được nhiều → [[D.1.1_Interface]].
 > - Abstract class: **dữ liệu + code chung** trong chuỗi kế thừa; một class chỉ `extends` được một → [[D.1.2_Abstract_class]].
 > - Chọn abstract class khi nhóm class cùng họ dùng chung **dữ liệu + code** (khung như `run()`), chỉ khác phần logic riêng.
-> - Chọn interface khi chỉ cần **hợp đồng hành vi** (danh sách method), class khác họ / đã có lớp cha cũng cài được.
+> - Chọn interface khi chỉ cần **contract** (danh sách method), class khác họ / đã có lớp cha cũng cài được.
 > - Class đã có lớp cha mà vẫn cần code chung → **interface + abstract class cài sẵn interface đó** (skeletal implementation, Bloch).
 > - Khung không cần dữ liệu (như `run()`) → để thành default method trong interface.
 > - Thêm method ở bản mới mà không vỡ code cũ: abstract class dùng method có thân, interface dùng **default method** (Java 8).
@@ -44,10 +44,10 @@ abstract class Exporter {
 
 - Chọn **abstract class** khi nhóm class cùng họ dùng chung **dữ liệu + code** (khung như `run()`), chỉ khác phần logic riêng.
   - Cần khoá khung (`final`) hoặc giấu bước riêng (`protected`) → chỉ abstract class làm được.
-- Chọn **interface** khi chỉ cần **hợp đồng hành vi** (danh sách method, không dữ liệu).
+- Chọn **interface** khi chỉ cần **contract** (danh sách method, không dữ liệu).
   - Class khác họ, class đã có lớp cha, class cần đóng nhiều vai trò → chỉ interface cài được.
   - Code chung không cần dữ liệu → default method trong interface.
-- Cần cả hai → interface làm hợp đồng + abstract class cài sẵn interface (mục 3).
+- Cần cả hai → interface làm contract + abstract class cài sẵn interface (mục 3).
 - Bloch, *Effective Java* Item 20: "Prefer interfaces to abstract classes" — kiểu công khai nên là interface, abstract class chỉ để cài sẵn.
 
 ## 3. Class đã có lớp cha: kết hợp interface + abstract class
@@ -59,7 +59,7 @@ abstract class Exporter {
   - constructor → không có, mỗi class tự khởi tạo;
   - `run()` có thân → default method; `inv.run()` qua biến `Invoice` chạy được ([[D.1.1_Interface]] mục 2);
   - `load` / `write` đang `protected` → thành `public` (method của interface ngầm `public`, class cài để thấp hơn → lỗi compile).
-- ⭐ Cách thường dùng: **skeletal implementation** (Bloch, Item 20) — interface làm hợp đồng + abstract class `AbstractX` cài sẵn interface, chứa dữ liệu + code chung.
+- ⭐ Cách thường dùng: **skeletal implementation** (Bloch, Item 20) — interface làm contract + abstract class `AbstractX` cài sẵn interface, chứa dữ liệu + code chung.
   - JDK: `List` + `AbstractList`, `Collection` + `AbstractCollection`, `Map` + `AbstractMap`.
 
 ```java
@@ -76,7 +76,7 @@ class Lab {
     }
 }
 
-interface Exporter {                                   // hợp đồng chung: bên dùng chỉ biết cái này
+interface Exporter {                                   // contract chung: bên dùng chỉ biết cái này
     String fileName();
     String load();
     void write(String data);

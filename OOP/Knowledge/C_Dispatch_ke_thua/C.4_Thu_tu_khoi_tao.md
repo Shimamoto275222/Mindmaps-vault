@@ -90,7 +90,7 @@ static <clinit>() { TAG = L.log("Derived: static field"); L.log("Derived: static
 
 - Field initializer chạy mỗi lần `new` → `List<Item> items = new ArrayList<>();` cho mỗi object một list riêng.
 - Chạy sau `super()` → object cha đã khởi tạo xong → field initializer dùng được `this`, field khai báo phía trên, method.
-  - `String b = a + "x";` (`a` là field khai báo phía trên) → hợp lệ (C#: lỗi CS0236).
+  - `String b = a + "x";` (`a` là field khai báo phía trên) → hợp lệ (C#: lỗi compile).
   - Dùng tên trần của field khai báo **phía dưới** → `error: illegal forward reference`.
 - Thân constructor ghi đè giá trị của field initializer, nhưng field initializer vẫn chạy.
   - ⚠️ `items = new ArrayList<>();` + thân gán `items = new ArrayList<>(1000);` → mỗi `new` tạo 2 list, list đầu thành rác.
