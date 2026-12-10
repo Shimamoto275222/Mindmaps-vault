@@ -13,7 +13,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[A.5_Boxing_va_generics]] · Sau
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var h = new Holder();
         h.field.x = 1;                                         // (1)
         h.getProp().x = 1;                                     // (2)
@@ -49,7 +49,7 @@ class Holder {
 // Vòng 2: object đi qua interface và tham số
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var c = new Counter();
         Counting i = c;                                        // (6)
         i.increment();
@@ -62,7 +62,7 @@ class Lab {
         System.out.println(c.value() + " " + j.value());       // (E)
     }
 
-    void bump(Counting x) { x.increment(); }
+    static void bump(Counting x) { x.increment(); }
 }
 
 interface Counting {
@@ -80,7 +80,7 @@ class Counter implements Counting {
 // Vòng 3: field final (Counting, Counter như vòng 2)
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var h = new Holder();
         h.bump();
         h.bump();
@@ -215,7 +215,7 @@ x [●]──┘  (tham số của bump, chỉ sống trong lúc bump chạy)
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var p = new Point(1, 1);
         var h = new Holder(p);
         p.x = 99;                              // sửa object của người gọi
@@ -249,7 +249,7 @@ class Point {
 ## 5. Câu 5: object immutable và `record`
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var p = new Point(0, 0);
         var q = p.withX(5);                    // p không đổi, q là object MỚI
         System.out.println(p + " " + q);       // Point[x=0, y=0] Point[x=5, y=0]

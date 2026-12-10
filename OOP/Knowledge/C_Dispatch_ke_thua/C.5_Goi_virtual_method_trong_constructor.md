@@ -6,13 +6,13 @@ Liên quan: [[oop_learning_plan]] · Trước: [[C.4_Thu_tu_khoi_tao]] · Sau: [
 > - Constructor `Base` gọi method bị override → chạy bản của `Derived` khi `Derived` **chưa khởi tạo gì**.
 > - Mọi field của `Derived` còn 0 / `null` / `false` — **kể cả field có initializer** (`String prefix = "Hello"` còn `null`), vì field initializer chạy sau `super()` (C.4).
 > - Quy tắc: **không gọi method override được trong constructor**, kể cả gọi gián tiếp; chỉ gọi method `private` / `final` / `static`.
-> - Lớp con cần tùy biến lúc khởi tạo → tham số constructor, factory method, hoặc (JDK 25) gán field trước `super()`.
+> - Lớp con cần tùy biến lúc khởi tạo → tham số constructor, factory method, hoặc (JDK 25 — Java 21 chưa có) gán field trước `super()`.
 
 ## 1. Ví dụ
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var d = new Derived("an");
     }
 }
@@ -72,7 +72,7 @@ Derived ctor
 - Không gọi method override được trong constructor; gọi qua method `final` mà method đó lại gọi method override được → vẫn dính.
 - Gọi an toàn: method `private`, `final`, `static`, mọi method của `final class` (C.2).
 - Lớp con cần tùy biến lúc khởi tạo → truyền qua tham số constructor (`super(x)`), lớp cha tự lưu.
-- JDK 25 (flexible constructor bodies): gán field **trước** `super()`:
+- JDK 25 (flexible constructor bodies): gán field **trước** `super()` — Java 21 báo `error: call to super must be first statement in constructor`:
 
 ```java
 Derived(String name) {

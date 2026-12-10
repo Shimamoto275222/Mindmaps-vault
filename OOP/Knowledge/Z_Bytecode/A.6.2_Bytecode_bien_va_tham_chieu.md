@@ -13,7 +13,7 @@ Liên quan: [[oop_learning_plan]] · Tách từ: [[A.6_Object_mutable_va_aliasin
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var h = new Holder();
         h.field.x = 1;              // (1)
         h.getProp().x = 1;          // (2)
@@ -41,7 +41,7 @@ class Holder {
 }
 ```
 
-- Local: 0 = `this` (`main` là instance method), 1 = `h`, 2 = `list`, 3 = `p`, 4 = `arr`, 5 = `q`.
+- Local: 0 = `args` (`main` là `static`), 1 = `h`, 2 = `list`, 3 = `p`, 4 = `arr`, 5 = `q`.
 - Tên class rút gọn (`Point`, `Holder`); bỏ qua các lệnh tạo object (`new Point(0, 0)`).
 - `pt` trong bảng = reference tới object `Point` đang xét.
 

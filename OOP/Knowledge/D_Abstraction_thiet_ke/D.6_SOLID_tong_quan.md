@@ -12,7 +12,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[D.5_Coupling_va_cohesion]] · S
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         System.out.println(fee("VIP", 1000));        // (a)
         Device d = new BasicPrinter();
         d.print("report.pdf");

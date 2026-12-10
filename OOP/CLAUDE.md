@@ -1,6 +1,6 @@
 # OOP — học chuyên sâu theo hỏi–đáp
 
-Học OOP bằng **Java** (chốt 09/12: chuyển hẳn từ C#; bản C# lưu ở `D:\Doc\Temp\2026-12-09\OOP_CSharp_backup\`).
+Học OOP bằng **Java 21** (chốt 09/12: chuyển hẳn từ C#; bản C# lưu ở `D:\Doc\Temp\2026-12-09\OOP_CSharp_backup\`; 10/12: JDK 25 → Java 21).
 Danh sách mục và tiến độ (checkbox): `Plan/oop_learning_plan.md`.
 
 ## Người học
@@ -28,7 +28,8 @@ Danh sách mục và tiến độ (checkbox): `Plan/oop_learning_plan.md`.
 3. Claude chữa, giải thích, rồi **DỪNG** chờ tôi hỏi thêm. KHÔNG ra câu tiếp trong cùng tin nhắn.
 4. Tôi OK đi tiếp → Claude **ghi kiến thức vừa học vào file note trước**, sau đó mới ra câu tiếp.
 5. Hết mục: tôi tự tóm tắt 2–3 câu → tick ✅ trong plan. Hết khối: làm lab tương ứng.
-   Plan 7 ngày Java chưa có → lab và API chưa biết ghi vào mục **Lab hoãn** / **API gom** cuối `Plan/oop_learning_plan.md`.
+   Lab và API chưa biết ghi vào mục **Lab hoãn** / **API gom** cuối `Plan/oop_learning_plan.md` → làm ở Ngày 4 của
+   `Java/Plan/core_java_practice_plan.md`.
 
 Chế độ tutor: gợi ý trước, lời giải sau. Không làm lab hộ trừ khi tôi bảo.
 
@@ -54,13 +55,15 @@ Câu hỏi "sửa thế nào" (chốt 07/12): Ngày 1 hỏi **cơ chế**, khôn
   Ý phụ → bullet con; đoạn tóm tắt `>` đầu note viết dạng bullet; ô bảng có nhiều ý → tách bằng `<br>`.
 - **Đầu mục `##` đánh số** `## 1. …`, `## 2. …` theo thứ tự trong file (chốt 08/12); `###` không đánh số.
   Link tới mục `##` ghi cả số (`[[0.1_Class_va_object#11. Bản đồ vùng nhớ]]`) → thêm / bớt mục `##` thì đánh lại số và sửa link trỏ tới.
-- Code Java (chốt 09/12), cả trong câu hỏi lẫn note: `class Lab { void main() { … } }` ở trên (JDK 25: `main` không cần
-  `static`, không cần `String[] args`), các `class` / `interface` / `record` khác khai báo **top-level** ở dưới, `import` ở đầu
-  khi cần, in bằng `System.out.println` → lưu `Lab.java`, chạy `java Lab.java`. Trừ code "compiler sinh ra (ý tưởng)".
-  - KHÔNG dùng file nguồn gọn (`void main()` trần ở cấp cao nhất): class viết dưới đó thành class lồng của class ẩn `Lab`
-    → `javap` ra `Lab$X`, javac báo `Lab.Cat cannot be converted to Lab.Dog`, static factory `new X()` lỗi (đã chạy thử
-    JDK 25.0.5, 09/12).
-  - Code trong note phải compile / chạy thử được bằng JDK trước khi ghi (JDK 25 zip ở scratchpad nếu máy chưa cài).
+- Code Java — **Java 21** (chốt 10/12, thay JDK 25 chốt 09/12), cả trong câu hỏi lẫn note:
+  `class Lab { public static void main(String[] args) { … } }` ở trên, các `class` / `interface` / `record` khác khai báo
+  **top-level** ở dưới, `import` ở đầu khi cần, in bằng `System.out.println` → lưu `Lab.java`, chạy `java Lab.java`.
+  Trừ code "compiler sinh ra (ý tưởng)".
+  - Method phụ trong `Lab` mà `main` gọi tới khai báo `static` (`main` không có `this`); slot 0 của `main` là `args`.
+  - KHÔNG dùng tính năng sau Java 21 (đã chạy thử JDK 21.0.13, 10/12): `main` không `static` / file nguồn gọn
+    (preview ở 21 → `error: can't find main(String[]) method in class: Lab`), biến `_` (preview ở 21), stream gatherers,
+    `import module`, lệnh trước `super()` (đều có từ sau 21). Nhắc tới để so sánh thì ghi rõ "JDK 2x, Java 21 chưa có".
+  - Code trong note phải compile / chạy thử được bằng **JDK 21** trước khi ghi (zip Temurin 21 ở scratchpad nếu máy chưa cài).
 - Lỗi compile ghi **đúng câu báo của javac** (tiếng Anh, vd `error: incompatible types: possible lossy conversion from long to int`);
   javac không có mã lỗi kiểu `CS…`. Lỗi lúc chạy ghi tên exception (`ClassCastException`, `NullPointerException`…).
 - Runtime nói theo **HotSpot** (JVM của OpenJDK): object header (mark word + klass pointer), `Klass` trong Metaspace (vtable,

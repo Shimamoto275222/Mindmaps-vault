@@ -25,7 +25,7 @@ code máy CPU chạy ^nJusO3PG
 Bộ nhớ Java: biến (stack) → object (heap) → Klass, Method (Metaspace) → code · 0.1, A.1–A.2, C.1 ^STgt4Wsh
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         int n = 5;                    // (1)
         Point p = new Point(1, 2);    // (2)
         Point q = p;                  // (3)
@@ -66,7 +66,7 @@ chỉ có trong lúc (6) chạy ^WedgGepM
 
 frame main ^EojNp2Kw
 
-0  this ● → object Lab (không vẽ) ^BeKm0hNK
+0  args ● → mảng String[] (không vẽ) ^BeKm0hNK
 
 1  n = 5   ◄ (1) ^aizliPnT
 
@@ -170,7 +170,7 @@ lúc đầu ^Fub5y3bG
 sau JIT ^UUPhpDoB
 
 Nền xanh: tiêu đề frame / object / Klass · trắng: ô trong đó · vàng: lời gọi · xám: code
-● = reference (địa chỉ object) · ◄ (n): ô dính tới dòng (n) trong code · offset theo JDK 25 mặc định (compressed class pointers) · số ô vtable để minh hoạ ^EQCwtBWg
+● = reference (địa chỉ object) · ◄ (n): ô dính tới dòng (n) trong code · offset theo JDK 21 mặc định (compressed class pointers) · số ô vtable để minh hoạ ^EQCwtBWg
 
 %%
 ## Drawing
@@ -621,9 +621,9 @@ Nền xanh: tiêu đề frame / object / Klass · trắng: ô trong đó · vàn
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "class Lab {\n    void main() {\n        int n = 5;                    // (1)\n        Point p = new Point(1, 2);    // (2)\n        Point q = p;                  // (3)\n        int[] arr = {7, 8};           // (4)\n        Point[] pts = new Point[2];   // (5)\n        p.move(3);                    // (6)\n        Point.count++;                // (7)\n        System.out.println(q.x + \" \" + Point.count);   // 4 1\n    }\n}\n\nclass Point {\n    static int count;\n    int x, y;\n    String name = \"P\";\n    Point(int x, int y) { this.x = x; this.y = y; }\n    void move(int dx) { x += dx; }\n}",
-			"rawText": "class Lab {\n    void main() {\n        int n = 5;                    // (1)\n        Point p = new Point(1, 2);    // (2)\n        Point q = p;                  // (3)\n        int[] arr = {7, 8};           // (4)\n        Point[] pts = new Point[2];   // (5)\n        p.move(3);                    // (6)\n        Point.count++;                // (7)\n        System.out.println(q.x + \" \" + Point.count);   // 4 1\n    }\n}\n\nclass Point {\n    static int count;\n    int x, y;\n    String name = \"P\";\n    Point(int x, int y) { this.x = x; this.y = y; }\n    void move(int dx) { x += dx; }\n}",
-			"originalText": "class Lab {\n    void main() {\n        int n = 5;                    // (1)\n        Point p = new Point(1, 2);    // (2)\n        Point q = p;                  // (3)\n        int[] arr = {7, 8};           // (4)\n        Point[] pts = new Point[2];   // (5)\n        p.move(3);                    // (6)\n        Point.count++;                // (7)\n        System.out.println(q.x + \" \" + Point.count);   // 4 1\n    }\n}\n\nclass Point {\n    static int count;\n    int x, y;\n    String name = \"P\";\n    Point(int x, int y) { this.x = x; this.y = y; }\n    void move(int dx) { x += dx; }\n}",
+			"text": "class Lab {\n    public static void main(String[] args) {\n        int n = 5;                    // (1)\n        Point p = new Point(1, 2);    // (2)\n        Point q = p;                  // (3)\n        int[] arr = {7, 8};           // (4)\n        Point[] pts = new Point[2];   // (5)\n        p.move(3);                    // (6)\n        Point.count++;                // (7)\n        System.out.println(q.x + \" \" + Point.count);   // 4 1\n    }\n}\n\nclass Point {\n    static int count;\n    int x, y;\n    String name = \"P\";\n    Point(int x, int y) { this.x = x; this.y = y; }\n    void move(int dx) { x += dx; }\n}",
+			"rawText": "class Lab {\n    public static void main(String[] args) {\n        int n = 5;                    // (1)\n        Point p = new Point(1, 2);    // (2)\n        Point q = p;                  // (3)\n        int[] arr = {7, 8};           // (4)\n        Point[] pts = new Point[2];   // (5)\n        p.move(3);                    // (6)\n        Point.count++;                // (7)\n        System.out.println(q.x + \" \" + Point.count);   // 4 1\n    }\n}\n\nclass Point {\n    static int count;\n    int x, y;\n    String name = \"P\";\n    Point(int x, int y) { this.x = x; this.y = y; }\n    void move(int dx) { x += dx; }\n}",
+			"originalText": "class Lab {\n    public static void main(String[] args) {\n        int n = 5;                    // (1)\n        Point p = new Point(1, 2);    // (2)\n        Point q = p;                  // (3)\n        int[] arr = {7, 8};           // (4)\n        Point[] pts = new Point[2];   // (5)\n        p.move(3);                    // (6)\n        Point.count++;                // (7)\n        System.out.println(q.x + \" \" + Point.count);   // 4 1\n    }\n}\n\nclass Point {\n    static int count;\n    int x, y;\n    String name = \"P\";\n    Point(int x, int y) { this.x = x; this.y = y; }\n    void move(int dx) { x += dx; }\n}",
 			"fontSize": 20,
 			"fontFamily": 5,
 			"textAlign": "left",
@@ -1196,7 +1196,7 @@ Nền xanh: tiêu đề frame / object / Klass · trắng: ô trong đó · vàn
 			"type": "text",
 			"x": 795,
 			"y": 421.0,
-			"width": 343.2,
+			"width": 374.4,
 			"height": 25.0,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -1220,9 +1220,9 @@ Nền xanh: tiêu đề frame / object / Klass · trắng: ô trong đó · vàn
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "0  this ● → object Lab (không vẽ)",
-			"rawText": "0  this ● → object Lab (không vẽ)",
-			"originalText": "0  this ● → object Lab (không vẽ)",
+			"text": "0  args ● → mảng String[] (không vẽ)",
+			"rawText": "0  args ● → mảng String[] (không vẽ)",
+			"originalText": "0  args ● → mảng String[] (không vẽ)",
 			"fontSize": 20,
 			"fontFamily": 5,
 			"textAlign": "left",
@@ -5898,9 +5898,9 @@ Nền xanh: tiêu đề frame / object / Klass · trắng: ô trong đó · vàn
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "Nền xanh: tiêu đề frame / object / Klass · trắng: ô trong đó · vàng: lời gọi · xám: code\n● = reference (địa chỉ object) · ◄ (n): ô dính tới dòng (n) trong code · offset theo JDK 25 mặc định (compressed class pointers) · số ô vtable để minh hoạ",
-			"rawText": "Nền xanh: tiêu đề frame / object / Klass · trắng: ô trong đó · vàng: lời gọi · xám: code\n● = reference (địa chỉ object) · ◄ (n): ô dính tới dòng (n) trong code · offset theo JDK 25 mặc định (compressed class pointers) · số ô vtable để minh hoạ",
-			"originalText": "Nền xanh: tiêu đề frame / object / Klass · trắng: ô trong đó · vàng: lời gọi · xám: code\n● = reference (địa chỉ object) · ◄ (n): ô dính tới dòng (n) trong code · offset theo JDK 25 mặc định (compressed class pointers) · số ô vtable để minh hoạ",
+			"text": "Nền xanh: tiêu đề frame / object / Klass · trắng: ô trong đó · vàng: lời gọi · xám: code\n● = reference (địa chỉ object) · ◄ (n): ô dính tới dòng (n) trong code · offset theo JDK 21 mặc định (compressed class pointers) · số ô vtable để minh hoạ",
+			"rawText": "Nền xanh: tiêu đề frame / object / Klass · trắng: ô trong đó · vàng: lời gọi · xám: code\n● = reference (địa chỉ object) · ◄ (n): ô dính tới dòng (n) trong code · offset theo JDK 21 mặc định (compressed class pointers) · số ô vtable để minh hoạ",
+			"originalText": "Nền xanh: tiêu đề frame / object / Klass · trắng: ô trong đó · vàng: lời gọi · xám: code\n● = reference (địa chỉ object) · ◄ (n): ô dính tới dòng (n) trong code · offset theo JDK 21 mặc định (compressed class pointers) · số ô vtable để minh hoạ",
 			"fontSize": 20,
 			"fontFamily": 5,
 			"textAlign": "left",

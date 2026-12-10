@@ -13,7 +13,7 @@ Liên quan: [[oop_learning_plan]] · Tách từ: [[A.5_Boxing_va_generics]] · N
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         bigger(5, 3);                       // (1)
         biggerObj(5, 3);                    // (2)
 
@@ -52,7 +52,7 @@ class Lab {
 | `pop` | `[]` | |
 
 - ⭐ (1) và (2) chỉ khác nhau ở **descriptor** — trong lệnh không có `<Integer>` nào (C#: IL ghi rõ `Bigger<int32>`).
-- `main` là instance method của `Lab`, nhưng `bigger` là `static` → `invokestatic`, không cần đẩy `this`.
+- `bigger` là `static` → `invokestatic`, không đẩy receiver nào trước tham số.
 
 ## 2. Bên trong `bigger`
 Erasure đổi kiểu thế nào:
@@ -92,7 +92,7 @@ Erasure đổi kiểu thế nào:
 - `biggerObj`: `a.compareTo(b)` cũng là `invokeinterface Comparable.compareTo:(Ljava/lang/Object;)I` — giống hệt `bigger`.
 
 ## 3. `checkcast` ở chỗ lấy ra
-`List<Integer> list = new ArrayList<>();` — local 0 = `this` (`main` là instance method), local 1 = `list`:
+`List<Integer> list = new ArrayList<>();` — local 0 = `args` (`main` là `static`), local 1 = `list`:
 
 | Lệnh | Stack sau lệnh | Ghi chú |
 | --- | --- | --- |

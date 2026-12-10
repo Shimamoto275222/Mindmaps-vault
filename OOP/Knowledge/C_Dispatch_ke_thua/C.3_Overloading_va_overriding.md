@@ -15,7 +15,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[C.2_Virtual_mac_dinh_final_abst
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         Animal a = new Dog();
         Dog d = new Dog();
         Keeper k = new SeniorKeeper();
@@ -65,7 +65,7 @@ class SeniorKeeper extends Keeper {
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         Dog d = new Dog();
         SeniorKeeper s = new SeniorKeeper();
         Keeper k = s;                  // k và s cùng trỏ một object

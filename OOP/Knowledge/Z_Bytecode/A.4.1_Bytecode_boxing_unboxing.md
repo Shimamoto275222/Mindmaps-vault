@@ -15,7 +15,7 @@ Liên quan: [[oop_learning_plan]] · Tách từ: [[A.4_Boxing_unboxing]] · Nề
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         int a = 500;
         Integer boxed = a;          // (1) box
         Object o = 42;              // (3) box
@@ -34,7 +34,7 @@ class Lab {
 ```
 
 Số (1)–(13) theo ví dụ ở [[A.4_Boxing_unboxing]].
-Slot biến cục bộ (`main` là instance method của `Lab`): 0 = `this`, 1 = `a`, 2 = `boxed`, 3 = `o`, 4 = `b`, 5–6 = `c` (`long` chiếm 2 slot), 7 = `list`, 8 = `first`, 9–10 = `d`, 11 = `missing`, 12 = `n`.
+Slot biến cục bộ (`main` là `static`): 0 = `args`, 1 = `a`, 2 = `boxed`, 3 = `o`, 4 = `b`, 5–6 = `c` (`long` chiếm 2 slot), 7 = `list`, 8 = `first`, 9–10 = `d`, 11 = `missing`, 12 = `n`.
 
 ## 1. (1), (3) box: `Integer.valueOf`
 (1) `Integer boxed = a;` — `a` = 500:

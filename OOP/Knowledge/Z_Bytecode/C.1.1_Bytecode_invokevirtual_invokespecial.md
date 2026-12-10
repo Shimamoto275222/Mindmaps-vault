@@ -20,7 +20,7 @@ Liên quan: [[oop_learning_plan]] · Tách từ: [[C.1_Static_dispatch_va_dynami
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         Animal a = new Dog();               // (a)
         Dog d = new Dog();
         Animal n = null;
@@ -64,7 +64,7 @@ class Dog extends Animal {
 
 | Lệnh | Stack sau lệnh | Ghi chú |
 | --- | --- | --- |
-| `aload_3` | `[null]` | biến `n` (ô 0 là `this` của `main`, ô 1–2 là `a`, `d`) |
+| `aload_3` | `[null]` | biến `n` (ô 0 là `args` của `main`, ô 1–2 là `a`, `d`) |
 | `invokevirtual` `// Method Animal.sound:()Ljava/lang/String;` | | receiver null → ném **NullPointerException**; `Animal.sound` không chạy |
 
 - Không có lệnh so null riêng: kiểm tra nằm trong chính lệnh gọi instance method.

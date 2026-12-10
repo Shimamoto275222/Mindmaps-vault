@@ -17,7 +17,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[B.1_Identity_va_equality]] · S
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var list = new ArrayList<Money>();
         list.add(new Money(10));
         System.out.println(list.contains(new Money(10)));   // (1) true
@@ -45,7 +45,7 @@ class Money {
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var m = new Money(10);
         var set = new HashSet<Money>();
         set.add(m);
@@ -78,7 +78,7 @@ class Money {
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var a = new Point(1, 2);
         var b = new Point(1, 2);
         Object ob = b;

@@ -15,7 +15,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[C.5_Goi_virtual_method_trong_co
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         int max = Integer.MAX_VALUE;
         long big = max + 1L;                   // 2147483648
 
@@ -53,7 +53,7 @@ class Cat extends Animal { }
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         long small = 5;
         int h = small;                         // (a)
 

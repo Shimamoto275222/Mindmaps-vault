@@ -26,7 +26,7 @@ class D extends B, C { }   // ❌ error: '{' expected
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         IBase x = new D();
         x.hello();
     }
@@ -53,7 +53,7 @@ class D implements IA, IB { }   // ❌ lỗi compile
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         Robot r = new Robot();
         ((IWalker) r).move();    // (1)
         ((ISwimmer) r).move();   // (2)
@@ -148,7 +148,7 @@ class Robot implements IWalker, ISwimmer {
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         Robot r = new Robot();
         r.asWalker().move();    // Robot đi
         r.asSwimmer().move();   // Robot bơi

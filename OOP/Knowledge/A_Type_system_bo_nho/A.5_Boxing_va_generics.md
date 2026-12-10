@@ -14,7 +14,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[A.4_Boxing_unboxing]] · Sau: [
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         System.out.println(bigger(5, 3));       // (1) box mấy lần?
         System.out.println(biggerObj(5, 3));    // (2) box mấy lần?
 
@@ -36,7 +36,7 @@ class Lab {
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         Object o = new ArrayList<String>();
         System.out.println(o instanceof List<String>);   // (5)
         System.out.println(o instanceof List<?>);        // (6)

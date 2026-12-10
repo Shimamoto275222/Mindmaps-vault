@@ -13,7 +13,7 @@ Liên quan: [[oop_learning_plan]] · Tách từ: [[A.1_Value_type_va_reference_t
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var h = new Holder();
         h.getCounter().value++;                  // (1)
         int v = h.getTotal();

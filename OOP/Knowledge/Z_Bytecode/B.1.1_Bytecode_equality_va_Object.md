@@ -12,7 +12,7 @@ Liên quan: [[oop_learning_plan]] · Tách từ: [[B.1_Identity_va_equality]] ·
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var m1 = new Money(10);
         var m2 = new Money(10);
         Object o1 = m1, o2 = m2;
@@ -39,7 +39,7 @@ class Money {
 ```
 
 Đọc bằng `javap -c -p`, bỏ chỉ số constant pool.
-- `main` là instance method → slot 0 = `this`, `m1` = slot 1, `m2` = 2, `o1` = 3, `o2` = 4.
+- `main` là `static` → slot 0 = `args`, `m1` = slot 1, `m2` = 2, `o1` = 3, `o2` = 4.
 
 ## 1. (1), (3): `==` → `if_acmpne`
 (1) `System.out.println(m1 == m2)`:
@@ -125,7 +125,7 @@ Bên trong `Money.equals` — `obj instanceof Money m && m.amount == amount` (sl
 `javap -v Money` (rút gọn):
 ```
 class Money
-  major version: 69                        // JDK 25
+  major version: 65                        // Java 21
   flags: (0x0020) ACC_SUPER
   this_class: // Money
   super_class: // java/lang/Object         ← javac tự ghi
@@ -166,7 +166,7 @@ Bên gọi `new Money(10)` (trong `main`):
 ## 5. Bẫy `==` của `Integer` và `String`
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         Integer a = 127, b = 127;
         System.out.println(a == b);       // true
         String s = "hello";
@@ -177,7 +177,7 @@ class Lab {
     }
 }
 ```
-Slot: 0 = `this`, `a` = 1, `b` = 2, `s` = 3, `t` = 4, `part` = 5, `u` = 6, `v` = 7.
+Slot: 0 = `args`, `a` = 1, `b` = 2, `s` = 3, `t` = 4, `part` = 5, `u` = 6, `v` = 7.
 
 | Lệnh | Stack sau lệnh | Ghi chú |
 | --- | --- | --- |

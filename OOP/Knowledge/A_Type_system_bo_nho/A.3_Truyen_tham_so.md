@@ -13,7 +13,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[A.2_Stack_va_heap]] · Sau: [[A
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var numbers = new ArrayList<>(List.of(1, 2, 3));
         change(numbers);
         System.out.println(numbers);       // (a) [1, 2, 3, 4]
@@ -31,17 +31,17 @@ class Lab {
         System.out.println(s1 + s2);       // (d) XY
     }
 
-    void change(List<Integer> list) {
+    static void change(List<Integer> list) {
         list.add(4);
         list = new ArrayList<>(List.of(99));
         list.add(100);
     }
 
-    void bump(int n) { n++; }
+    static void bump(int n) { n++; }
 
-    void bumpArr(int[] n) { n[0]++; }
+    static void bumpArr(int[] n) { n[0]++; }
 
-    void swap(String a, String b) {
+    static void swap(String a, String b) {
         String t = a;
         a = b;
         b = t;

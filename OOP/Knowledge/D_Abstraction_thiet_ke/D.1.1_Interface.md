@@ -18,7 +18,7 @@ Liên quan: [[oop_learning_plan]] · Tách từ: [[D.1_Interface_va_abstract_cla
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         IShape s = new Circle(2);
         System.out.println(s.describe());   // (1)
 
@@ -161,7 +161,7 @@ InstanceKlass IShape (dùng chung)
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         IShape s = new Circle();
         Circle c = new Circle();
         System.out.println(s.c());   // Circle.c

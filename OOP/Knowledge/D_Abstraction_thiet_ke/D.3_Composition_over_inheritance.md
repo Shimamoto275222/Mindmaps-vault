@@ -17,7 +17,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[D.2_Da_ke_thua]] · Sau: [[D.4_
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         CountingBag bag = new CountingBag();
         bag.addAll(List.of("a", "b", "c"));
         System.out.println(bag.getAddCount());   // (a)
@@ -104,7 +104,7 @@ public void addAll(Bag this, Collection<String> xs) { for (String x : xs) this.a
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         CountingBag bag = new CountingBag();
         bag.addAll(List.of("a", "b", "c"));
         System.out.println(bag.getAddCount());   // 3

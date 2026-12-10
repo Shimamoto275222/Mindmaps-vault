@@ -14,7 +14,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[A.3_Truyen_tham_so]] · Sau: [[
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         int a = 500;
         Integer boxed = a;                   // (1)
         a = 10;

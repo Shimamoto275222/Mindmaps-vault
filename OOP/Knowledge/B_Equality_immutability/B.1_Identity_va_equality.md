@@ -16,7 +16,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[A.6_Object_mutable_va_aliasing]
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var m1 = new Money(10);
         var m2 = new Money(10);
         Object o1 = m1, o2 = m2;

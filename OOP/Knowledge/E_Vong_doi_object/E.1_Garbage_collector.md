@@ -6,7 +6,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[D.6_SOLID_tong_quan]] · Sau: [
 > - Vòng tham chiếu (A ⇄ B) không root nào tới → vẫn bị thu.
 > - Field `static` là root → object nó giữ sống suốt chương trình (dạng leak hay gặp, E.5).
 > - Heap chia young / old: đa số object chết trẻ → dọn young thường xuyên, rẻ.
-> - G1 (mặc định JDK 25): heap chia region; object lớn hơn nửa region = humongous.
+> - G1 (mặc định, Java 21): heap chia region; object lớn hơn nửa region = humongous.
 
 ## 1. Ví dụ
 
@@ -16,7 +16,7 @@ import java.util.*;
 class Lab {
     static List<Node> cache = new ArrayList<>();
 
-    void main() {
+    public static void main(String[] args) {
         Node a = new Node("A");
         Node b = new Node("B");
         a.next = b;
@@ -46,7 +46,7 @@ class Node {
 | 2. (2) `c = null`: C bị thu không? | Không: `static cache` → `ArrayList` → `Object[]` → C |
 | 3. GC dựa vào đâu biết object còn dùng? | Dò từ GC roots (mục 2) |
 
-- Đã kiểm bằng `WeakReference` + `System.gc()` (JDK 25, 3 lần): A, B bị thu, C không.
+- Đã kiểm bằng `WeakReference` + `System.gc()` (JDK 25 và Java 21, mỗi bản 3 lần): A, B bị thu, C không.
 
 ## 2. Reachability và GC roots
 
@@ -70,7 +70,7 @@ static Lab.cache ───────►  ArrayList ──► Object[] ──�
 - Đa số object chết trẻ (biến tạm, chuỗi nối trong vòng lặp) → heap chia:
   - young: object mới; dọn thường xuyên, chỉ chép object còn sống đi, rác bỏ nguyên vùng → chi phí theo số object sống;
   - old: object sống qua vài lần dọn young được chuyển lên; dọn ít hơn.
-- G1 (Garbage-First): mặc định từ JDK 9 cho máy cấu hình server (JEP 248); máy này JDK 25 dùng `UseG1GC`.
+- G1 (Garbage-First): mặc định từ JDK 9 cho máy cấu hình server (JEP 248); máy này (Java 21) dùng `UseG1GC`.
   - Heap chia **region** bằng nhau (máy này 4 MB — cờ `G1HeapRegionSize`); mỗi region đóng vai young / old / humongous.
   - Tên "Garbage-First": sau khi đánh dấu, dọn trước các region nhiều rác nhất (ít object sống) → thu được nhiều chỗ trống nhất.
 - Humongous object: lớn hơn nửa region (thường là mảng lớn) → đặt thẳng vào các region liền nhau, bỏ qua young; G1 gần như không di chuyển nó.

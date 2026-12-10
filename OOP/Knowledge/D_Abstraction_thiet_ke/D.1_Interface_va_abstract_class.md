@@ -66,7 +66,7 @@ abstract class Exporter {
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         List<Exporter> exporters = List.of(new CsvExporter("report.csv"), new Invoice(42));
         for (Exporter e : exporters) {
             e.run();

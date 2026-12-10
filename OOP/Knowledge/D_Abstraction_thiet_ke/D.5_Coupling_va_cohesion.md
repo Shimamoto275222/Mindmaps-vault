@@ -17,7 +17,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[D.4_Liskov_Substitution_Princip
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         Report r = new Report(new MySqlStore());
         System.out.println(r.total());                // 400
     }
@@ -77,7 +77,7 @@ class Report {
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         OrderService s = new OrderService();
         s.checkout("an@example.com", List.of(100, 250, 50));   // in "Tổng: 360"
     }

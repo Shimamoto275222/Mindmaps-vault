@@ -16,7 +16,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[C.1_Static_dispatch_va_dynamic_
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         A a = new D();
         B b = new D();
         C c = new D();
@@ -87,7 +87,7 @@ A a = new D();
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         Control c = new MyButton();
         c.render();
     }
@@ -141,7 +141,7 @@ class MyButton extends Control {
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var daThanhToan = new HashSet<Money>();
         Money m = new TaggedMoney(100, "VND");
         daThanhToan.add(m);
@@ -215,15 +215,15 @@ non-sealed class Square extends Shape { }     // mở lại: ai cũng kế thừ
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         System.out.println(areaOf(new Circle(1)));
         System.out.println(areaOfCircle(new Circle(1)));
         System.out.println(areaOfSquare(new Square(2)));
     }
 
-    double areaOf(Shape s) { return s.area(); }          // (1)
-    double areaOfCircle(Circle c) { return c.area(); }   // (2)
-    double areaOfSquare(Square q) { return q.area(); }   // (3)
+    static double areaOf(Shape s) { return s.area(); }          // (1)
+    static double areaOfCircle(Circle c) { return c.area(); }   // (2)
+    static double areaOfSquare(Square q) { return q.area(); }   // (3)
 }
 
 abstract class Shape {
@@ -265,7 +265,7 @@ final class Square extends Shape {
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         Shape s = new Square(2);
         System.out.println(s.area());          // 4.0
         System.out.println(s);                 // Square(2.0) — println gọi s.toString()

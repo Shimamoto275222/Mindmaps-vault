@@ -12,7 +12,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[B.5_Record]] · Sau: [[C.2_Virt
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         Animal a = new Dog();
         Dog d = new Dog();
 
@@ -141,7 +141,7 @@ Các bước dựng vtable của `Dog`:
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         Animal c = new Cat();
         System.out.println(c.sound());   // "..." — Cat không override → ô giữ Animal.sound
         System.out.println(c.name());    // "Cat"

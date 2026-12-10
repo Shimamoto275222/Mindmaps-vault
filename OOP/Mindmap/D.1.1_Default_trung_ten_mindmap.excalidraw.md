@@ -17,7 +17,7 @@ JVM (HotSpot) · lúc chạy ^NZDWrpQr
 Class viết trùng method default của interface: javac kiểm gì, JVM ghép gì · D.1.1 mục 6 ^55cLnZxo
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         IShape s = new Circle();
         Circle c = new Circle();
         System.out.println(s.c());   // (1) Circle.c
@@ -462,9 +462,9 @@ Nền vàng: bước / lời gọi / biến · đỏ: chỗ javac, JVM dừng, l
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "class Lab {\n    void main() {\n        IShape s = new Circle();\n        Circle c = new Circle();\n        System.out.println(s.c());   // (1) Circle.c\n        System.out.println(c.c());   // (2) Circle.c\n    }\n}\n\ninterface IShape {\n    default String c() { return \"IShape.c\"; }\n}\n\nclass Circle implements IShape {\n    // cùng chữ ký với default IShape.c\n    @Override public String c() { return \"Circle.c\"; }\n}",
-			"rawText": "class Lab {\n    void main() {\n        IShape s = new Circle();\n        Circle c = new Circle();\n        System.out.println(s.c());   // (1) Circle.c\n        System.out.println(c.c());   // (2) Circle.c\n    }\n}\n\ninterface IShape {\n    default String c() { return \"IShape.c\"; }\n}\n\nclass Circle implements IShape {\n    // cùng chữ ký với default IShape.c\n    @Override public String c() { return \"Circle.c\"; }\n}",
-			"originalText": "class Lab {\n    void main() {\n        IShape s = new Circle();\n        Circle c = new Circle();\n        System.out.println(s.c());   // (1) Circle.c\n        System.out.println(c.c());   // (2) Circle.c\n    }\n}\n\ninterface IShape {\n    default String c() { return \"IShape.c\"; }\n}\n\nclass Circle implements IShape {\n    // cùng chữ ký với default IShape.c\n    @Override public String c() { return \"Circle.c\"; }\n}",
+			"text": "class Lab {\n    public static void main(String[] args) {\n        IShape s = new Circle();\n        Circle c = new Circle();\n        System.out.println(s.c());   // (1) Circle.c\n        System.out.println(c.c());   // (2) Circle.c\n    }\n}\n\ninterface IShape {\n    default String c() { return \"IShape.c\"; }\n}\n\nclass Circle implements IShape {\n    // cùng chữ ký với default IShape.c\n    @Override public String c() { return \"Circle.c\"; }\n}",
+			"rawText": "class Lab {\n    public static void main(String[] args) {\n        IShape s = new Circle();\n        Circle c = new Circle();\n        System.out.println(s.c());   // (1) Circle.c\n        System.out.println(c.c());   // (2) Circle.c\n    }\n}\n\ninterface IShape {\n    default String c() { return \"IShape.c\"; }\n}\n\nclass Circle implements IShape {\n    // cùng chữ ký với default IShape.c\n    @Override public String c() { return \"Circle.c\"; }\n}",
+			"originalText": "class Lab {\n    public static void main(String[] args) {\n        IShape s = new Circle();\n        Circle c = new Circle();\n        System.out.println(s.c());   // (1) Circle.c\n        System.out.println(c.c());   // (2) Circle.c\n    }\n}\n\ninterface IShape {\n    default String c() { return \"IShape.c\"; }\n}\n\nclass Circle implements IShape {\n    // cùng chữ ký với default IShape.c\n    @Override public String c() { return \"Circle.c\"; }\n}",
 			"fontSize": 20,
 			"fontFamily": 5,
 			"textAlign": "left",

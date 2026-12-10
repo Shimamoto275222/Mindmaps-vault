@@ -13,7 +13,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[B.3_String]] · Sau: [[B.5_Reco
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var tags = new ArrayList<String>(List.of("sale"));
         var p = new Product("Áo thun", tags);
 
@@ -98,7 +98,7 @@ class Product {
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var tags = new ArrayList<String>(List.of("sale"));
         var view = Collections.unmodifiableList(tags);
         var copy = List.copyOf(tags);

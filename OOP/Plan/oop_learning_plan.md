@@ -2,7 +2,7 @@
 
 **Mục tiêu:** Củng cố OOP và các cơ chế runtime của Java (JVM HotSpot): dữ liệu nằm ở đâu, method nào được gọi và vì sao, object sinh ra và mất đi thế nào. Tập trung Java; C# chỉ nhắc một dòng khi khác ở điểm quan trọng.
 
-Từ 06/12 tới 09/12 học bằng C# (Ngày 1 của [[csharp_in_depth_7_day_practice_plan]]); 09/12 chuyển hẳn sang Java. Tick ✅ = đã học khái niệm (bằng C#). Plan 7 ngày cho Java: chưa có.
+Từ 06/12 tới 09/12 học bằng C# (Ngày 1 của [[csharp_in_depth_7_day_practice_plan]]); 09/12 chuyển hẳn sang Java. Tick ✅ = đã học khái niệm (bằng C#). Plan Java: [[core_java_practice_plan]] — file này là Ngày 1–3 của plan đó.
 
 ## Cách học
 
@@ -219,7 +219,7 @@ Mục học bằng C# (06–09/12) đã đổi sang cách nói Java; phần ch�
 - Chưa đi: ý 9 (runtime bên trong, đọc hiểu), ý 10 (bảng cú pháp, tra).
 
 ## Lab hoãn
-- Khối B, C, D: làm bằng Java khi có plan 7 ngày Java (B, C hoãn từ lúc học bằng C#; D hoãn 10/12).
+- Khối B, C, D: làm bằng Java ở Ngày 4 (11/12) của [[core_java_practice_plan]] (B, C hoãn từ lúc học bằng C#; D hoãn 10/12).
 
 ## API gom
 - (API Java người học chưa biết, gom ở đây trong lúc học.)

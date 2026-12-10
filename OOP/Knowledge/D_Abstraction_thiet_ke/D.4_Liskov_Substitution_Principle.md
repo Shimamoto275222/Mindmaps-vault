@@ -12,7 +12,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[D.3_Composition_over_inheritanc
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         Rectangle r = new Square(2);
         resize(r);
         System.out.println(r.area());   // (a)

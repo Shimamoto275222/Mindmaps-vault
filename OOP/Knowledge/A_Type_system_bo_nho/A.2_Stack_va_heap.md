@@ -15,11 +15,11 @@ Liên quan: [[oop_learning_plan]] · Trước: [[A.1_Value_type_va_reference_typ
 import java.util.function.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         process();
     }
 
-    void process() {
+    static void process() {
         int count = 5;                              // (3)
         Point p = new Point();                      // (4) biến p, và object Point
         Order order = new Order();                  // (5) biến order, và object Order
@@ -57,8 +57,8 @@ class Order {
 │ frame foo                                │ ← đỉnh stack
 ├──────────────────────────────────────────┤
 │ frame process                            │
-│   biến cục bộ: this, count, p, order,    │
-│                points, scores, getCount  │
+│   biến cục bộ: count, p, order, points,  │
+│                scores, getCount          │
 │   operand stack                          │
 ├──────────────────────────────────────────┤
 │ frame main                               │

@@ -15,7 +15,7 @@ Liên quan: [[oop_learning_plan]] · Tách từ: [[D.1_Interface_va_abstract_cla
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         Circle c = new Circle(2);
         System.out.println(c.describe());   // Area = 12.56
     }
@@ -79,7 +79,7 @@ class Circle extends Shape {
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         new Exporter("a.txt").run();   // compile được → nổ lúc chạy
     }
 }

@@ -16,7 +16,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[0.3_Access_modifier]] · Sau: [
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         int n1 = 1;
         int n2 = n1;
         n2 = 99;

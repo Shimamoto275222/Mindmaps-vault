@@ -11,7 +11,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[B.2_Contract_equals_hashCode]] 
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         String a = "hello";
         String b = "hello";
         String c = new String("hello");
@@ -113,7 +113,7 @@ s [●]───────►  "hello world"   ← object mới do +=
 ## 4. `switch` trên `String`
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         String cmd = "stop";
         switch (cmd) {
             case "start" -> System.out.println("Bắt đầu");

@@ -14,7 +14,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[C.3_Overloading_va_overriding]]
 
 ```java
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         System.out.println("--- A");
         String tag = Derived.TAG;         // đọc static field
         System.out.println("--- B");
@@ -111,8 +111,8 @@ Point(int x, int y) { this.x = x; this.y = y; }      // constructor chính: ng�
 
 - Constructor được gọi chạy trọn vẹn → rồi mới tới phần sau của constructor gọi nó.
 - Mỗi constructor ghi tối đa 1 lời gọi `super(...)` / `this(...)`; gọi vòng tròn → `error: recursive constructor invocation`.
-- Trước JDK 25 lời gọi đó bắt buộc là câu lệnh đầu tiên.
-  - JDK 25 (flexible constructor bodies) cho viết lệnh **trước** nó: kiểm tra tham số, tính giá trị, gán field chưa có initializer — nhưng chưa được dùng `this` theo cách khác → ứng dụng ở [[C.5_Goi_virtual_method_trong_constructor]] mục 3.
+- Java 21: lời gọi đó bắt buộc là câu lệnh đầu tiên — viết lệnh trước `super()` → `error: call to super must be first statement in constructor`.
+  - JDK 25 (flexible constructor bodies, Java 21 chưa có) cho viết lệnh **trước** nó: kiểm tra tham số, tính giá trị, gán field chưa có initializer — nhưng chưa được dùng `this` theo cách khác → ứng dụng ở [[C.5_Goi_virtual_method_trong_constructor]] mục 3.
 - Object con chứa field của cha (0.1) → không có cách tạo object con mà bỏ qua constructor cha.
 - `this(...)` khác từ khóa `this` (object hiện tại, 0.1).
 

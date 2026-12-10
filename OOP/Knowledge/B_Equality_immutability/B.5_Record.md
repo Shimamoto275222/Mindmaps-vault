@@ -16,7 +16,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[B.4_Immutability]] · Sau: [[C.
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var a = new Money(10, "VND");
         var b = new Money(10, "VND");
 
@@ -142,7 +142,7 @@ record Money(long amount, String currency) {
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         var items = new ArrayList<String>(List.of("a"));
         var order = new Order("1", items);
         var set = new HashSet<Order>();

@@ -13,7 +13,7 @@ Liên quan: [[oop_learning_plan]] · Tách từ: [[A.6_Object_mutable_va_aliasin
 import java.util.*;
 
 class Lab {
-    void main() {
+    public static void main(String[] args) {
         int[] arr = {1, 2, 3};
         arr[0]++;                                         // (1)
 
