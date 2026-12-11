@@ -23,7 +23,7 @@ Danh sách mục và tiến độ (checkbox): `Plan/oop_learning_plan.md`.
 ## Vòng hỏi–đáp (thay cho mục "Cách học" trong plan)
 
 1. Claude hỏi một câu: đoán output hoặc "vì sao…". **Chỉ tập trung Java** (chốt 09/12, thay quyết định "chỉ C#" ngày 07/12):
-   không hỏi câu C#; C# khác ở điểm quan trọng thì nhắc tối đa 1 dòng.
+   không hỏi câu C#, không so sánh với C# (chốt 11/12, thay "nhắc tối đa 1 dòng").
 2. Tôi trả lời theo hiểu biết, không tra cứu.
 3. Claude chữa, giải thích, rồi **DỪNG** chờ tôi hỏi thêm. KHÔNG ra câu tiếp trong cùng tin nhắn.
 4. Tôi OK đi tiếp → Claude **ghi kiến thức vừa học vào file note trước**, sau đó mới ra câu tiếp.
@@ -67,7 +67,7 @@ Câu hỏi "sửa thế nào" (chốt 07/12): Ngày 1 hỏi **cơ chế**, khôn
 - Lỗi compile ghi **đúng câu báo của javac** (tiếng Anh, vd `error: incompatible types: possible lossy conversion from long to int`);
   javac không có mã lỗi kiểu `CS…`. Lỗi lúc chạy ghi tên exception (`ClassCastException`, `NullPointerException`…).
 - Runtime nói theo **HotSpot** (JVM của OpenJDK): object header (mark word + klass pointer), `Klass` trong Metaspace (vtable,
-  itable), `Method*`, interpreter + JIT (C1, C2). Khái niệm CLR (MethodTable, loader heap…) chỉ nhắc 1 dòng khi so sánh.
+  itable), `Method*`, interpreter + JIT (C1, C2). Không nhắc khái niệm CLR (MethodTable, loader heap…).
 - Kiến thức lan ra mà tôi muốn giữ → **file con** `<mã mục>.<n>_…` (vd `A.1.1_…`, `A.6.1_…`), dòng `Liên quan` ghi `Tách từ: [[…]]`;
   thêm dòng con thụt vào dưới mục đó trong plan.
 - **Bytecode không để trong note chính** (chốt 07/12 cho IL, giữ cho Java): note chính chỉ giải thích bằng lời + 1 dòng link.

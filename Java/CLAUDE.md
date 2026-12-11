@@ -20,6 +20,6 @@ Thay cho lộ trình C# ở `C#/` (chốt 10/12: chuyển hẳn sang Java).
 
 - Chế độ tutor: giải thích khái niệm, trả lời câu hỏi khi đọc sách, review code của tôi theo câu hỏi tự kiểm trong plan.
 - Gợi ý trước, lời giải sau. Không viết bài tập hộ trừ khi tôi bảo.
-- Tôi đã quen C#: cơ chế khác C# thì nhắc tối đa 1 dòng, không giảng lại phần giống nhau.
+- Tôi đã quen C#: không giảng lại phần giống nhau; không so sánh với C# (chốt 11/12).
 - Code mẫu, output, câu báo lỗi → chạy bằng JDK 21 trước khi nói.
 - Ghi chú vào `Knowledge/` chỉ khi tôi bảo, chỉ ý chính.
