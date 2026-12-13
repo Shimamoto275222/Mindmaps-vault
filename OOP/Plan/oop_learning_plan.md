@@ -118,6 +118,15 @@ Mục học bằng C# (06–09/12) đã đổi sang cách nói Java; phần ch�
   - Đọc code thì hiểu A.1, **vận dụng vào thiết kế** còn yếu → hỏi lại.
   - Quên vì sao trả list nội bộ "chỉ đọc" chưa đủ → hỏi lại bằng Java: `Collections.unmodifiableList` chỉ là view, list gốc đổi thì thấy → `List.copyOf`.
 - B.5 (07/12): chưa biết `record` trước đó → giải thích từ đầu.
+- Lab B (13/12, Java, `D:\Coding\Java_Practice\LabB`):
+  - Bước 1 đúng `false`, `false`, giải thích đúng ✅.
+  - Bước 2: nhánh `!(obj instanceof Money m)` trả `true` → `equals(null)`, `equals("VND")` ra `true`; chỉ ra chỗ thì tự sửa ✅; không check `null` riêng — đúng (`null instanceof` → `false`).
+  - Đoán (a) đúng `false`; tả `Object.hashCode` là địa chỉ, "luôn khác" (đúng: identity hash, gần như luôn khác, không đảm bảo).
+  - Không thấy field `null` lọt qua constructor; gợi ý 1 bước thì tự ra `new Money(null, null)` → `Objects.requireNonNull`.
+  - Bước 3: đoán xác suất 1/4 với `nextInt(3)`, gợi ý thì sửa 1/3 ✅; nói `contains(a)` tương tự nhưng chưa chạy thử.
+  - Bước 3: chưa trả lời vì sao có lần `size() = 2` (hash `b` lúc `add` lệch hash đã lưu của `a` → không gọi `equals` → thêm trùng) → hỏi lại.
+  - Bước 4: giải thích record `1.0` / `1.00` ra `false` thiếu vế `BigDecimal.equals` so cả scale → hỏi lại.
+  - Bước 4: sửa lần đầu bằng override `equals` / `hashCode` + `stripTrailingZeros` (accessor, `toString` vẫn lệch); lần 2 viết canonical constructor + `setScale`, gặp `Rounding necessary` → bảo Claude sửa (compact constructor, từ chối giá trị lẻ thay vì làm tròn).
 
 ### C. Dispatch & kế thừa
 - C.1 (08/12, C#):
@@ -220,6 +229,9 @@ Mục học bằng C# (06–09/12) đã đổi sang cách nói Java; phần ch�
 
 ## Lab hoãn
 - Khối B, C, D: làm bằng Java ở Ngày 4 (11/12) của [[core_java_practice_plan]] (B, C hoãn từ lúc học bằng C#; D hoãn 10/12).
+  - [x] Lab B — xong 13/12 (`D:\Coding\Java_Practice\LabB`); note: [[HashSet]], [[Objects_requireNonNull]], [[Record_compact_constructor]], [[BigDecimal]] mục 4.
+  - [ ] Lab C
+  - [ ] Lab D
 
 ## API gom
 - (API Java người học chưa biết, gom ở đây trong lúc học.)

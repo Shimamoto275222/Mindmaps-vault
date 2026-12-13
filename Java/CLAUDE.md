@@ -15,6 +15,8 @@ Thay cho lộ trình C# ở `C#/` (chốt 10/12: chuyển hẳn sang Java).
   (danh sách tính năng sau 21 ở `OOP/CLAUDE.md`).
 - Lab Ngày 1–4 là file `Lab.java`, chạy `java Lab.java`. Project Maven `commerce-core` tạo ở Ngày 4, đặt **ngoài vault**:
   `D:\Coding\commerce-core-java`.
+  - Lab đặt trong project IntelliJ `D:\Coding\Java_Practice\ExampleProject`, mỗi lab một package: `src/labb/Lab.java`
+    (dòng đầu `package labb;`), `src/labc/`… — chung package thì `class Lab`, `class Money`… của các lab trùng nhau.
 
 ## Claude đồng hành thế nào
 
@@ -22,4 +24,25 @@ Thay cho lộ trình C# ở `C#/` (chốt 10/12: chuyển hẳn sang Java).
 - Gợi ý trước, lời giải sau. Không viết bài tập hộ trừ khi tôi bảo.
 - Tôi đã quen C#: cơ chế khác C# thì nhắc tối đa 1 dòng, không giảng lại phần giống nhau.
 - Code mẫu, output, câu báo lỗi → chạy bằng JDK 21 trước khi nói.
-- Ghi chú vào `Knowledge/` chỉ khi tôi bảo, chỉ ý chính.
+
+## Ghi chú — `Knowledge/`
+
+- Tôi học bằng cách vào code luôn, gặp syntax / API nào mới hỏi (chốt 12/12).
+  Sau mỗi câu trả lời về kiến thức Java (vd `BigDecimal`), Claude **hỏi "có ghi note không?"**; tôi đồng ý mới ghi, chỉ ý chính.
+- Thư mục theo chủ đề (tạo 12/12, sắp xếp lại khi đã nhiều note); chưa rõ note thuộc đâu → hỏi tôi:
+  - `01_Syntax_co_ban` — kiểu nguyên thuỷ, toán tử, `var`, `switch`, vòng lặp, mảng, cấu trúc file / class / `main`.
+  - `02_String_va_so` — `String`, `StringBuilder`, text block, `BigDecimal`, `Math`.
+  - `03_Class_va_package` — class, constructor, `static`, package / import, classpath, JAR, `record`.
+  - `04_Ke_thua_Object_enum` — method của `Object`, `enum`, varargs, `sealed`.
+  - `05_Interface_lambda` — interface, lambda, method reference, functional interface, inner class.
+  - `06_Exception` — checked / unchecked, try-with-resources.
+  - `07_Generics` · `08_Collections` · `09_Stream` · `10_Concurrency`.
+  - `11_Maven_JUnit_IntelliJ` — build, test, phím tắt / template IntelliJ.
+- Mỗi thư mục có `.gitkeep` để git giữ thư mục rỗng; có note rồi thì xoá được.
+- Note **ngắn gọn, trọng tâm** (chốt 12/12): chỉ kiến thức cốt lõi, không chép giải thích trong chat,
+  không cần bảng Câu hỏi → Đáp như OOP. Mẫu: [[BigDecimal]].
+  - Note **không so sánh với C#** (chốt 12/12), chỉ ghi kiến thức Java; so sánh C# chỉ nói trong chat.
+- Quy ước: mỗi chủ đề một file, tên không dấu nối `_`; đầu file `# <tên>` + dòng `Liên quan:`;
+  1 đoạn code nhỏ (nếu cần) ở đầu, output ghi trong comment; mỗi ý một dòng; `##` đánh số;
+  code Java 21 chạy thử trước khi ghi; lỗi compile ghi đúng câu báo của javac; thuật ngữ giữ tiếng Anh.
+- Kiến thức đã có note ở `OOP/Knowledge/` (boxing, `equals`, dispatch…) → link sang, không viết lại.

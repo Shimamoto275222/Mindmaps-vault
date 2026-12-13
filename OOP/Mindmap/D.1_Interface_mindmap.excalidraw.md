@@ -186,8 +186,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"type": "text",
 			"x": 20,
 			"y": -85,
-			"width": 486.72,
-			"height": 30.0,
+			"width": 493.79052734375,
+			"height": 30,
 			"angle": 0,
 			"strokeColor": "#495057",
 			"backgroundColor": "transparent",
@@ -260,8 +260,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"type": "text",
 			"x": 1020,
 			"y": 555,
-			"width": 411.84000000000003,
-			"height": 30.0,
+			"width": 431.24578857421875,
+			"height": 30,
 			"angle": 0,
 			"strokeColor": "#495057",
 			"backgroundColor": "transparent",
@@ -303,7 +303,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"x": 910,
 			"y": -290,
 			"width": 2000,
-			"height": 93.0,
+			"height": 93,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#a5d8ff",
@@ -337,10 +337,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "hprZl6Vx",
 			"type": "text",
-			"x": 1142.48,
-			"y": -266.0,
-			"width": 1535.04,
-			"height": 45.0,
+			"x": 1179.3297119140625,
+			"y": -266,
+			"width": 1461.340576171875,
+			"height": 45,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -382,7 +382,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"x": 1000,
 			"y": -170,
 			"width": 740,
-			"height": 599.0,
+			"height": 599,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#e9ecef",
@@ -398,8 +398,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 487555914,
-			"version": 1,
-			"versionNonce": 1869555276,
+			"version": 19,
+			"versionNonce": 130616858,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -407,7 +407,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"id": "96bL7eSD"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385641,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -417,9 +417,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "96bL7eSD",
 			"type": "text",
 			"x": 1005,
-			"y": -158.0,
-			"width": 655.2,
-			"height": 575.0,
+			"y": -158,
+			"width": 586.279541015625,
+			"height": 575,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -433,11 +433,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"index": "b07",
 			"roundness": null,
 			"seed": 1231356971,
-			"version": 1,
-			"versionNonce": 699621964,
+			"version": 19,
+			"versionNonce": 2141845638,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385641,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -461,7 +461,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"x": 1760,
 			"y": -100,
 			"width": 1000,
-			"height": 182.0,
+			"height": 182,
 			"angle": 0,
 			"strokeColor": "#868e96",
 			"backgroundColor": "#f1f3f5",
@@ -496,9 +496,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "SjpV8mCV",
 			"type": "text",
 			"x": 1765,
-			"y": -84.0,
-			"width": 717.6,
-			"height": 150.0,
+			"y": -84,
+			"width": 663.0225830078125,
+			"height": 150,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -540,7 +540,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"x": 2840,
 			"y": -100,
 			"width": 1000,
-			"height": 182.0,
+			"height": 182,
 			"angle": 0,
 			"strokeColor": "#868e96",
 			"backgroundColor": "#f1f3f5",
@@ -575,9 +575,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "aMXJlcGU",
 			"type": "text",
 			"x": 2845,
-			"y": -84.0,
-			"width": 634.4,
-			"height": 150.0,
+			"y": -84,
+			"width": 590.3543701171875,
+			"height": 150,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -635,8 +635,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 902932414,
-			"version": 1,
-			"versionNonce": 636566532,
+			"version": 2,
+			"versionNonce": 2143035270,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -648,7 +648,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -657,10 +657,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "dqyA5ZaP",
 			"type": "text",
-			"x": 318.08,
-			"y": -8.0,
-			"width": 203.84,
-			"height": 35.0,
+			"x": 326.5092468261719,
+			"y": -8,
+			"width": 186.98150634765625,
+			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -718,8 +718,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 1865046595,
-			"version": 1,
-			"versionNonce": 2037988922,
+			"version": 2,
+			"versionNonce": 74610182,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -735,7 +735,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -745,8 +745,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "2B3rrzxY",
 			"type": "text",
 			"x": 75,
-			"y": 96.0,
-			"width": 457.6,
+			"y": 96,
+			"width": 438.5511779785156,
 			"height": 82.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -805,8 +805,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 295420744,
-			"version": 1,
-			"versionNonce": 1194786722,
+			"version": 2,
+			"versionNonce": 1224491782,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -826,7 +826,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -835,10 +835,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "ffdrR0N2",
 			"type": "text",
-			"x": 376.32,
-			"y": 290.0,
-			"width": 87.36,
-			"height": 30.0,
+			"x": 371.5302047729492,
+			"y": 290,
+			"width": 96.93959045410156,
+			"height": 30,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -896,8 +896,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 1799146764,
-			"version": 1,
-			"versionNonce": 405658221,
+			"version": 2,
+			"versionNonce": 2050377434,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -909,7 +909,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -919,8 +919,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "YFQp3FTp",
 			"type": "text",
 			"x": 617,
-			"y": 266.0,
-			"width": 252.72,
+			"y": 266,
+			"width": 249.89463806152344,
 			"height": 67.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -979,8 +979,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 787624852,
-			"version": 1,
-			"versionNonce": 276286452,
+			"version": 2,
+			"versionNonce": 1068222086,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -1004,7 +1004,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -1013,10 +1013,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "1Su0VUJE",
 			"type": "text",
-			"x": 332.64,
-			"y": 480.0,
-			"width": 174.72,
-			"height": 30.0,
+			"x": 343.3302230834961,
+			"y": 480,
+			"width": 153.3395538330078,
+			"height": 30,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1074,8 +1074,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 385466560,
-			"version": 1,
-			"versionNonce": 389998575,
+			"version": 2,
+			"versionNonce": 199515398,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -1091,7 +1091,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -1101,8 +1101,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "5AkR3mlJ",
 			"type": "text",
 			"x": 45,
-			"y": 656.0,
-			"width": 446.16,
+			"y": 656,
+			"width": 428.80511474609375,
 			"height": 82.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -1161,8 +1161,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 418522789,
-			"version": 1,
-			"versionNonce": 1147453001,
+			"version": 2,
+			"versionNonce": 1053381510,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -1178,7 +1178,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -1188,8 +1188,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "Sjs3LEbi",
 			"type": "text",
 			"x": 45,
-			"y": 806.0,
-			"width": 480.48,
+			"y": 806,
+			"width": 474.9390869140625,
 			"height": 82.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -1232,7 +1232,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"x": 40,
 			"y": 940,
 			"width": 760,
-			"height": 87.0,
+			"height": 87,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#ffec99",
@@ -1248,8 +1248,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 504385992,
-			"version": 1,
-			"versionNonce": 69175576,
+			"version": 2,
+			"versionNonce": 549628422,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -1265,7 +1265,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -1275,9 +1275,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "2Uw8crMS",
 			"type": "text",
 			"x": 45,
-			"y": 956.0,
-			"width": 572.0,
-			"height": 55.0,
+			"y": 956,
+			"width": 536.9537353515625,
+			"height": 55,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1316,10 +1316,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "RUIUrpyq",
 			"type": "arrow",
-			"x": 420.0,
-			"y": 39,
-			"width": 0,
-			"height": 41.0,
+			"x": 420.0443902439024,
+			"y": 45,
+			"width": 0.021219512195159496,
+			"height": 29,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1335,11 +1335,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 630402516,
-			"version": 1,
-			"versionNonce": 1269759137,
+			"version": 4,
+			"versionNonce": 496621210,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385645,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -1350,8 +1350,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					0.0,
-					41.0
+					0.021219512195159496,
+					29
 				]
 			],
 			"lastCommittedPoint": null,
@@ -1359,7 +1359,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"elementId": "RP1tFggu",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					1
 				]
 			},
@@ -1367,7 +1367,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"elementId": "jj2gPB9U",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					0
 				]
 			},
@@ -1379,10 +1379,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "xOEkGrXR",
 			"type": "arrow",
-			"x": 420.0,
-			"y": 194.5,
-			"width": 0,
-			"height": 45.5,
+			"x": 420.0639340659341,
+			"y": 200.5,
+			"width": 0.03800547726308423,
+			"height": 37.64270688941923,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1398,11 +1398,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 1975412938,
-			"version": 1,
-			"versionNonce": 244750458,
+			"version": 4,
+			"versionNonce": 1142420314,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385646,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -1413,8 +1413,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					0.0,
-					45.5
+					-0.03800547726308423,
+					37.64270688941923
 				]
 			],
 			"lastCommittedPoint": null,
@@ -1422,7 +1422,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"elementId": "jj2gPB9U",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					1
 				]
 			},
@@ -1430,7 +1430,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"elementId": "xDHSpfko",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					0
 				]
 			},
@@ -1443,9 +1443,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "uUsCg3IV",
 			"type": "arrow",
 			"x": 540,
-			"y": 305.0,
-			"width": 72,
-			"height": 5.25,
+			"y": 305.01300000000003,
+			"width": 66,
+			"height": 4.81529583333338,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1461,11 +1461,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 1085136290,
-			"version": 1,
-			"versionNonce": 1037543587,
+			"version": 4,
+			"versionNonce": 1446279194,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385646,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -1476,8 +1476,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					72,
-					-5.25
+					66,
+					-4.81529583333338
 				]
 			],
 			"lastCommittedPoint": null,
@@ -1486,7 +1486,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -1494,7 +1494,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
@@ -1507,7 +1507,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"type": "text",
 			"x": 546,
 			"y": 334,
-			"width": 46.800000000000004,
+			"width": 49.35595703125,
 			"height": 22.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -1547,10 +1547,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "QO4BaZEJ",
 			"type": "arrow",
-			"x": 420.0,
-			"y": 370,
-			"width": 0,
-			"height": 50,
+			"x": 420.0246436478652,
+			"y": 371.85724647118775,
+			"width": 0.014955466702758713,
+			"height": 46.901017308748976,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1566,11 +1566,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 475361269,
-			"version": 1,
-			"versionNonce": 1706347465,
+			"version": 4,
+			"versionNonce": 602039514,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385647,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -1581,8 +1581,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					0.0,
-					50
+					0.014955466702758713,
+					46.901017308748976
 				]
 			],
 			"lastCommittedPoint": null,
@@ -1590,7 +1590,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"elementId": "xDHSpfko",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					1
 				]
 			},
@@ -1598,7 +1598,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"elementId": "1FYwDqnO",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					0
 				]
 			},
@@ -1612,7 +1612,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"type": "text",
 			"x": 432,
 			"y": 378,
-			"width": 18.72,
+			"width": 19.16998291015625,
 			"height": 22.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -1652,10 +1652,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "c8fksZUC",
 			"type": "arrow",
-			"x": 420.0,
-			"y": 570,
-			"width": 0,
-			"height": 70.0,
+			"x": 420.0406352513574,
+			"y": 571.2417540278154,
+			"width": 0.03227903435680446,
+			"height": 62.75824597218457,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1671,11 +1671,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 1069863147,
-			"version": 1,
-			"versionNonce": 2114195147,
+			"version": 4,
+			"versionNonce": 112507290,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385648,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -1686,8 +1686,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					0.0,
-					70.0
+					0.03227903435680446,
+					62.75824597218457
 				]
 			],
 			"lastCommittedPoint": null,
@@ -1695,7 +1695,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"elementId": "1FYwDqnO",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					1
 				]
 			},
@@ -1703,7 +1703,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"elementId": "Ofb6lXEa",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					0
 				]
 			},
@@ -1716,9 +1716,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "sVv1ythO",
 			"type": "arrow",
 			"x": 220,
-			"y": 495.0,
+			"y": 495.015,
 			"width": 200,
-			"height": 352.25,
+			"height": 352.2580150000001,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1732,11 +1732,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"index": "b0Z",
 			"roundness": null,
 			"seed": 1809854216,
-			"version": 1,
-			"versionNonce": 1629792068,
+			"version": 4,
+			"versionNonce": 769554010,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385648,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -1748,15 +1748,15 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				],
 				[
 					-200,
-					0.0
+					-0.014999999999986358
 				],
 				[
 					-200,
-					352.25
+					352.235
 				],
 				[
-					-180,
-					352.25
+					-186,
+					352.2430150000001
 				]
 			],
 			"lastCommittedPoint": null,
@@ -1765,7 +1765,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -1773,7 +1773,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
@@ -1785,9 +1785,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "XcDyPO01",
 			"type": "arrow",
 			"x": 220,
-			"y": 495.0,
+			"y": 495.015,
 			"width": 200,
-			"height": 488.5,
+			"height": 488.50609,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1801,11 +1801,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"index": "b0a",
 			"roundness": null,
 			"seed": 1943821571,
-			"version": 1,
-			"versionNonce": 248866281,
+			"version": 4,
+			"versionNonce": 1781701402,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385648,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -1817,15 +1817,15 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				],
 				[
 					-200,
-					0.0
+					-0.014999999999986358
 				],
 				[
 					-200,
-					488.5
+					488.485
 				],
 				[
-					-180,
-					488.5
+					-186,
+					488.49109
 				]
 			],
 			"lastCommittedPoint": null,
@@ -1834,7 +1834,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -1842,7 +1842,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
@@ -1856,7 +1856,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"x": 1060,
 			"y": 720,
 			"width": 300,
-			"height": 92.0,
+			"height": 92,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#ffec99",
@@ -1872,8 +1872,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 44515872,
-			"version": 1,
-			"versionNonce": 1652845664,
+			"version": 2,
+			"versionNonce": 3694726,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -1897,7 +1897,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -1907,9 +1907,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "RZ7aOBqP",
 			"type": "text",
 			"x": 1065,
-			"y": 736.0,
-			"width": 224.64000000000001,
-			"height": 60.0,
+			"y": 736,
+			"width": 212.8462677001953,
+			"height": 60,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1948,10 +1948,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "6JOsULWI",
 			"type": "arrow",
-			"x": 800,
-			"y": 697.25,
-			"width": 260,
-			"height": 45.75,
+			"x": 806,
+			"y": 698.3169549999999,
+			"width": 248.01084651264068,
+			"height": 43.63057690355231,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1967,11 +1967,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 1636544939,
-			"version": 1,
-			"versionNonce": 1276964640,
+			"version": 4,
+			"versionNonce": 2049189850,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385649,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -1982,8 +1982,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					260,
-					45.75
+					248.01084651264068,
+					43.63057690355231
 				]
 			],
 			"lastCommittedPoint": null,
@@ -1992,7 +1992,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -2011,10 +2011,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "mqGm5LPm",
 			"type": "arrow",
-			"x": 800,
-			"y": 847.25,
-			"width": 260,
-			"height": 81.25,
+			"x": 806,
+			"y": 845.386398076923,
+			"width": 248,
+			"height": 77.50214615384596,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2030,11 +2030,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 1235608067,
-			"version": 1,
-			"versionNonce": 1637250910,
+			"version": 4,
+			"versionNonce": 1439046810,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385649,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -2045,8 +2045,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					260,
-					-81.25
+					248,
+					-77.50214615384596
 				]
 			],
 			"lastCommittedPoint": null,
@@ -2055,7 +2055,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -2063,7 +2063,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
@@ -2074,10 +2074,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "83j9Ylw8",
 			"type": "arrow",
-			"x": 800,
-			"y": 983.5,
-			"width": 260,
-			"height": 194.5,
+			"x": 806,
+			"y": 979.0200376923077,
+			"width": 248.1959511020077,
+			"height": 185.67789373365372,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2093,11 +2093,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 807234445,
-			"version": 1,
-			"versionNonce": 636725911,
+			"version": 4,
+			"versionNonce": 2060155226,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385650,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -2108,8 +2108,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					260,
-					-194.5
+					248.1959511020077,
+					-185.67789373365372
 				]
 			],
 			"lastCommittedPoint": null,
@@ -2118,7 +2118,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -2156,8 +2156,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 1293883610,
-			"version": 1,
-			"versionNonce": 1938268083,
+			"version": 2,
+			"versionNonce": 335974662,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -2181,7 +2181,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -2190,10 +2190,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "CsHVX0ve",
 			"type": "text",
-			"x": 1516.32,
-			"y": 750.0,
-			"width": 87.36,
-			"height": 30.0,
+			"x": 1524.22802734375,
+			"y": 750,
+			"width": 71.5439453125,
+			"height": 30,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2251,8 +2251,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 1453001496,
-			"version": 1,
-			"versionNonce": 1186229512,
+			"version": 2,
+			"versionNonce": 1077470298,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -2264,7 +2264,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -2273,10 +2273,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "7Pvy4wHP",
 			"type": "text",
-			"x": 1445.6,
-			"y": 902.0,
-			"width": 228.8,
-			"height": 25.0,
+			"x": 1442.5795974731445,
+			"y": 902,
+			"width": 234.84080505371094,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2315,10 +2315,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "LBe2QOuM",
 			"type": "arrow",
-			"x": 1360,
-			"y": 766.0,
-			"width": 80,
-			"height": 1.0,
+			"x": 1366,
+			"y": 765.934635,
+			"width": 74,
+			"height": 0.9196349999999711,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2334,11 +2334,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 2098963895,
-			"version": 1,
-			"versionNonce": 1278974009,
+			"version": 4,
+			"versionNonce": 948387354,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385651,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -2349,8 +2349,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					80,
-					-1.0
+					74,
+					-0.9196349999999711
 				]
 			],
 			"lastCommittedPoint": null,
@@ -2359,7 +2359,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -2367,7 +2367,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
@@ -2378,10 +2378,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "7yujbMmK",
 			"type": "arrow",
-			"x": 1560.0,
-			"y": 840,
-			"width": 0,
-			"height": 50,
+			"x": 1560.024280168515,
+			"y": 841.2302057360298,
+			"width": 0.006759831484941969,
+			"height": 42.7697942639702,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2397,11 +2397,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 591378306,
-			"version": 1,
-			"versionNonce": 1619633841,
+			"version": 4,
+			"versionNonce": 2079091418,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385652,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -2412,8 +2412,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					0.0,
-					50
+					0.006759831484941969,
+					42.7697942639702
 				]
 			],
 			"lastCommittedPoint": null,
@@ -2421,7 +2421,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"elementId": "ydUteBpl",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					1
 				]
 			},
@@ -2429,7 +2429,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"elementId": "hM4Jcfmk",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					0
 				]
 			},
@@ -2443,7 +2443,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"type": "text",
 			"x": 1570,
 			"y": 848,
-			"width": 37.44,
+			"width": 27.431961059570312,
 			"height": 22.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -2502,8 +2502,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 1102066924,
-			"version": 1,
-			"versionNonce": 1043014281,
+			"version": 2,
+			"versionNonce": 1329272282,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -2515,7 +2515,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -2524,9 +2524,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "DwFWwQ7u",
 			"type": "text",
-			"x": 1982.12,
+			"x": 1992.1560516357422,
 			"y": 733.25,
-			"width": 175.76000000000002,
+			"width": 155.68789672851562,
 			"height": 32.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -2604,9 +2604,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "cYRnw8qe",
 			"type": "text",
 			"x": 1905,
-			"y": 791.0,
-			"width": 93.60000000000001,
-			"height": 25.0,
+			"y": 791,
+			"width": 97.87992858886719,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2664,8 +2664,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 1956882412,
-			"version": 1,
-			"versionNonce": 1620123750,
+			"version": 2,
+			"versionNonce": 2039727110,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -2677,7 +2677,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -2687,9 +2687,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "rIGfP3rA",
 			"type": "text",
 			"x": 1905,
-			"y": 840.0,
-			"width": 135.20000000000002,
-			"height": 25.0,
+			"y": 840,
+			"width": 124.57989501953125,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2766,9 +2766,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "AsN5em0N",
 			"type": "text",
 			"x": 1905,
-			"y": 889.0,
-			"width": 114.4,
-			"height": 25.0,
+			"y": 889,
+			"width": 99.39994812011719,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2808,9 +2808,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "6cysZ99S",
 			"type": "arrow",
 			"x": 1680,
-			"y": 765.0,
-			"width": 220,
-			"height": 15.5,
+			"y": 765.015,
+			"width": 214,
+			"height": 15.086124545454481,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2826,11 +2826,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 290400766,
-			"version": 1,
-			"versionNonce": 1430517108,
+			"version": 4,
+			"versionNonce": 462290842,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385652,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -2841,8 +2841,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					220,
-					-15.5
+					214,
+					-15.086124545454481
 				]
 			],
 			"lastCommittedPoint": null,
@@ -2851,7 +2851,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -2859,7 +2859,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
@@ -2872,8 +2872,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"type": "text",
 			"x": 1692,
 			"y": 680,
-			"width": 177.84,
-			"height": 45.0,
+			"width": 159.8398895263672,
+			"height": 45,
 			"angle": 0,
 			"strokeColor": "#495057",
 			"backgroundColor": "transparent",
@@ -2931,8 +2931,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 2109161549,
-			"version": 1,
-			"versionNonce": 1110004692,
+			"version": 2,
+			"versionNonce": 1837033306,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -2944,7 +2944,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -2953,9 +2953,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "o79EfhKX",
 			"type": "text",
-			"x": 2647.76,
+			"x": 2656.3010864257812,
 			"y": 713.25,
-			"width": 324.48,
+			"width": 307.3978271484375,
 			"height": 32.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -3014,8 +3014,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 196560836,
-			"version": 1,
-			"versionNonce": 1383584273,
+			"version": 2,
+			"versionNonce": 586057606,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -3027,7 +3027,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -3037,9 +3037,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "UDRKKOLT",
 			"type": "text",
 			"x": 2385,
-			"y": 771.0,
-			"width": 665.6,
-			"height": 25.0,
+			"y": 771,
+			"width": 645.6975708007812,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3097,8 +3097,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 100673771,
-			"version": 1,
-			"versionNonce": 1253762555,
+			"version": 2,
+			"versionNonce": 2083184134,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -3110,7 +3110,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -3120,9 +3120,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "Oxkixiri",
 			"type": "text",
 			"x": 2385,
-			"y": 820.0,
-			"width": 239.20000000000002,
-			"height": 25.0,
+			"y": 820,
+			"width": 220.59983825683594,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3180,8 +3180,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 565284352,
-			"version": 1,
-			"versionNonce": 123231613,
+			"version": 2,
+			"versionNonce": 222341894,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -3193,7 +3193,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -3203,9 +3203,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "egoJsH75",
 			"type": "text",
 			"x": 2385,
-			"y": 869.0,
-			"width": 634.4,
-			"height": 25.0,
+			"y": 869,
+			"width": 574.1146240234375,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3263,8 +3263,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 1330767171,
-			"version": 1,
-			"versionNonce": 976198990,
+			"version": 2,
+			"versionNonce": 505648262,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -3276,7 +3276,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -3286,9 +3286,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "m6Ez8XLF",
 			"type": "text",
 			"x": 2385,
-			"y": 918.0,
-			"width": 603.2,
-			"height": 25.0,
+			"y": 918,
+			"width": 581.3545532226562,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3346,8 +3346,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 1563892464,
-			"version": 1,
-			"versionNonce": 372149239,
+			"version": 2,
+			"versionNonce": 1460337286,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -3359,7 +3359,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -3369,9 +3369,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "1bu1Xfks",
 			"type": "text",
 			"x": 2385,
-			"y": 967.0,
-			"width": 280.8,
-			"height": 25.0,
+			"y": 967,
+			"width": 283.2145690917969,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3448,9 +3448,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "q1s8U5e4",
 			"type": "text",
 			"x": 2385,
-			"y": 1016.0,
-			"width": 499.20000000000005,
-			"height": 25.0,
+			"y": 1016,
+			"width": 462.1745910644531,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3527,9 +3527,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "GXaeaS1t",
 			"type": "text",
 			"x": 2385,
-			"y": 1065.0,
-			"width": 613.6,
-			"height": 25.0,
+			"y": 1065,
+			"width": 583.074462890625,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3568,10 +3568,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "Kz2cTEJA",
 			"type": "arrow",
-			"x": 2240,
-			"y": 852.5,
-			"width": 140,
-			"height": 123.0,
+			"x": 2246,
+			"y": 847.2335142857143,
+			"width": 128,
+			"height": 112.45622857142871,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3587,11 +3587,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 1046894900,
-			"version": 1,
-			"versionNonce": 1547254859,
+			"version": 4,
+			"versionNonce": 569532698,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385653,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -3602,8 +3602,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					140,
-					-123.0
+					128,
+					-112.45622857142871
 				]
 			],
 			"lastCommittedPoint": null,
@@ -3612,7 +3612,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -3620,7 +3620,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
@@ -3650,8 +3650,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 502861460,
-			"version": 1,
-			"versionNonce": 1855166018,
+			"version": 2,
+			"versionNonce": 790386906,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -3663,7 +3663,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -3672,9 +3672,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "eV2s1IuO",
 			"type": "text",
-			"x": 2641.0,
+			"x": 2643.3270874023438,
 			"y": 1185.25,
-			"width": 338.0,
+			"width": 333.3458251953125,
 			"height": 32.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -3752,9 +3752,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "Wl24ENb3",
 			"type": "text",
 			"x": 2385,
-			"y": 1243.0,
-			"width": 197.6,
-			"height": 25.0,
+			"y": 1243,
+			"width": 191.95985412597656,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3812,8 +3812,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 855269822,
-			"version": 1,
-			"versionNonce": 1725160807,
+			"version": 2,
+			"versionNonce": 1407852934,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -3825,7 +3825,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -3835,9 +3835,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "B2Q0OeKb",
 			"type": "text",
 			"x": 2385,
-			"y": 1292.0,
-			"width": 364.0,
-			"height": 25.0,
+			"y": 1292,
+			"width": 354.9346923828125,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3876,10 +3876,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "27vxrNSU",
 			"type": "arrow",
-			"x": 2380,
-			"y": 979.5,
-			"width": 50,
-			"height": 222.0,
+			"x": 2374,
+			"y": 979.5043120000003,
+			"width": 44,
+			"height": 222.00519200000008,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3893,11 +3893,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"index": "b1K",
 			"roundness": null,
 			"seed": 1191332681,
-			"version": 1,
-			"versionNonce": 1035367216,
+			"version": 4,
+			"versionNonce": 1912286682,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385654,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -3908,16 +3908,16 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					-50,
-					0.0
+					-44,
+					-0.004312000000254557
 				],
 				[
-					-50,
-					222.0
+					-44,
+					221.99568799999975
 				],
 				[
 					0,
-					222.0
+					222.00087999999982
 				]
 			],
 			"lastCommittedPoint": null,
@@ -3926,7 +3926,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -3934,7 +3934,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
@@ -3964,8 +3964,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 21275705,
-			"version": 1,
-			"versionNonce": 1655965660,
+			"version": 2,
+			"versionNonce": 36399706,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -3977,7 +3977,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -3986,10 +3986,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "9UR78UNM",
 			"type": "text",
-			"x": 3461.2,
+			"x": 3465.3300704956055,
 			"y": 627.5,
-			"width": 197.6,
-			"height": 25.0,
+			"width": 189.33985900878906,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4047,8 +4047,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 526338874,
-			"version": 1,
-			"versionNonce": 1980651188,
+			"version": 2,
+			"versionNonce": 784604122,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -4060,7 +4060,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -4069,10 +4069,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "yKmQnp9R",
 			"type": "text",
-			"x": 3461.2,
-			"y": 771.0,
-			"width": 197.6,
-			"height": 25.0,
+			"x": 3465.8600692749023,
+			"y": 771,
+			"width": 188.2798614501953,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4130,8 +4130,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 606258830,
-			"version": 1,
-			"versionNonce": 1650221914,
+			"version": 2,
+			"versionNonce": 1459514714,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -4143,7 +4143,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -4152,10 +4152,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "0IecDE74",
 			"type": "text",
-			"x": 3482.0,
-			"y": 820.0,
-			"width": 156.0,
-			"height": 25.0,
+			"x": 3494.240058898926,
+			"y": 820,
+			"width": 131.51988220214844,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4213,8 +4213,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 826864613,
-			"version": 1,
-			"versionNonce": 1465248027,
+			"version": 2,
+			"versionNonce": 1689776218,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -4226,7 +4226,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -4235,10 +4235,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "1RKR95m3",
 			"type": "text",
-			"x": 3424.8,
-			"y": 869.0,
-			"width": 270.40000000000003,
-			"height": 25.0,
+			"x": 3437.448585510254,
+			"y": 869,
+			"width": 245.1028289794922,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4296,8 +4296,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 3
 			},
 			"seed": 1541994997,
-			"version": 1,
-			"versionNonce": 666765794,
+			"version": 2,
+			"versionNonce": 1348936154,
 			"isDeleted": false,
 			"boundElements": [
 				{
@@ -4313,7 +4313,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					"type": "arrow"
 				}
 			],
-			"updated": 1796826661263,
+			"updated": 1797161385642,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -4322,10 +4322,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "Dd3BBJNn",
 			"type": "text",
-			"x": 3440.4,
-			"y": 918.0,
-			"width": 239.20000000000002,
-			"height": 25.0,
+			"x": 3447.7200927734375,
+			"y": 918,
+			"width": 224.559814453125,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4364,10 +4364,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "emexaJzM",
 			"type": "arrow",
-			"x": 1560.0,
-			"y": 690,
-			"width": 1800.0,
-			"height": 50.0,
+			"x": 1560.0234914451619,
+			"y": 688.7698261962677,
+			"width": 1794,
+			"height": 48.76982619626767,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4381,11 +4381,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"index": "b1V",
 			"roundness": null,
 			"seed": 1259539171,
-			"version": 1,
-			"versionNonce": 1869305824,
+			"version": 4,
+			"versionNonce": 597621850,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385652,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -4396,12 +4396,12 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					0.0,
-					-50.0
+					-0.02349144516188062,
+					-48.76982619626767
 				],
 				[
-					1800.0,
-					-50.0
+					1793.9765085548381,
+					-48.76583952960107
 				]
 			],
 			"lastCommittedPoint": null,
@@ -4409,7 +4409,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"elementId": "ydUteBpl",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					0
 				]
 			},
@@ -4418,7 +4418,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
@@ -4431,7 +4431,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"type": "text",
 			"x": 1600,
 			"y": 600,
-			"width": 439.92,
+			"width": 409.43316650390625,
 			"height": 22.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -4471,10 +4471,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "3Jp9ls5H",
 			"type": "arrow",
-			"x": 3240,
-			"y": 783.5,
-			"width": 120,
-			"height": 0,
+			"x": 3246,
+			"y": 783.5048550000001,
+			"width": 108,
+			"height": 0.0008100000002286833,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4490,11 +4490,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 1071464353,
-			"version": 1,
-			"versionNonce": 1551895715,
+			"version": 4,
+			"versionNonce": 147612314,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385655,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -4505,8 +4505,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					120,
-					0.0
+					108,
+					-0.0008100000002286833
 				]
 			],
 			"lastCommittedPoint": null,
@@ -4515,7 +4515,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -4523,7 +4523,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
@@ -4534,10 +4534,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "09FHN6vy",
 			"type": "arrow",
-			"x": 3240,
-			"y": 832.5,
-			"width": 120,
-			"height": 0,
+			"x": 3246,
+			"y": 832.5048550000001,
+			"width": 108,
+			"height": 0.0008100000002286833,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4553,11 +4553,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 808550199,
-			"version": 1,
-			"versionNonce": 2058168198,
+			"version": 4,
+			"versionNonce": 1092157274,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385656,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -4568,8 +4568,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					120,
-					0.0
+					108,
+					-0.0008100000002286833
 				]
 			],
 			"lastCommittedPoint": null,
@@ -4578,7 +4578,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -4586,7 +4586,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
@@ -4597,10 +4597,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "brpPQA8j",
 			"type": "arrow",
-			"x": 3240,
-			"y": 930.5,
-			"width": 120,
-			"height": 0,
+			"x": 3246,
+			"y": 930.5048550000001,
+			"width": 108,
+			"height": 0.0008100000001149965,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4616,11 +4616,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 404779141,
-			"version": 1,
-			"versionNonce": 576018631,
+			"version": 4,
+			"versionNonce": 657720346,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385657,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -4631,8 +4631,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					120,
-					0.0
+					108,
+					-0.0008100000001149965
 				]
 			],
 			"lastCommittedPoint": null,
@@ -4641,7 +4641,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -4649,7 +4649,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
@@ -4660,10 +4660,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "UDuguIiI",
 			"type": "arrow",
-			"x": 3240,
-			"y": 881.5,
-			"width": 120,
-			"height": 0,
+			"x": 3246,
+			"y": 881.5048550000001,
+			"width": 108,
+			"height": 0.0008100000001149965,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4679,11 +4679,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 1629036152,
-			"version": 1,
-			"versionNonce": 39736987,
+			"version": 4,
+			"versionNonce": 1849771418,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385658,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -4694,8 +4694,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					120,
-					0.0
+					108,
+					-0.0008100000001149965
 				]
 			],
 			"lastCommittedPoint": null,
@@ -4704,7 +4704,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -4712,7 +4712,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
@@ -4723,10 +4723,10 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		{
 			"id": "reGMk4X3",
 			"type": "arrow",
-			"x": 3240,
-			"y": 1304.5,
-			"width": 120,
-			"height": 360.0,
+			"x": 3245.609317490596,
+			"y": 1287.6756306828481,
+			"width": 112.03068870475863,
+			"height": 336.0946194387843,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4742,11 +4742,11 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"type": 2
 			},
 			"seed": 3119699,
-			"version": 1,
-			"versionNonce": 1634013548,
+			"version": 4,
+			"versionNonce": 1158705370,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826661263,
+			"updated": 1797161385657,
 			"created": 1796826661263,
 			"link": null,
 			"locked": false,
@@ -4757,8 +4757,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 					0
 				],
 				[
-					120,
-					-360.0
+					112.03068870475863,
+					-336.0946194387843
 				]
 			],
 			"lastCommittedPoint": null,
@@ -4767,7 +4767,7 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -4788,8 +4788,8 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"type": "text",
 			"x": 1000,
 			"y": 1389,
-			"width": 1164.8,
-			"height": 75.0,
+			"width": 1097.9713134765625,
+			"height": 75,
 			"angle": 0,
 			"strokeColor": "#495057",
 			"backgroundColor": "transparent",
@@ -4832,7 +4832,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		"currentItemStrokeColor": "#1e1e1e",
 		"currentItemBackgroundColor": "transparent",
 		"currentItemFillStyle": "solid",
+		"currentItemStickynoteStrokeColor": "#1e1e1e",
 		"currentItemStrokeWidthKey": "medium",
+		"currentItemStrokeVariability": "constant",
 		"currentItemStrokeStyle": "solid",
 		"currentItemRoughness": 0,
 		"currentItemOpacity": 100,
@@ -4842,15 +4844,50 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 		"currentItemStartArrowhead": null,
 		"currentItemEndArrowhead": "arrow",
 		"currentItemArrowType": "round",
-		"scrollX": 100,
-		"scrollY": 450,
+		"currentItemFrameRole": null,
+		"scrollX": 387.0298619791919,
+		"scrollY": 251.07550170098742,
 		"zoom": {
-			"value": 0.4
+			"value": 0.604467
 		},
 		"currentItemRoundness": "round",
 		"gridSize": 20,
 		"gridStep": 5,
-		"gridModeEnabled": false
+		"gridModeEnabled": false,
+		"gridColor": {
+			"Bold": "rgba(179, 179, 179, 0.5)",
+			"Regular": "rgba(204, 204, 204, 0.5)"
+		},
+		"colorTopPicks": {
+			"elementStroke": null,
+			"elementBackground": null,
+			"bucketFill": null,
+			"stickyNoteStroke": null,
+			"stickyNoteBackground": null
+		},
+		"fontTopPicks": null,
+		"currentStrokeOptions": null,
+		"frameRendering": {
+			"enabled": true,
+			"clip": true,
+			"name": true,
+			"outline": true,
+			"markerName": true,
+			"markerEnabled": true
+		},
+		"objectsSnapModeEnabled": false,
+		"activeTool": {
+			"type": "hand",
+			"customType": null,
+			"locked": true,
+			"fromSelection": false,
+			"lastActiveTool": null
+		},
+		"disableContextMenu": false,
+		"bindingPreference": "enabled",
+		"isMidpointSnappingEnabled": true,
+		"boxSelectionMode": "contain",
+		"inputDevice": "auto"
 	},
 	"files": {}
 }
