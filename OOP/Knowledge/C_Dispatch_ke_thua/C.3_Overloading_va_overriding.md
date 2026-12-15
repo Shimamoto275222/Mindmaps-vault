@@ -1,6 +1,6 @@
 # C.3 Overloading và overriding
 
-Liên quan: [[oop_learning_plan]] · Trước: [[C.2_Virtual_mac_dinh_final_abstract]] · Sau: [[C.4_Thu_tu_khoi_tao]] · Nền: [[C.1_Static_dispatch_va_dynamic_dispatch#3. Klass và vtable]]
+Liên quan: [[oop_learning_plan]] · Trước: [[C.2_Virtual_mac_dinh_va_Override]] · Sau: [[C.4_Thu_tu_khoi_tao]] · Nền: [[C.1_Static_dispatch_va_dynamic_dispatch#3. Klass và vtable]]
 
 > - **Overload** (cùng tên, khác kiểu tham số) là **các method khác nhau** (descriptor khác nhau): mỗi method virtual có **ô vtable riêng**.
 > - Chọn overload = chọn method → **lúc compile**, theo **kiểu khai báo** của receiver và của đối số; javac ghi tên + descriptor vào `.class` **bên gọi**.
@@ -99,7 +99,7 @@ class SeniorKeeper extends Keeper {
 | 3. (2) chạy code của class nào? | `SeniorKeeper` không override `feed(Dog)` → ô chép từ cha → `Keeper.feed(Dog)` |
 | 4. (3): sao vào `SeniorKeeper.feed(Animal)`? | `feed(Animal)` cụ thể hơn `feed(Object)` → chọn `feed(Animal)`; object thật `SeniorKeeper` → bản override |
 | 5. Qua `k` và qua `s` có khi nào khác nhau? | Chỉ khi tập overload nhìn thấy khác nhau: qua `k` (kiểu `Keeper`) không thấy `feed(Object)`.<br>`s.feed("meat")` được, `k.feed("meat")` → `error: no suitable method found for feed(String)` |
-| 6. Java xét mọi overload, kể cả kế thừa (C#: chỉ xét method khai báo ở lớp con trước): đánh đổi gì? | Lớp cha (thư viện) lên bản mới thêm overload sát hơn → build lại là lời gọi trong lớp con / bên gọi **âm thầm đổi** sang method mới (mục 6) |
+| 6. Java xét mọi overload cùng lúc, kể cả kế thừa: đánh đổi gì? | Lớp cha (thư viện) lên bản mới thêm overload sát hơn → build lại là lời gọi trong lớp con / bên gọi **âm thầm đổi** sang method mới (mục 6) |
 
 ## 4. Quy tắc chọn overload
 
@@ -139,10 +139,9 @@ list.remove(Integer.valueOf(1));       // remove(Object) → xóa GIÁ TRỊ 1 �
 
 - Runtime chỉ tra theo **một** object: receiver, cái đứng trước dấu chấm → tên gọi *single dispatch*.
 - Đối số khai báo kiểu cha, object thật kiểu con → vẫn chạy overload của kiểu cha.
-- C#: `(dynamic)a` dời việc chọn overload sang runtime; Java không có `dynamic`.
 - Muốn chọn theo kiểu thật của cả đối số (*double dispatch* / *multiple dispatch*):
   - Pattern **Visitor** (GoF): dùng 2 lần gọi virtual để có double dispatch — để dành khi học design pattern.
-  - Java 21: `switch` theo kiểu (pattern matching) tự rẽ nhánh theo kiểu thật; hợp khi tập kiểu cố định (`sealed`, C.2 mục 4).
+  - Java 21: `switch` theo kiểu (pattern matching) tự rẽ nhánh theo kiểu thật; hợp khi tập kiểu cố định (`sealed`, C.2.1).
 
 ```java
 void feedByRealType(Keeper k, Animal a) {

@@ -1,12 +1,12 @@
 # D.6 SOLID tổng quan
 
-Liên quan: [[oop_learning_plan]] · Trước: [[D.5_Coupling_va_cohesion]] · Sau: [[E.1_Garbage_collector]] · Nền: [[D.4_Liskov_Substitution_Principle]], [[D.5_Coupling_va_cohesion]]
+Liên quan: [[oop_learning_plan]] · Trước: [[D.5_Coupling_va_cohesion]] · Sau: [[E.1_Garbage_collector]] · Chi tiết: [[D.6.1_IoC_DI_DIP]] · Nền: [[D.4_Liskov_Substitution_Principle]], [[D.5_Coupling_va_cohesion]]
 
 > - SOLID = 5 principle để khi yêu cầu đổi thì sửa ít chỗ, không làm vỡ code khác.
 > - O: thêm loại mới bằng cách thêm code (class mới), không sửa code cũ đã chạy.
 > - I: interface nhỏ, tách theo nhu cầu client; không bắt class cài method nó không làm được.
 > - S, L, D đã gặp ở D.4, D.5; D là DIP (Dependency **Inversion** Principle), không phải DI.
-> - IoC (ai điều khiển luồng) ≠ DI (dependency đưa vào từ đâu) ≠ DIP (dependency trỏ về đâu) — mục 5.
+> - IoC (ai điều khiển luồng) ≠ DI (dependency đưa vào từ đâu) ≠ DIP (dependency trỏ về đâu) — [[D.6.1_IoC_DI_DIP]].
 
 ## 1. Ví dụ
 
@@ -70,31 +70,6 @@ class BasicPrinter implements Device {               // máy chỉ in được
 - **O** — Open/Closed Principle (OCP): mục 2.
 - **L** — Liskov Substitution Principle (LSP): subtype giữ contract của supertype — [[D.4_Liskov_Substitution_Principle]].
 - **I** — Interface Segregation Principle (ISP): mục 3.
-- **D** — Dependency Inversion Principle (**DIP**, không phải DI): module cấp cao và chi tiết cùng phụ thuộc abstraction do phía cấp cao sở hữu → mũi tên phụ thuộc của chi tiết đổi chiều (mục 5).
+- **D** — Dependency Inversion Principle (**DIP**, không phải DI): module cấp cao và chi tiết cùng phụ thuộc abstraction do phía cấp cao sở hữu → mũi tên phụ thuộc của chi tiết đổi chiều ([[D.6.1_IoC_DI_DIP]]).
 - Nền cơ chế: dynamic dispatch (O, L), contract (L, I), coupling / cohesion (S, D).
 - Nguồn gốc: Robert C. Martin, "Design Principles and Design Patterns" (2000); Michael Feathers đặt tên SOLID (khoảng 2004).
-
-## 5. IoC, DI, DIP khác nhau
-
-| | Loại | Trả lời câu hỏi | Ví dụ đã học |
-| --- | --- | --- | --- |
-| IoC | Principle chung | **Ai điều khiển luồng chạy?**<br>Framework / lớp cha gọi code của mình | `Exporter.run` gọi `load` / `write` (D.1)<br>`sort` gọi `Comparator`; JVM gọi `main` |
-| DI | Kỹ thuật, một dạng IoC | **Dependency đưa vào từ đâu?**<br>Bên ngoài tạo rồi truyền vào, class không tự `new` | `Report` nhận store qua constructor (D.5) |
-| DIP | Principle thiết kế, chữ D của SOLID | **Dependency trỏ về đâu?**<br>Về abstraction, không về chi tiết | `Report` phụ thuộc `AmountSource`, không phụ thuộc `MySqlStore` |
-
-Chữ "Inversion" trong DIP:
-
-```
-Lối cũ:   Report ──► MySqlStore                    (cấp cao trỏ xuống chi tiết)
-
-DIP:      Report ──► AmountSource ◄── MySqlStore   (AmountSource thuộc phía Report)
-```
-
-- `AmountSource` do phía cấp cao định nghĩa (mô tả thứ `Report` cần) → `MySqlStore` phải trỏ lên để cài → mũi tên của chi tiết đổi chiều.
-- 2 vế: module cấp cao không phụ thuộc module cấp thấp, cả hai phụ thuộc abstraction; abstraction không phụ thuộc chi tiết, chi tiết phụ thuộc abstraction.
-
-- Đi chung nhưng tách được:
-  - DI mà không DIP: inject concrete (`Report(MySqlStore store)`, D.5 ban đầu) → vẫn coupling;
-  - IoC mà không DI: template method, callback.
-- Đủ cả ba: `Report` khai báo `AmountSource` (DIP) + nhận qua constructor (DI) + container / `Lab.main` tạo và nối (IoC).
-- DI container = công cụ tự động hoá DI: [[D.5_Coupling_va_cohesion#7. IoC, DI, DI container]].

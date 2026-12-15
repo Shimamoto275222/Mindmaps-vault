@@ -51,8 +51,7 @@ Luồng (2) c.describe()
 1. javac: c khai báo Circle → thấy describe (default kế thừa)
 2. chốt gọi virtual Circle.describe → JVM resolve ra ô 7
 3. ô 7 của Klass Circle trỏ code default IShape.describe
-4. this = object Circle → area() đi như bước 5 của (1)
-(C#: lỗi CS1061 — method có thân không chép xuống class) ^aMXJlcGU
+4. this = object Circle → area() đi như bước 5 của (1) ^aMXJlcGU
 
 Lời gọi x.m(…) ^dqyA5ZaP
 
@@ -575,9 +574,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"id": "aMXJlcGU",
 			"type": "text",
 			"x": 2845,
-			"y": -84,
+			"y": -71.5,
 			"width": 590.3543701171875,
-			"height": 150,
+			"height": 125,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -600,9 +599,9 @@ Class viết trùng tên method default (c()): sơ đồ D.1.1_Default_trung_ten
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "Luồng (2) c.describe()\n1. javac: c khai báo Circle → thấy describe (default kế thừa)\n2. chốt gọi virtual Circle.describe → JVM resolve ra ô 7\n3. ô 7 của Klass Circle trỏ code default IShape.describe\n4. this = object Circle → area() đi như bước 5 của (1)\n(C#: lỗi CS1061 — method có thân không chép xuống class)",
-			"rawText": "Luồng (2) c.describe()\n1. javac: c khai báo Circle → thấy describe (default kế thừa)\n2. chốt gọi virtual Circle.describe → JVM resolve ra ô 7\n3. ô 7 của Klass Circle trỏ code default IShape.describe\n4. this = object Circle → area() đi như bước 5 của (1)\n(C#: lỗi CS1061 — method có thân không chép xuống class)",
-			"originalText": "Luồng (2) c.describe()\n1. javac: c khai báo Circle → thấy describe (default kế thừa)\n2. chốt gọi virtual Circle.describe → JVM resolve ra ô 7\n3. ô 7 của Klass Circle trỏ code default IShape.describe\n4. this = object Circle → area() đi như bước 5 của (1)\n(C#: lỗi CS1061 — method có thân không chép xuống class)",
+			"text": "Luồng (2) c.describe()\n1. javac: c khai báo Circle → thấy describe (default kế thừa)\n2. chốt gọi virtual Circle.describe → JVM resolve ra ô 7\n3. ô 7 của Klass Circle trỏ code default IShape.describe\n4. this = object Circle → area() đi như bước 5 của (1)",
+			"rawText": "Luồng (2) c.describe()\n1. javac: c khai báo Circle → thấy describe (default kế thừa)\n2. chốt gọi virtual Circle.describe → JVM resolve ra ô 7\n3. ô 7 của Klass Circle trỏ code default IShape.describe\n4. this = object Circle → area() đi như bước 5 của (1)",
+			"originalText": "Luồng (2) c.describe()\n1. javac: c khai báo Circle → thấy describe (default kế thừa)\n2. chốt gọi virtual Circle.describe → JVM resolve ra ô 7\n3. ô 7 của Klass Circle trỏ code default IShape.describe\n4. this = object Circle → area() đi như bước 5 của (1)",
 			"fontSize": 20,
 			"fontFamily": 5,
 			"textAlign": "left",

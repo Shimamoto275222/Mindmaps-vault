@@ -7,7 +7,7 @@ Liên quan: [[oop_learning_plan]] · Tách từ: [[A.1_Value_type_va_reference_t
 >   - Reference type → copy **reference** (cùng trỏ 1 object).
 > - Getter / setter là method bình thường → getter = `return` (copy ra), setter = tham số (copy vào).
 >   - Field kiểu reference → getter đưa **chính object bên trong** ra ngoài, bên gọi sửa được.
-> - Java **không có** cách nào "không copy" (không có `ref`).
+> - Java **không có** chỗ nào "không copy": không có cách đưa **chính biến** sang chỗ khác.
 
 ```java
 import java.util.*;
@@ -50,11 +50,10 @@ class Holder {
 | Gán (A.1) | `b = a;` | copy giá trị → ô riêng | copy reference → cùng 1 object |
 | Truyền tham số (A.3) | `m(a)` | copy giá trị | copy reference |
 | `return` (A.6) | `return a;` | copy giá trị | copy reference |
-| Lambda capture (A.2) | `() -> a` | copy giá trị lúc tạo lambda | copy reference |
+| Lambda capture (A.2.1) | `() -> a` | copy giá trị lúc tạo lambda | copy reference |
 
-- Java **không có** `ref` local / tham số `ref` / `ref` return → không có chỗ nào "không copy".
-- Lambda capture đòi biến **effectively final** chính vì nó là bản copy (A.2).
-- C#: có `ref` ở cả 3 chỗ để truyền chính biến thay cho bản copy.
+- Tham số, biến cục bộ, giá trị trả về đều là **ô riêng** nhận bản copy, không bao giờ là bí danh của ô nhớ khác → không có chỗ nào "không copy".
+- Lambda capture đòi biến **effectively final** chính vì nó là bản copy (A.2.1).
 
 ## 2. Hệ quả
 - **Nguyên thuỷ**: mỗi lần đi qua 1 trong 4 chỗ là thêm một bản riêng → sửa bản copy thì bản gốc không đổi.
@@ -68,4 +67,3 @@ class Holder {
 - ⭐ Setter / constructor nhận reference cũng vậy: lưu thẳng tham số → bên gọi vẫn giữ reference, sửa sau đó thì object bên trong đổi theo.
   - Chặn: copy phòng thủ khi nhận vào (`this.items = List.copyOf(items);`, B.4).
 - `final` trên field chỉ cấm **gán lại** ô `items`, không cấm **sửa** List nó trỏ tới.
-- C#: struct sau property là bản copy nên sửa không có tác dụng — Java không có struct, bẫy ngược lại là **lộ object mutable**.

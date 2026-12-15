@@ -54,7 +54,6 @@ Slot biến cục bộ (`main` là `static`): 0 = `args`, 1 = `a`, 2 = `boxed`, 
 | `astore_3` | `[]` | `Integer` → `Object`: mở rộng reference, **không** cần lệnh nào |
 
 - ⭐ `valueOf` là method Java bình thường (cache nằm trong code của nó) — không phải lệnh riêng của JVM.
-- C#: CLR có lệnh `box` riêng, luôn tạo hộp mới.
 
 ## 2. (4), (5), (12) unbox: `checkcast` + `intValue`
 (4) `int b = (int) o;`:

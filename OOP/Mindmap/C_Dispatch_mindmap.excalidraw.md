@@ -60,7 +60,7 @@ k: Keeper · d: Dog → feed(Dog) cụ thể hơn feed(Animal)
 (A3) s.feed(d)
 s: SeniorKeeper → xét MỌI overload, cả kế thừa:
 feed(Animal), feed(Dog), feed(Object)
-→ feed(Dog) cụ thể nhất (C#: chọn feed(object)) ^uiRfChjb
+→ feed(Dog) cụ thể nhất ^uiRfChjb
 
 ⛔ JAVAC DỪNG
 ghi vào Lab.class: tên method,
@@ -1095,9 +1095,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"link": null,
 			"locked": false,
 			"hasTextLink": false,
-			"text": "(A3) s.feed(d)\ns: SeniorKeeper → xét MỌI overload, cả kế thừa:\nfeed(Animal), feed(Dog), feed(Object)\n→ feed(Dog) cụ thể nhất (C#: chọn feed(object))",
-			"rawText": "(A3) s.feed(d)\ns: SeniorKeeper → xét MỌI overload, cả kế thừa:\nfeed(Animal), feed(Dog), feed(Object)\n→ feed(Dog) cụ thể nhất (C#: chọn feed(object))",
-			"originalText": "(A3) s.feed(d)\ns: SeniorKeeper → xét MỌI overload, cả kế thừa:\nfeed(Animal), feed(Dog), feed(Object)\n→ feed(Dog) cụ thể nhất (C#: chọn feed(object))",
+			"text": "(A3) s.feed(d)\ns: SeniorKeeper → xét MỌI overload, cả kế thừa:\nfeed(Animal), feed(Dog), feed(Object)\n→ feed(Dog) cụ thể nhất",
+			"rawText": "(A3) s.feed(d)\ns: SeniorKeeper → xét MỌI overload, cả kế thừa:\nfeed(Animal), feed(Dog), feed(Object)\n→ feed(Dog) cụ thể nhất",
+			"originalText": "(A3) s.feed(d)\ns: SeniorKeeper → xét MỌI overload, cả kế thừa:\nfeed(Animal), feed(Dog), feed(Object)\n→ feed(Dog) cụ thể nhất",
 			"fontSize": 22,
 			"fontFamily": 5,
 			"textAlign": "left",

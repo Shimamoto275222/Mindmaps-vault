@@ -236,7 +236,6 @@ ngăn 4:  [ ]
 
 - ⭐ Collection viết sẵn (`HashMap`, `ArrayList.contains`, `stream().distinct()`…) chỉ gọi `equals(Object)`.
   - Generic bị **erasure** (A.5): lúc chạy key chỉ là `Object` → không có cách gọi `equals(Point)`.
-  - C#: `IEquatable<T>.Equals(T)` được collection gọi thật (generic reified) → Java không có interface tương đương.
 - (9) dù `hashCode` đúng (cùng ngăn, hash khớp) vẫn `false` — `equals` thật sự chạy là bản identity.
 - Chặn bằng `@Override`: javac kiểm tra method có ghi đè method nào của lớp cha không → báo `error: method does not override or implement a method from a supertype`.
   - ⭐ Luôn ghi `@Override` trên `equals` / `hashCode` / `toString`.

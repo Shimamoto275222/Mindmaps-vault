@@ -57,7 +57,6 @@ p [●]──► Product                ArrayList<String> [sale, new, hot]
 - Không có setter: bên ngoài không gán được, nhưng method trong class vẫn gán được nếu field không `final`.
 - ⭐ Khoá **biến**, không khoá **object** — cùng lý do sửa object qua tham số thì bên ngoài vẫn thấy (A.3).
   - `final List<String> tags` → `tags = …` bị cấm, `tags.add(…)` vẫn chạy.
-- C#: `readonly` / `{ get; }` cũng chỉ khoá field như `final`.
 
 ## 2. Defensive copy — 2 chiều
 
@@ -74,7 +73,7 @@ p [●]──► Product                ArrayList<String> [sale, new, hot]
 | copy mỗi lần get: `new ArrayList<>(tags)` | Không ảnh hưởng object | sửa được bản copy, nhưng tốn 1 lần copy mỗi lần đọc |
 | ⭐ field đã là `List.copyOf(…)` → trả thẳng | Không — `UnsupportedOperationException` | copy **một lần** lúc nhận vào; trả ra an toàn sẵn |
 
-- ⭐ Java không có interface collection chỉ đọc (như `IReadOnlyList` của C#) → **kiểu khai báo không bảo vệ gì**; phải là **object** không sửa được.
+- ⭐ Java không có interface collection chỉ đọc → **kiểu khai báo không bảo vệ gì**; phải là **object** không sửa được.
   - Bên gọi luôn ép được về class thật của object — giấu bằng kiểu khai báo chỉ chặn được người "ngoan".
 
 ```java

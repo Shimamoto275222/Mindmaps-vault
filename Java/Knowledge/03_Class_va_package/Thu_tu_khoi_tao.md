@@ -1,6 +1,6 @@
 # Thu_tu_khoi_tao
 
-Liên quan: [[core_java_practice_plan]] · chi tiết, `this(...)`, thời điểm khởi tạo class: [[C.4_Thu_tu_khoi_tao]] · static / instance: [[0.1_Class_va_object]]
+Liên quan: [[core_java_practice_plan]] · chi tiết, `this(...)`, thời điểm khởi tạo class: [[C.4_Thu_tu_khoi_tao]] · static / instance: [[0.1_Class_va_object]] · Load / Link / Initialize: [[0.0_Tu_code_Java_toi_luc_chay]]
 
 ```java
 class Lab {
@@ -73,3 +73,18 @@ new Child()
 
 - ⇒ Field của một class luôn gán **trước** thân constructor của chính class đó; cả hai chạy từ cha xuống con.
 - Constructor bắt đầu bằng `this(...)` bỏ bước 2 (constructor được gọi tới đã làm).
+
+## 3. Toàn cảnh `new Child()` lần đầu
+
+```
+① Load        → tạo Klass của Parent, Child (cha nạp trước)
+② Link        → verify…
+③ Initialize  → <clinit>: static field initializer + static { }        (chỉ lần đầu — mục 1)
+④ new         → cấp bộ nhớ, field = 0 / null / false, ghi klass pointer → Child
+⑤ constructor → Child() → super() → Parent() …                         (mục 2)
+```
+
+- Klass có từ bước Load; Initialize chỉ chạy phần static, không tạo Klass. Mỗi class một Klass, mọi object trỏ chung.
+- Klass pointer ghi ở ④, **trước** mọi constructor → trong `Parent()`, `this` đã là `Child`; constructor không đổi kiểu object.
+- ⇒ `Parent()` gọi method bị `Child` override → chạy bản của `Child` (tra vtable của `Child`), lúc field của `Child` còn
+  0 / `null` — kể cả field `final` và field có initializer. Chi tiết: [[C.5_Goi_virtual_method_trong_constructor]].

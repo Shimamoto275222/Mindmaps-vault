@@ -1,6 +1,6 @@
 # D.1.2 Abstract class
 
-Liên quan: [[oop_learning_plan]] · Tách từ: [[D.1_Interface_va_abstract_class]] · Trước: [[D.1.1_Interface]] · Nền: [[C.2_Virtual_mac_dinh_final_abstract]] (`abstract`: ô vtable có, code chưa có), [[C.1_Static_dispatch_va_dynamic_dispatch]] (vtable)
+Liên quan: [[oop_learning_plan]] · Tách từ: [[D.1_Interface_va_abstract_class]] · Trước: [[D.1.1_Interface]] · Nền: [[C.2.3_Abstract]] (`abstract`: ô vtable có, code chưa có), [[C.1_Static_dispatch_va_dynamic_dispatch]] (vtable)
 
 > - Abstract class nằm **trong chuỗi kế thừa** → có field, constructor như class thường.
 > - Method thường của nó được lớp con **kế thừa thành member** → gọi qua biến kiểu lớp con được (default method của interface cũng vậy).
@@ -50,7 +50,7 @@ class Circle extends Shape {
   - field instance + constructor;
   - method `protected` / package-private: giấu bước riêng khỏi bên ngoài (method interface ngầm `public`);
   - method `final`: khoá khung, lớp con không override được (default method không `final` được).
-- Method `abstract`: ô vtable có, code chưa có ([[C.2_Virtual_mac_dinh_final_abstract]]):
+- Method `abstract`: ô vtable có, code chưa có ([[C.2.3_Abstract]]):
   - lớp con không abstract bắt buộc override → thiếu thì `error: Circle is not abstract and does not override abstract method area() in Shape`;
   - không `new` được abstract class → `error: Shape is abstract; cannot be instantiated`.
 - Abstract class không bắt buộc có method `abstract`: `abstract` ở class chỉ để chặn `new`.
@@ -61,7 +61,6 @@ class Circle extends Shape {
 - Thêm `protected abstract boolean validate(String data);` vào abstract class:
   - người dùng build lại → lỗi compile ở mọi lớp con chưa override (`… is not abstract and does not override abstract method validate(String) in Exporter`);
   - không build lại, chỉ thay file `.jar` thư viện (như C.3) → JVM vẫn nạp lớp con bình thường, ô vtable `validate` trỏ method abstract → chỉ khi **gọi** `validate` (vd `run()` bản 2.0 gọi nó) mới ném `AbstractMethodError`.
-  - C#: CLR báo `TypeLoadException` ngay lúc nạp lớp con.
 - ⭐ Không vỡ: method có thân mặc định `protected boolean validate(String data) { return true; }`.
   - Mọi instance method Java mặc định đã virtual → không cần từ khoá gì thêm.
   - Lớp con cũ không override → ô vtable giữ bản của cha (C.1) → chạy như cũ.
@@ -104,7 +103,7 @@ class Exporter {                                         // concrete: phần ch�
 - Abstract dù không có method `abstract` nào: `java.awt.event.MouseAdapter` toàn method rỗng, `abstract` chỉ để chặn `new MouseAdapter()` vô nghĩa — lớp con override method mình cần.
 - Class không thiết kế cho kế thừa → đừng làm lớp cha, khoá bằng `final` (vd `String`, `Integer`).
   - Joshua Bloch, *Effective Java* Item 19: "Design and document for inheritance or else prohibit it".
-  - Java cần chú ý hơn C#: mọi method mặc định virtual → class không `final` là mở cho override khắp nơi (D.3).
+  - Mọi method mặc định virtual → class không `final` là mở cho override khắp nơi (D.3).
 - Giá của abstract:
   - không `new` trực tiếp được → thử nhanh / viết test phải tạo lớp con (hoặc anonymous class `new Shape() { … }`);
   - đã phát hành dạng concrete rồi đổi sang abstract → thay đổi gây vỡ (mọi chỗ `new Base()` lỗi).

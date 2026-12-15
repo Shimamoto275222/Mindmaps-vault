@@ -2,8 +2,8 @@
 
 Liên quan: [[oop_learning_plan]] · Trước: [[A.5_Boxing_va_generics]] · Sau: [[B.1_Identity_va_equality]] · Nền: [[A.3_Truyen_tham_so]] · Chi tiết: [[A.1.1_Quy_tac_copy_gan_tham_so_return]] · [[A.6.1_Mang_va_List]] · Sâu hơn: [[B.4_Immutability]] · [[B.5_Record]] · Bytecode: [[A.6.2_Bytecode_bien_va_tham_chieu]]
 
-> - Java không có struct → biến kiểu class, phần tử mảng, phần tử list chỉ giữ **reference**; gán / truyền / return đều copy **reference**, không bao giờ copy object.
-> - Bẫy "sửa nhầm bản copy" của struct C# biến mất; bẫy của Java là ngược lại — **aliasing**: nhiều biến trỏ **một** object mutable → sửa qua biến này thấy ở biến kia.
+> - Biến kiểu class, phần tử mảng, phần tử list chỉ giữ **reference**; gán / truyền / return đều copy **reference**, không bao giờ copy object.
+> - Bẫy chính là **aliasing**: nhiều biến trỏ **một** object mutable → sửa qua biến này thấy ở biến kia.
 >   - `Point p = list.get(0); p.x = 5;` sửa luôn phần tử trong list.
 > - `final` chỉ khoá **biến** (không cho trỏ sang object khác), không khoá **object** nó trỏ tới.
 > - Cần bản độc lập → **copy** (copy constructor; class tự copy khi nhận vào / đưa ra = defensive copy).
@@ -146,13 +146,11 @@ q    [●]───────────────────────�
 - **Aliasing** = 2 biến (field, phần tử…) trở lên cùng trỏ **một** object → mỗi biến là một "bí danh" của object đó.
 - ⭐ Sửa qua bí danh nào cũng thấy ở mọi bí danh khác — đúng thứ ta muốn khi cố ý chia sẻ, là bug khi tưởng mình đang cầm bản riêng.
 - `h.getProp().x = 1` chỉ gọi **getter**, không gọi setter — nhưng vẫn sửa được ruột `Holder` vì getter để lộ reference (cách chặn: Câu 4).
-- C#: với struct, getter / indexer trả **bản copy** → (2), (3) sửa bản copy rồi mất.
 - Bytecode từng lệnh, theo dõi stack: [[A.6.2_Bytecode_bien_va_tham_chieu]].
 
-## 2. Câu 2: không có "bản copy tạm" — trừ primitive và wrapper
+## 2. Câu 2: kết quả method là giá trị, không phải biến
 - (5) `list.get(0).x = 9;` ✅: `get(0)` trả reference, `.x` là field của object trên heap → là **biến** → gán được, sửa thật.
-- Kết quả của method luôn là **giá trị**: primitive, hoặc reference trỏ tới object thật → không có "object tạm" nào để sửa nhầm.
-- C#: struct mutable sau property / indexer gây lỗi compile hoặc bug âm thầm — Java không có struct nên không có lỗi này.
+- Kết quả của method luôn là **giá trị**: primitive, hoặc reference trỏ tới object thật → sửa field qua reference đó là sửa object thật.
 
 | Dòng | Compile? | Vì sao |
 | --- | --- | --- |
@@ -162,7 +160,7 @@ q    [●]───────────────────────�
 | `arr[0].x = 5` | ✅ sửa thật | |
 | `nums.get(0)++` (`List<Integer>`) | ❌ `error: unexpected type`<br>`required: variable`, `found: value` | kết quả method là **giá trị**, không phải biến → không có chỗ để ghi lại |
 
-- "Giá trị tạm" chỉ còn gặp ở **primitive** và object **immutable** (`Integer`, `String`):
+- Chỉ vướng khi phần tử là **primitive** hoặc object **immutable** (`Integer`, `String`):
   - Không method nào sửa được hộp `Integer` → muốn đổi phải ghi lại: `nums.set(0, nums.get(0) + 1)` (A.6.1).
 - Bẫy "quên gán lại" với object immutable — javac không cảnh báo:
   ```java
@@ -192,7 +190,6 @@ x [●]──┘  (tham số của bump, chỉ sống trong lúc bump chạy)
 ```
 
 - Gán object vào biến kiểu interface chỉ đổi **kiểu khai báo** (biến được gọi method nào), không tạo object mới, không copy.
-- C#: struct gán vào interface → **box bản copy** → `c` và hộp tách rời → `1 2`.
 - ⭐ Bẫy thật: method nhận object mutable rồi sửa → người gọi bị đổi dữ liệu "từ xa":
   ```java
   void normalize(List<String> names) { names.replaceAll(String::trim); }   // sửa luôn list của người gọi
@@ -210,8 +207,7 @@ x [●]──┘  (tham số của bump, chỉ sống trong lúc bump chạy)
 | `ro = new Counter();` | ❌ `error: cannot assign a value to final variable ro` |
 | `ro.increment();` | ✅ sửa object thật — `final` không bảo vệ ruột object |
 
-- C#: field `readonly` kiểu struct → compiler tạo **defensive copy** ngầm rồi gọi method trên bản copy → `0`.
-- Java cũng có **defensive copy**, nhưng là **lập trình viên tự viết** để class giữ trạng thái riêng:
+- Muốn class giữ trạng thái riêng → **defensive copy**, lập trình viên tự viết:
 
 ```java
 class Lab {
@@ -286,7 +282,7 @@ record Point(int x, int y) {
 | Câu 4: field `final` vẫn bị sửa ruột, getter để lộ ruột | trả thẳng reference vẫn an toàn, không cần defensive copy |
 
 - Rủi ro còn lại: quên gán kết quả (`d.plusDays(1);`) — dễ thấy hơn vì có giá trị trả về bị bỏ.
-- Tương lai: **value class** (JEP 401, Project Valhalla — preview, chưa có trong JDK 25) — object không có identity, JVM được phép copy / trải phẳng như struct, nhưng bắt buộc immutable nên không mang theo bẫy sửa bản copy của C#.
+- Tương lai: **value class** (JEP 401, Project Valhalla — preview, chưa có trong JDK 25) — object không có identity, JVM được phép copy / trải phẳng vào object chứa nó; bắt buộc immutable nên copy hay chia sẻ đều như nhau.
 
 ## 6. Aliasing ngoài thực tế
 - Ví dụ `Point` / `Counter` dựng ra để luyện cơ chế — nhưng bẫy aliasing gặp thật ngay trong JDK:

@@ -1,10 +1,13 @@
 # E.1 Garbage collector
 
-Liên quan: [[oop_learning_plan]] · Trước: [[D.6_SOLID_tong_quan]] · Sau: [[E.2_GC_quan_ly_gi]] · Nền: [[0.1_Class_va_object]] (static field nằm trong object `Class`), [[A.2_Stack_va_heap]]
+Liên quan: [[oop_learning_plan]] · Trước: [[D.6_SOLID_tong_quan]] · Sau: [[E.2_GC_quan_ly_gi]] · Nền: [[0.1.3_Static_field_va_static_initializer]] (static field nằm trong object `Class`), [[A.2_Stack_va_heap]]
 
 > - GC dò từ **GC roots**: object dò tới được thì sống, còn lại là rác — không đếm reference.
 > - Vòng tham chiếu (A ⇄ B) không root nào tới → vẫn bị thu.
-> - Field `static` là root → object nó giữ sống suốt chương trình (dạng leak hay gặp, E.5).
+> - GC roots chính: biến local / tham số trong các frame trên stack; field `static`.
+>   - Field `static` nằm trong object `Class` trên **heap**, không phải Metaspace (Metaspace chứa Klass).
+>   - Object `Class` do class loader giữ → object field `static` trỏ tới sống suốt chương trình (dạng leak hay gặp, E.5).
+> - `list.add(c)` copy reference vào list; `c = null` chỉ ghi `null` vào biến → object còn đường từ root thì vẫn sống.
 > - Heap chia young / old: đa số object chết trẻ → dọn young thường xuyên, rẻ.
 > - G1 (mặc định, Java 21): heap chia region; object lớn hơn nửa region = humongous.
 
@@ -52,7 +55,7 @@ class Node {
 
 - GC roots:
   - biến local, tham số trong các frame đang chạy trên stack của mọi thread;
-  - field `static` (nằm trong object `Class`, class loader giữ — [[0.1_Class_va_object]]);
+  - field `static` (nằm trong object `Class`, class loader giữ — [[0.1.3_Static_field_va_static_initializer]]);
   - thread đang sống, reference do code native giữ.
 - Dò từ roots theo reference → đánh dấu object tới được = sống; không tới được = rác.
 - Không dùng reference counting: đếm thì A, B mỗi cái còn 1 reference → không bao giờ thu (leak vòng).

@@ -2,11 +2,11 @@
 
 Liên quan: [[oop_learning_plan]] · Tách từ: [[A.6_Object_mutable_va_aliasing]] · [[A.6.1_Mang_va_List]] · Nền: [[0.0.1_Doc_bytecode_may_stack]] · [[A.5.1_Bytecode_generic_erasure]] (`checkcast`)
 
-> - Stack của JVM chỉ chứa **primitive** hoặc **reference** — không có kiểu "địa chỉ ô nhớ", không có lệnh như `ldflda` / `ldelema` của C#.
+> - Stack của JVM chỉ chứa **primitive** hoặc **reference** — không có kiểu "địa chỉ ô nhớ", không có lệnh lấy địa chỉ field / phần tử mảng.
 > - Ghi field: `putfield` lấy **objectref** + giá trị từ stack, ghi thẳng vào object trên heap; đọc field: `getfield`.
 > - Mảng có lệnh riêng theo kiểu phần tử: `iaload` / `iastore` (`int[]`), `aaload` / `aastore` (mảng reference)…
 > - Lấy object qua đường nào (field, getter, `list.get`, ô mảng) thì stack cũng chỉ có **cùng một reference** → `putfield` luôn trúng object thật.
->   - ⇒ Không có chỗ nào sinh "bản copy" như struct C#.
+>   - ⇒ Không có chỗ nào sinh bản copy của object.
 > - `arr[0]++` = `iaload` + `iadd` + `iastore` trên **cùng một ô**; kết quả method thì không có lệnh nào để "ghi ngược" → `nums.get(0)++` bị javac chặn.
 
 ```java
@@ -54,7 +54,6 @@ class Holder {
 | `putfield Point.x:I` | `[]` | lấy objectref + `1`, ghi vào field `x` của object trên heap → `1` |
 
 - `putfield` cần **objectref** (reference tới object), không cần địa chỉ field — JVM tự tính vị trí field trong object.
-- C#: struct cần **địa chỉ** field (`ldflda`) để gọi method / ghi field; Java không có lệnh đó.
 
 ## 2. (2)(3) getter và `list.get(0)` — method trả reference
 (2) `h.getProp().x = 1`:
@@ -80,7 +79,6 @@ class Holder {
 | `putfield Point.x:I` | `[]` | sửa object mà list cũng đang trỏ → `list.get(0).x` = `5` |
 
 - ⭐ So (1), (2), (3): chỉ khác **lệnh lấy reference** (`getfield` / `invokevirtual` / `invokeinterface` + `checkcast`), lệnh ghi đều là `putfield` trên objectref → đều sửa thật.
-- C#: (2), (3) trên struct phải `stloc temp` + `ldloca temp` → sửa bản copy.
 - `list.get(0).x = 9` (A.6 dòng (5)) y hệt (3), chỉ bỏ cặp `astore_3` / `aload_3`.
 
 ## 3. (4) Phần tử mảng — lệnh riêng cho mảng
@@ -158,4 +156,3 @@ class Holder {
 - `final` chỉ là cờ `ACC_FINAL` trên field: javac chỉ cho `putfield Holder.ro` trong constructor.
   - JVM cũng chặn `putfield` vào field `final` ngoài constructor của chính class đó (`IllegalAccessError`).
 - `final` không ảnh hưởng lệnh **đọc** (`getfield`) hay lệnh gọi method trên object → object vẫn sửa được.
-- C#: field `readonly` kiểu struct → IL dùng `ldfld` (copy) thay `ldflda` → defensive copy; Java chỉ có một cách đọc field là `getfield` lấy reference.

@@ -8,7 +8,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[B.4_Immutability]] · Sau: [[C.
 >   - field **`private final`** + **canonical constructor** + accessor `amount()` / `currency()` (không phải `getAmount`).
 >   - `equals` / `hashCode` theo **từng component** (đúng contract B.2), `toString`.
 > - Vẫn là **reference type**: `equals` so giá trị, nhưng `==` **vẫn so identity** (B.1 — Java không overload toán tử).
-> - Không có `with`: muốn "đổi" thì tạo record mới.
+> - Muốn "đổi" thì tạo record mới.
 > - Immutable **nông**: component `List` mutable vẫn sửa được, và sửa thì **hash đổi theo** → copy ở compact constructor.
 > - Dùng cho value object / DTO / message; không dùng cho entity (JPA).
 
@@ -30,7 +30,7 @@ class Lab {
         System.out.println(a);                   // (4) Money[amount=10, currency=VND]
         System.out.println(a.amount());          // (5) 10
 
-        var c = new Money(20, a.currency());     // không có with → tạo object mới
+        var c = new Money(20, a.currency());     // muốn đổi → tạo object mới
         System.out.println(a.amount());          // (6) 10
     }
 }
@@ -41,7 +41,7 @@ record Money(long amount, String currency) {}
 | Câu hỏi | Đáp |
 | --- | --- |
 | 1. (1)–(6) in gì? | `false` · `true` · `true` · `Money[amount=10, currency=VND]` · `10` · `10` |
-| 2. Sao (1) vẫn `false`? | `==` trên reference luôn so identity (B.1); record chỉ sinh `equals` / `hashCode`, không đổi được `==`.<br>C#: record sinh cả `==` → ra `True` |
+| 2. Sao (1) vẫn `false`? | `==` trên reference luôn so identity (B.1); record chỉ sinh `equals` / `hashCode`, không đổi được `==` |
 | 3. javac sinh gì để (2), (3) ra `true`? | override `equals` + `hashCode` theo từng component |
 | 4. Muốn đổi `amount` thì sao? | Field `final`, không setter → tạo record mới: `new Money(20, a.currency())` hoặc tự viết method `withAmount(…)` trả record mới |
 
@@ -116,7 +116,7 @@ record Money(long amount, String currency) {
 | Reference type? | có | có — 2 lần `new` = 2 object trên heap |
 
 - Record là `final` + so theo component → không có bẫy lớp con phá đối xứng `equals` (B.2 mục 5).
-- Không có `with`: "sửa" = `new Money(20, a.currency())`.
+- "Sửa" = tạo record mới: `new Money(20, a.currency())`.
   - Hay gặp: tự viết `Money withAmount(long amount) { return new Money(amount, currency); }`.
 
 ## 3. Khi nào dùng
@@ -136,7 +136,6 @@ record Money(long amount, String currency) {
   - Component **mảng** (`int[]`, `String[]`) → mảng không override `equals` → so **reference**; `toString` in kiểu `[I@1b6d3586` → tránh mảng trong record, dùng `List`.
 - `final` khoá **field**, không khoá object `List` → `order.items().add(…)` vẫn chạy nếu list truyền vào là `ArrayList`.
   - ⚠️ Hash **đổi theo**: `ArrayList.hashCode` tính từ nội dung → record đang nằm trong `HashSet` thành **phần tử ma** (B.2 mục 4).
-  - C#: `List<T>` so / băm theo reference nên hash không đổi khi sửa list — Java ngược lại.
 
 ```java
 import java.util.*;

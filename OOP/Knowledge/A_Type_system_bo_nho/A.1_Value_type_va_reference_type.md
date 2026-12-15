@@ -6,7 +6,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[0.3_Access_modifier]] · Sau: [
 >   - **Kiểu nguyên thuỷ** (8 kiểu `byte short int long float double char boolean`) — ô nhớ của biến chứa chính giá trị.
 >   - **Reference type** — ô nhớ chứa **reference** tới object trên heap (object có header: mark word + klass pointer).
 > - Mọi thứ không thuộc 8 kiểu trên đều là reference type: `class`, `interface`, `enum`, `record`, mảng (kể cả `int[]`), `String`, `Integer`.
-> - Java **không cho tự định nghĩa kiểu giá trị** (không có `struct`).
+> - Java **không cho tự định nghĩa kiểu giá trị**: mọi kiểu tự viết đều là reference type.
 > - Phép gán `=` luôn copy **nội dung ô nhớ của biến**:
 >   - Nguyên thuỷ copy giá trị.
 >   - Reference type copy reference → 2 biến cùng trỏ 1 object.
@@ -60,7 +60,7 @@ class Order {
 | 2. `n1`, `p1`, `o1` thực sự chứa gì; `=` copy gì? | `n1`: chính giá trị `1` · `p1`: reference tới object `Point` · `o1`: reference tới object `Order` (object này chứa `id` + **reference** tới List).<br>`=` luôn copy **nội dung ô nhớ của biến** |
 | 3. `o1.copy()` copy những gì? | Tạo object `Order` mới, mỗi field copy theo đúng quy tắc `=`.<br>`id` copy giá trị · `items` copy reference → 2 `Order` **dùng chung 1 List** (*shallow copy*) |
 
-## 1. Kiểu nguyên thuỷ — Java không có struct
+## 1. Kiểu nguyên thuỷ
 - 8 kiểu nguyên thuỷ, ô nhớ của biến **chứa thẳng giá trị**:
 
 | Kiểu | Kích thước | Giá trị mặc định (field, phần tử mảng) |
@@ -76,7 +76,6 @@ class Order {
 - ⭐ Java **không cho tự định nghĩa kiểu giá trị**: mọi `class`, `record`, `enum` mình viết đều là reference type.
   - Value class (dự án **Valhalla**, JEP 401) còn ở dạng preview / bản thử, JDK 25 chưa có.
 - ⇒ Muốn "copy cả object" phải **tự viết** (constructor copy, method `copy()`, `clone()`), như `Order.copy()` ở trên.
-- C#: `struct` là value type tự định nghĩa — `=` copy cả khối field, Java không có.
 
 ## 2. Mỗi biến chứa gì
 ```
@@ -134,8 +133,8 @@ o2 [ ● ]─────►  ┌ Order #2 ─────┐
 | --- | --- |
 | `byte`, `short`, `int`, `long`, `float`, `double`, `char`, `boolean` — **chỉ 8 kiểu này** | `class`, `interface`, `enum`, `record`, **mảng** (kể cả `int[]`), `String`, `Object`, wrapper (`Integer`, `Long`…), `BigDecimal`, lambda |
 
-- ⭐ `enum` là **class** đầy đủ, mỗi hằng là một object (C#: `enum` là value type).
+- ⭐ `enum` là **class** đầy đủ, mỗi hằng là một object.
 - `record` là class → reference type, `=` copy reference (B.5).
-- `BigDecimal` là class (C#: `decimal` là value type).
+- `BigDecimal` là class.
 - Wrapper `Integer` ≠ `int`: `Integer` là reference type, có thể `null` (A.4).
 - ⭐ "Chứa thẳng giá trị" **≠** "nằm trên stack": field `int` của object nằm trên heap, bên trong object đó (A.2).

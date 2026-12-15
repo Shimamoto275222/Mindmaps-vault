@@ -8,8 +8,8 @@ Liên quan: [[oop_learning_plan]] · Trước: [[D.1_Interface_va_abstract_class
 > - Interface `implements` nhiều được: không có field, gọi qua itable chứ không qua chỉ số vtable cố định.
 > - Java 8: đa kế thừa **behavior** (default method) được, đa kế thừa **state** (field) vẫn cấm.
 > - Luật chọn default: class thắng → interface **cụ thể nhất** thắng → còn mơ hồ thì lỗi compile, class phải override (dùng lại bản muốn bằng `IA.super.hello()`).
-> - Java gộp method theo **chữ ký** → hai interface **không liên quan** cùng có default `move()` cũng lỗi (C#: 2 method riêng, không lỗi).
-> - Java **không có** explicit interface implementation → một chữ ký chỉ có một bản trong class; cần 2 behavior → composition (`asWalker()` / `asSwimmer()`).
+> - Java gộp method theo **chữ ký** → hai interface **không liên quan** cùng có default `move()` cũng lỗi.
+> - Một chữ ký chỉ có **một** bản trong class (không viết được bản riêng cho từng interface); cần 2 behavior → composition (`asWalker()` / `asSwimmer()`).
 
 ## 1. Ví dụ
 
@@ -70,9 +70,9 @@ class Robot implements IWalker, ISwimmer { }
 
 | Câu hỏi | Đáp |
 | --- | --- |
-| 6. (a) Compile được không? | ❌ `error: types IWalker and ISwimmer are incompatible;`<br>kèm dòng `class Robot inherits unrelated defaults for move() from types IWalker and ISwimmer`<br>Java gộp theo chữ ký: `Robot` chỉ có **một** `move()`, nhận 2 bản default (mục 4)<br>C#: 2 method khác nhau, compile được |
+| 6. (a) Compile được không? | ❌ `error: types IWalker and ISwimmer are incompatible;`<br>kèm dòng `class Robot inherits unrelated defaults for move() from types IWalker and ISwimmer`<br>Java gộp theo chữ ký: `Robot` chỉ có **một** `move()`, nhận 2 bản default (mục 4) |
 | 7. (b) `Robot` thêm `@Override public void move() { System.out.println("Robot"); }`? | Compile được; (1), (2), (3) đều in `Robot`<br>Một method `public` override cả hai default |
-| 8. (c) Muốn qua `IWalker` in `Robot đi`, qua `ISwimmer` in `Robot bơi`? | Không làm được trên cùng một class: Java không có explicit interface implementation<br>Cách thay: composition, `r.asWalker().move()` / `r.asSwimmer().move()` (mục 5) |
+| 8. (c) Muốn qua `IWalker` in `Robot đi`, qua `ISwimmer` in `Robot bơi`? | Không làm được trên cùng một class: một chữ ký chỉ có một bản<br>Cách thay: composition, `r.asWalker().move()` / `r.asSwimmer().move()` (mục 5) |
 | 9. Trong `Robot.move()` muốn chạy lại code default của `IWalker`? | `IWalker.super.move();` — chỉ gọi được với interface mà class cài **trực tiếp** |
 
 ## 2. Vì sao Java chỉ cho kế thừa một class
@@ -87,7 +87,7 @@ class Robot implements IWalker, ISwimmer { }
   - **Ô vtable bị override:** `B`, `C` cùng override ô `hello` của `A` → vtable của `D` có một ô mà hai code muốn ghi vào.
   - **Ô vtable mới:** `B` thêm method mới ở chỉ số 5, `C` cũng thêm method khác ở chỉ số 5 → gọi qua biến `B` hiểu ô 5 là `B.foo`, qua biến `C` hiểu là `C.bar` → một vtable không đáp ứng được cả hai.
 - C++ cho đa kế thừa nhưng trả giá: nhiều con trỏ bảng method trong một object, chỉnh `this` khi ép kiểu, *virtual inheritance* cho lớp ông dùng chung.
-- Java (và C#) chọn đơn giản: một class cha + nhiều interface.
+- Java chọn đơn giản: một class cha + nhiều interface.
   - Java 8 thêm default method → đa kế thừa **behavior**; interface vẫn không có field instance → không có đa kế thừa **state**, nên vấn đề field ở trên không xuất hiện.
 - ⚠️ Không có luật "đứng trước thì thắng" cho class cũng như interface.
 
@@ -121,7 +121,6 @@ class D implements IA, IB {
 - ⭐ Java gộp method theo **chữ ký** (tên + kiểu tham số), không theo interface khai báo nó.
   - `IWalker.move()` và `ISwimmer.move()` cùng chữ ký → trong `Robot` chỉ có **một** method `move()`.
   - Method đó nhận 2 bản default, không bên nào cụ thể hơn → luật 3 mục 3 → lỗi compile, **không cần** interface chung như diamond.
-  - C#: CLR nhận diện method interface theo cặp (interface, method) → 2 method khác nhau, compile được.
 - Lúc chạy JVM cũng nhận diện method bằng tên + descriptor → itable của `Robot` có ô (`IWalker`, `move`) và (`ISwimmer`, `move`) nhưng chỉ chọn được **một** `Method*` cho chữ ký đó.
 - Hai bên đều là method trừu tượng (không thân) → không tranh code → không lỗi; một `public void move()` cài cho cả hai.
   - Một default + một abstract cùng chữ ký → vẫn lỗi, class phải override.
@@ -139,9 +138,9 @@ class Robot implements IWalker, ISwimmer {
 - Với bản trên, (1), (2), (3) cùng chạy `Robot.move` → mỗi lời gọi in `Walk` rồi `Swim`.
 - Giá: 2 vai dùng chung 1 code → cần khác nhau thì dùng mục 5.
 
-## 5. Java không có explicit interface implementation
+## 5. Một chữ ký một bản: cần 2 behavior thì dùng composition
 
-- C# viết được bản riêng cho từng interface (`void IWalker.Move()`), Java thì không: một chữ ký trong class chỉ có **một** bản.
+- Một chữ ký trong class chỉ có **một** bản, không viết được bản riêng cho từng interface.
   - Qua `IWalker` in `Robot đi`, qua `ISwimmer` in `Robot bơi` trên **cùng một object** → không làm được.
 - Cách thay 1: override một `move()`, tự chọn bên trong (`IWalker.super.move()`, mục 4) → vẫn một behavior cho mọi vai.
 - ⭐ Cách thay 2: composition — `Robot` không cài cả hai, mà trả **object riêng** cho từng vai:
@@ -176,5 +175,5 @@ class Robot {                                // không cài IWalker / ISwimmer
 - Mỗi vai một object → mỗi object một `move()` riêng → không còn tranh chữ ký.
 - Giá: `Robot` không còn "là" `IWalker` → không truyền thẳng `r` vào chỗ cần `IWalker`, phải truyền `r.asWalker()`.
 - JDK dùng đúng cách này: `HashMap` không cài `Set`, nhưng `keySet()` trả một `Set` (view) → mỗi vai một object.
-- Java không ẩn được method interface khỏi phần `public` của class: cài interface là mọi method của nó thành `public` trên class (C# dùng explicit implementation để ẩn).
+- Java không ẩn được method interface khỏi phần `public` của class: cài interface là mọi method của nó thành `public` trên class.
 - Diamond ở mục 3: sửa bằng override + `IA.super.hello()`, không có cách viết bản riêng cho `IBase.hello`.

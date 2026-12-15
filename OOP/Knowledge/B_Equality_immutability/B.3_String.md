@@ -73,7 +73,7 @@ s [●]───────►  "hello world"   ← object mới do +=
   - So nội dung luôn dùng `equals`.
 
 ## 2. Bên trong `String` — vì sao immutable
-- `public final class String` — không ai viết được lớp con "String mutable" phá immutability (C.2).
+- `public final class String` — không ai viết được lớp con "String mutable" phá immutability (C.2.1).
 - Field chính (JDK 9+):
 
 | Field | Vai trò |
@@ -108,7 +108,6 @@ s [●]───────►  "hello world"   ← object mới do +=
 - `String.hashCode` có **công thức cố định** trong Javadoc: `s[0]*31^(n-1) + s[1]*31^(n-2) + … + s[n-1]` → cùng chuỗi ra cùng hash ở mọi lần chạy, mọi máy.
   - Nhờ vậy javac dùng được hash làm hằng trong `switch` (mục 4).
   - Đổi lại, kẻ xấu tính trước được các chuỗi trùng hash (`"Aa"` và `"BB"` cùng `2112`) → `HashMap` đỡ bằng cây hoá ngăn (B.2 mục 1).
-  - C#: hash `string` random theo process.
 
 ## 4. `switch` trên `String`
 ```java

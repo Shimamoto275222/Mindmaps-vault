@@ -1,6 +1,6 @@
 # A.4 Boxing và unboxing
 
-Liên quan: [[oop_learning_plan]] · Trước: [[A.3_Truyen_tham_so]] · Sau: [[A.5_Boxing_va_generics]] · Nền: [[A.1_Value_type_va_reference_type]] · [[0.1_Class_va_object]] (header, klass pointer) · Bytecode: [[A.4.1_Bytecode_boxing_unboxing]]
+Liên quan: [[oop_learning_plan]] · Trước: [[A.3_Truyen_tham_so]] · Sau: [[A.5_Boxing_va_generics]] · Nền: [[A.1_Value_type_va_reference_type]] · [[0.1.2_Object_trong_bo_nho]] (header, klass pointer) · Bytecode: [[A.4.1_Bytecode_boxing_unboxing]]
 
 > - **Boxing** xảy ra khi giá trị nguyên thuỷ đi vào chỗ cần object (`Object`, `List<Integer>`, varargs `Object...`) → javac **tự chèn** `Integer.valueOf(x)` (*autoboxing*).
 >   - `valueOf` trả hộp **dùng chung** cho -128..127 (cache), ngoài khoảng đó tạo **hộp mới** trên heap.
@@ -119,8 +119,7 @@ Cùng cú pháp, javac sinh lệnh khác nhau tuỳ **kiểu của `x` lúc comp
 | reference → reference (`(Dog) animal`) | **ép kiểu reference** — kiểm tra kiểu, giữ nguyên reference | ❌ |
 
 - ⭐ `(long) o` và `(long) boxed`: cùng cú pháp, khác **kiểu lúc compile** (`Object` vs `Integer`) → một cái ném exception, một cái chạy đúng.
-- Chuyển đổi số (mở rộng / thu hẹp, tràn số) và ép kiểu reference: C.6.
-- C#: unbox sai kiểu ném `InvalidCastException` — cùng bản chất.
+- Chuyển đổi số (mở rộng / thu hẹp, tràn số): C.6.1 · ép kiểu reference: C.6.
 
 ## 4. Boxing ngầm — nhìn kiểu đích
 | Chỗ | Box? | Vì sao |
@@ -160,7 +159,6 @@ Cùng cú pháp, javac sinh lệnh khác nhau tuỳ **kiểu của `x` lúc comp
   Object o = n;
   System.out.println(o.getClass());   // class java.lang.Integer
   ```
-- C#: `int` có method (`n.ToString()`) và gọi không cần box — Java không có khái niệm method trên nguyên thuỷ.
 
 ## 6. Mỗi lần box ngoài cache = một hộp mới
 `Integer.valueOf` trong JDK (rút gọn):
@@ -200,4 +198,3 @@ public static Integer valueOf(int i) {
   Integer r = flag ? 0 : maybe;                 // ❌ NPE: biểu thức ?: có kiểu int → unbox maybe
   ```
   - `?:` trộn `int` và `Integer` thì kết quả là `int` → nhánh `Integer` bị unbox, dù đích là `Integer`.
-- C#: biến `int` không bao giờ null (muốn null phải `int?`) — Java đẩy rủi ro null sang mọi chỗ dùng wrapper.

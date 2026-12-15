@@ -3,7 +3,7 @@
 Liên quan: [[oop_learning_plan]] · Tách từ: [[D.1_Interface_va_abstract_class]] · Sau: [[D.1.2_Abstract_class]] · Nền: [[C.1_Static_dispatch_va_dynamic_dispatch]] (vtable, chỉ số vtable), [[0.1_Class_va_object]] (`this`) · Sơ đồ: [[D.1_Interface_mindmap.excalidraw|D.1_Interface_mindmap]], [[D.1.1_Default_trung_ten_mindmap.excalidraw|D.1.1_Default_trung_ten_mindmap]] (mục 6)
 
 > - Interface có thể có method kèm thân: **default method** (Java 8).
-> - Default method **được kế thừa xuống class** như method của lớp cha → gọi qua biến kiểu class cũng được (C#: chỉ qua biến interface).
+> - Default method **được kế thừa xuống class** như method của lớp cha → gọi qua biến kiểu class cũng được.
 > - Code mặc định chỉ chạy khi class (kể cả lớp cha của nó) **không có** method cùng chữ ký.
 > - Class viết method cùng chữ ký → **override** default ("class wins"): gọi qua biến nào cũng ra bản của class.
 > - Method của interface ngầm `public` → class cài phải để `public`.
@@ -45,7 +45,7 @@ class Circle implements IShape {
 | Câu hỏi | Đáp |
 | --- | --- |
 | 1. (1) in gì? | `Area = 12.56`<br>`Circle` không viết `describe` → chạy default method của `IShape`; trong đó `area()` tới `Circle.area` |
-| 2. (2) in gì? | `Area = 12.56`<br>Default method được **kế thừa xuống class** → gọi qua biến `Circle` được (mục 2)<br>C#: lỗi compile, method có thân trong interface không chép xuống class |
+| 2. (2) in gì? | `Area = 12.56`<br>Default method được **kế thừa xuống class** → gọi qua biến `Circle` được (mục 2) |
 | 3. Thêm field `double r;` vào `IShape`? | ❌ `error: = expected`<br>Field trong interface ngầm `public static final` → bắt buộc gán, và thành hằng chung, không phải field của object (mục 3) |
 | 4. Lúc chạy interface nằm ở đâu? | Có **Klass riêng** trong Metaspace, nạp một lần, mọi class cài nó dùng chung<br>Klass của class giữ danh sách interface + **itable** (mục 4) |
 | 5. Trong `describe`, `area()` có `this` không? | Có: `area()` = `this.area()`<br>`this` là chính object `Circle`, nhưng khai báo kiểu `IShape` |
@@ -60,7 +60,6 @@ class Circle implements IShape {
   - `c.describe()` (`c` khai báo `Circle`) → javac tìm trong `Circle`, các lớp cha, **và các interface `Circle` cài** → thấy `IShape.describe` → compile được.
   - Lại là quy tắc C.1: lúc compile chỉ có **kiểu khai báo**.
   - Khác ở chỗ: kiểu `Circle` "có" cả method kế thừa từ interface.
-  - C#: ngược lại, method có thân trong interface không chép xuống class → chỉ gọi được qua biến kiểu interface.
 - ⭐ Luật **"class wins"**: code mặc định chỉ chạy khi class (hoặc lớp cha của nó) **không có** method cùng chữ ký.
   - Class tự viết method cùng chữ ký → override default, gọi qua biến nào cũng ra bản của class (mục 6).
   - Hệ quả: default method không thay được method của `Object`: `default String toString()` → `error: default method toString in interface IShape overrides a member of java.lang.Object` (mọi class đã có `toString` từ `Object` → default không bao giờ chạy).
@@ -96,7 +95,7 @@ class Circle implements IShape {
   - Chuỗi kế thừa class chỉ có một đường → offset mỗi field cố định.
   - Một class cài được nhiều interface, interface không nằm trong chuỗi đó → field của interface không có chỗ cố định để đặt.
 - Không có field instance → không có constructor (không có gì để khởi tạo).
-- Cần dữ liệu → khai báo method trừu tượng, vd `double r();` → class tự cấp (Java không có property).
+- Cần dữ liệu → khai báo method trừu tượng, vd `double r();` → class tự cấp.
 - Java 8 cho đa kế thừa **behavior** (default method) nhưng vẫn cấm đa kế thừa **state** (field instance).
 - Abstract class nằm trong chuỗi kế thừa nên có field, constructor: [[D.1.2_Abstract_class]].
 
@@ -187,10 +186,10 @@ class Circle implements IShape {
   - `c.c()` → "gọi `Circle.c`" → method virtual → tra vtable → `Circle.c`.
 - Code default của interface chỉ chạy khi class và các lớp cha **không có** method cùng chữ ký (như `describe`).
   - Lớp cha có sẵn `public String c()` → cũng thắng default ("class wins" tính cả lớp cha).
-- ⚠️ Java không có kiểu "che" như `new` của C# → biến kiểu interface hay kiểu class đều ra bản của class.
+- ⚠️ Không có cách "che" method của interface → biến kiểu interface hay kiểu class đều ra bản của class.
 - `Circle.c` là method virtual bình thường → lớp con của `Circle` override tiếp được; muốn khoá thì `final`.
 - Không có cách nào ra 2 bản khác nhau:
   - chữ ký khác (khác kiểu tham số) → là overload, không phải override → `s.c()` chạy code default;
-  - cùng chữ ký nhưng không `public` → không im lặng như C#, mà lỗi compile weaker access (mục 2);
-  - Java không có explicit interface implementation (bản riêng cho từng interface) → [[D.2_Da_ke_thua]] mục 5.
+  - cùng chữ ký nhưng không `public` → lỗi compile weaker access (mục 2);
+  - không viết được bản riêng cho từng interface → [[D.2_Da_ke_thua]] mục 5.
 - Sơ đồ đường đi: [[D.1.1_Default_trung_ten_mindmap.excalidraw|D.1.1_Default_trung_ten_mindmap]].

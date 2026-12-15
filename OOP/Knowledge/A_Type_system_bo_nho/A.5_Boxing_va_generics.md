@@ -8,7 +8,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[A.4_Boxing_unboxing]] · Sau: [
 > - Tham số kiểu chỉ nhận **reference type** → `List<int>` lỗi compile, phải dùng `List<Integer>` → mỗi phần tử số là **một hộp**.
 > - Generic **không** tránh được boxing — muốn tránh thì dùng API riêng cho primitive (`int[]`, `IntStream`, `Integer.compare`).
 > - Hệ quả của erasure: không `new T()`, không `T.class`, không `instanceof List<String>`, không overload chỉ khác tham số kiểu.
-> - Ngược với erasure là **reified** (C#): kiểu generic còn nguyên tới lúc chạy.
+> - Ngược với erasure là **reified**: kiểu generic còn nguyên tới lúc chạy.
 
 ```java
 import java.util.*;
@@ -67,7 +67,7 @@ class Printer {
   - `5`, `3` nằm trong cache `Integer` (-128..127) → `valueOf` trả hộp có sẵn, không cấp phát mới (A.4); số ngoài khoảng đó mỗi lần box là một hộp mới.
 - Không có gì để suy ra (vd `var xs = new ArrayList<>();`) → javac chọn `Object` (`ArrayList<Object>`), không báo lỗi.
 - Bên trong `bigger`, sau erasure `T` là `Comparable` → `a.compareTo(b)` là lời gọi **qua interface** trên object `Integer` đã box, rồi `Integer` đọc số `int` bên trong ra để so.
-- ⭐ Chỉ có **một** bản bytecode `bigger` cho mọi `T`, đối số luôn là reference → không có tối ưu kiểu `constrained.` của C# (C#: JIT sinh bản riêng cho `T = int`, 0 box).
+- ⭐ Chỉ có **một** bản bytecode `bigger` cho mọi `T`, đối số luôn là reference → không có bản riêng cho `int`, không tránh được box.
 - JIT C2 đôi khi inline được và bỏ được hộp nhờ escape analysis — đó là tối ưu may rủi, không phải cam kết của ngôn ngữ.
 - Bytecode từng lệnh: [[A.5.1_Bytecode_generic_erasure]].
 
@@ -87,7 +87,6 @@ class Printer {
   - Kiểm tra xong, javac **xoá**: `T` → `Object`, `T extends Comparable<T>` → `Comparable`, `List<Integer>` → `List`.
   - Ở chỗ lấy giá trị ra, javac **chèn ép kiểu** về kiểu đã khai báo.
 - ⭐ Nhớ theo cặp: **erasure** = kiểu generic **bị xoá** sau compile (Java) ↔ **reified** ("reify" = biến thành vật thật) = kiểu generic **còn thật** lúc chạy.
-  - C#: reified — `List<int>`, `List<string>` là 2 kiểu khác nhau lúc chạy, `List<int>` chứa `int[]` thật, không box.
 
 ```
 Lúc compile (javac kiểm tra)          Sau erasure (bytecode, lúc chạy)
@@ -105,7 +104,6 @@ ArrayList<String>  ┴────────────────► 1 clas
   - ⇒ Phải dùng `List<Integer>` → **luôn box** (A.4).
   - Mỗi phần tử = 1 object `Integer` + 1 reference trong mảng → tốn gấp nhiều lần `int[]` (A.6.1).
 - Vì sao Java chọn erasure: Java 5 (2004) thêm generics mà **không sửa JVM** → bytecode và thư viện cũ (raw `ArrayList`) chạy tiếp, code mới dùng chung class cũ (migration compatibility).
-  - C#: 2.0 chọn sửa CLR để runtime hiểu generic → reified.
 - Tương lai: Project Valhalla (value class + specialized generics) hướng tới `List<int>` không box — chưa có trong JDK 25.
 
 ## 4. Hệ quả của erasure

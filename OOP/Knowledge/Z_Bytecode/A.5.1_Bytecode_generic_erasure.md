@@ -51,7 +51,7 @@ class Lab {
 | `invokestatic biggerObj:(Ljava/lang/Comparable;Ljava/lang/Integer;)Z` | `[1]` | |
 | `pop` | `[]` | |
 
-- ⭐ (1) và (2) chỉ khác nhau ở **descriptor** — trong lệnh không có `<Integer>` nào (C#: IL ghi rõ `Bigger<int32>`).
+- ⭐ (1) và (2) chỉ khác nhau ở **descriptor** — trong lệnh không có `<Integer>` nào.
 - `bigger` là `static` → `invokestatic`, không đẩy receiver nào trước tham số.
 
 ## 2. Bên trong `bigger`
@@ -88,7 +88,6 @@ Erasure đổi kiểu thế nào:
 | `ireturn` | | |
 
 - Đường đi: `invokeinterface` → itable của `Integer` → bridge `compareTo(Object)` → `checkcast` → `compareTo(Integer)` → đọc field `value` của 2 hộp.
-- C#: `constrained.` + JIT sinh bản riêng cho `int` → gọi thẳng `Int32.CompareTo(int)` trên địa chỉ biến, không có hộp nào.
 - `biggerObj`: `a.compareTo(b)` cũng là `invokeinterface Comparable.compareTo:(Ljava/lang/Object;)I` — giống hệt `bigger`.
 
 ## 3. `checkcast` ở chỗ lấy ra

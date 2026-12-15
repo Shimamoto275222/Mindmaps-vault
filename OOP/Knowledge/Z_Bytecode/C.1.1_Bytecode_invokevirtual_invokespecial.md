@@ -70,7 +70,6 @@ class Dog extends Animal {
 - Không có lệnh so null riêng: kiểm tra nằm trong chính lệnh gọi instance method.
 - Code JIT thường để việc đọc klass pointer ở địa chỉ 0 gây lỗi trang → JVM bắt và đổi thành NPE (implicit null check).
 - JDK 14+: thông báo NPE nêu rõ method được gọi và biến đang null (helpful NullPointerException, JEP 358).
-- C#: phải dùng `callvirt` cho cả method không virtual mới có kiểm tra null; JVM thì lệnh gọi instance nào cũng kiểm tra.
 
 ## 3. (c) Virtual qua biến lớp con
 
@@ -84,7 +83,6 @@ class Dog extends Animal {
 - Resolve lần đầu: tìm `sound:()Ljava/lang/String;` trong `Dog` → không thấy thì tìm lên `Animal`… → ra `Method*` + chỉ số vtable, lưu vào constant pool cache.
   - Vì vậy `Dog` không override `sound` thì bytecode vẫn ghi `Dog.sound`.
 - Descriptor `()Ljava/lang/String;` = không tham số, trả `String` → đổi kiểu trả về cũng làm lời gọi cũ không resolve được (`NoSuchMethodError`, C.3 mục 6).
-- C#: IL ghi method tạo ra slot (`Animal::Sound`), không ghi theo kiểu khai báo.
 
 ## 4. (g) Bên trong `introduce`
 
@@ -145,7 +143,6 @@ static java.lang.String kind();
 - Cờ quyết định có ô vtable hay không:
   - `ACC_STATIC`, `ACC_PRIVATE`, constructor → không có ô.
   - `ACC_FINAL` → không mở ô mới; chỉ dùng lại ô của cha nếu nó override method cha.
-- C#: IL có cờ `virtual` / `newslot` vì có "method mới cùng tên"; Java không có khái niệm đó nên không cần.
 
 ## 7. javac chọn lệnh nào
 

@@ -61,7 +61,6 @@ nums [●]────►  ArrayList [ header | elementData ● | size=3 ]
 - `elementData` không `public` → code ngoài `java.util` chỉ chạm được phần tử qua `get` / `set` → khác `arr[0]` dù cùng ở heap.
 - Biến hay không **không phụ thuộc** immutable: `Integer[] boxes = {1}; boxes[0]++;` ✅ — unbox, cộng 1, box hộp mới, ghi lại vào **ô mảng**.
 - (4) `pts.get(0).x++` ✅: `get(0)` là giá trị (reference), nhưng `.x` là **field** của object trên heap → là biến.
-- C#: `list[i]` trên struct trả bản copy → sửa mất; Java không có struct nên chỉ vướng ở primitive / wrapper.
 
 ## 2. Bên trong `ArrayList` (ý tưởng)
 ```java
@@ -105,7 +104,6 @@ public class ArrayList<E> extends AbstractList<E> implements List<E> {
   - `Arrays.copyOf` copy hết phần tử sang mảng mới, mảng cũ để GC dọn.
 - Tăng theo cấp số nhân → trung bình mỗi `add` vẫn O(1) (amortized).
 - Biết trước số lượng → `new ArrayList<>(1000)` hoặc `ensureCapacity(1000)` để khỏi cấp phát + copy nhiều lần.
-- C#: `List<T>` tăng **gấp đôi** (0 → 4 → 8 → 16…).
 
 ## 4. Phần tử số: `int[]` hay `ArrayList<Integer>`
 - `ArrayList<Integer>`: mỗi phần tử = 1 reference trong `Object[]` + 1 object `Integer` riêng (header + 4 byte giá trị).

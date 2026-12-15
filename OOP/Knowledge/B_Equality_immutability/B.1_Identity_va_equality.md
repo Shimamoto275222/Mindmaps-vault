@@ -10,7 +10,6 @@ Liên quan: [[oop_learning_plan]] · Trước: [[A.6_Object_mutable_va_aliasing]
 > - Vì vậy 2 object `Money` cùng số tiền: `==` ra `false`, `equals` ra `true` — khai báo `Money` hay `Object` đều vậy.
 > - Gọi `a.equals(b)` khi `a` là `null` → `NullPointerException`; `Objects.equals(a, b)` an toàn null.
 > - Bẫy: `==` trên `Integer` (cache -128..127) và `String` (string pool) đôi khi ra `true` — trùng hợp identity, không phải so giá trị.
-> - C#: `==` overload được và chọn theo kiểu khai báo — Java không có chuyện đó.
 
 ```java
 import java.util.*;
@@ -51,7 +50,7 @@ class Money {
 | --- | --- |
 | 1. (1)–(7) in gì? | `false` · `true` · `false` · `true` · `true` · `false` · `NullPointerException`<br>(1), (3): 2 object khác nhau → `==` so địa chỉ.<br>(5): `o1` và `m1` trỏ cùng một object |
 | 2. (4) khai báo `Object` mà vẫn chạy `Money.equals`? | Có — `equals` virtual, chọn theo **klass pointer** của object thật, không theo kiểu khai báo |
-| 3. Sao không cho `m1 == m2` so `amount` như C#? | Java không có operator overloading → `==` trên reference luôn so địa chỉ, so giá trị phải gọi `equals` |
+| 3. Sao `m1 == m2` không so `amount`? | Java không có operator overloading → `==` trên reference luôn so địa chỉ, so giá trị phải gọi `equals` |
 | 4. `Money` không `extends` gì sao override được `equals`? | javac tự ghi lớp cha là `java.lang.Object` — mọi class đều có gốc `Object` |
 
 ## 1. `==` so identity, `equals` chọn lúc chạy

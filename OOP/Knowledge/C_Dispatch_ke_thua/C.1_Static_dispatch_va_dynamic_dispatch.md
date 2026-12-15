@@ -1,12 +1,12 @@
 # C.1 Static dispatch và dynamic dispatch
 
-Liên quan: [[oop_learning_plan]] · Trước: [[B.5_Record]] · Sau: [[C.2_Virtual_mac_dinh_final_abstract]] · Nền: [[B.1_Identity_va_equality]] (`==` cố định, `equals` virtual) · Bytecode: [[C.1.1_Bytecode_invokevirtual_invokespecial]]
+Liên quan: [[oop_learning_plan]] · Trước: [[B.5_Record]] · Sau: [[C.2_Virtual_mac_dinh_va_Override]] · Nền: [[B.1_Identity_va_equality]] (`==` cố định, `equals` virtual) · Bytecode: [[C.1.1_Bytecode_invokevirtual_invokespecial]]
 
 > - Gọi method gồm 2 bước:
 >   - **Lúc compile**: javac tìm method theo **kiểu khai báo** của biến (không có thì leo lên lớp cha gần nhất) và chốt method đó (tên + kiểu tham số).
 >   - Method **không virtual** (`static`, `private`, constructor) → xong, chính nó sẽ chạy (**static dispatch**).
 >   - Method **virtual** — mặc định là mọi instance method không `static` / `private` / `final` → nó chỉ cho biết **ô vtable** nào; **lúc chạy** JVM theo klass pointer của **object thật** tới `Klass`, gọi method nằm trong ô đó (**dynamic dispatch**).
->   - Method `final`: không ai override được → JVM gọi thẳng như method không virtual (C.2).
+>   - Method `final`: không ai override được → JVM gọi thẳng như method không virtual (C.2.2).
 > - Field **không đa hình**: `a.name` lấy field theo kiểu khai báo, giống `static` method.
 > - Kiểu khai báo quyết định *gọi method nào*; object thật chỉ có tiếng nói khi method là virtual.
 
@@ -48,7 +48,7 @@ class Dog extends Animal {
 | 6. Cha có method thường thì con bắt buộc override? | Không: không override thì ô giữ method của cha.<br>Muốn ép → `abstract` (mục 5) |
 | 7. Cha khai báo `final String sound()`, con override được không? | Không: `error: sound() in Dog cannot override sound() in Animal` + `overridden method is final` |
 | 8. `Animal n = null;` rồi `n.sound()` và `n.kind()`? | `n.sound()` → **NullPointerException**.<br>`n.kind()` → in `Animal`: `static` không cần object, chỉ dùng kiểu khai báo của `n` |
-| 9. Method không virtual cất ở đâu? | Mọi method có một **`Method*`** (Metaspace, cạnh `Klass`).<br>Không virtual → không có ô vtable: resolve ra thẳng `Method*`, JIT gọi thẳng / inline — [[0.1_Class_va_object]] |
+| 9. Method không virtual cất ở đâu? | Mọi method có một **`Method*`** (Metaspace, cạnh `Klass`).<br>Không virtual → không có ô vtable: resolve ra thẳng `Method*`, JIT gọi thẳng / inline — [[0.1.4_Ban_do_vung_nho]] |
 
 ## 1. Chọn method: 2 bước
 1. **Compile (mọi method, mọi field)**: tìm theo tên + tham số, bắt đầu từ **kiểu khai báo**; kiểu đó không khai báo thì leo lên cha **gần nhất** có khai báo.
@@ -71,7 +71,6 @@ class Dog extends Animal {
 - Java chỉ "che" ở 2 chỗ: **field** và **`static` method** (hiding) → chọn theo kiểu khai báo.
   - Instance method trùng chữ ký ở lớp con luôn là override (C.2).
 - Gọi `static` qua biến (`a.kind()`) compile được nhưng dễ đọc nhầm là đa hình → luôn gọi qua tên class (`Animal.kind()`).
-- C#: method mặc định không virtual, lớp con che bằng `new`; Java không có instance method "không virtual để che".
 
 ## 2. Vì sao (4) ra `Animal says Woof`
 - `introduce` nằm trong `Animal`, **compile một lần** cùng `Animal`. Lúc đó `this` có kiểu `Animal`:
@@ -113,7 +112,7 @@ Các bước dựng vtable của `Dog`:
 - ⭐ Tra vtable chỉ tốn vài lệnh; cái mất thật là **không inline** được. JIT của HotSpot gỡ bằng:
   - **CHA** (class hierarchy analysis): method chưa bị lớp con nào (trong các class đang nạp) override → gọi thẳng + inline; sau này nạp lớp con override → bỏ code đã dịch (deoptimize), dịch lại.
   - **Inline cache**: chỗ gọi nhớ klass gặp lần trước + method tương ứng → lần sau so klass rồi nhảy thẳng; gặp quá nhiều klass (megamorphic) mới tra vtable.
-  - Vai trò của `final` trong chuyện này: C.2 mục 5.
+  - Vai trò của `final` trong chuyện này: C.2.2.
 - Con trỏ **super** dùng cho: reflection `Dog.class.getSuperclass()`, dựng vtable lớp con (bước 1).
   - **Không** dùng khi gọi virtual method.
   - Kiểm tra kiểu `instanceof` / ép kiểu (C.6) cũng không leo chuỗi: `Klass` giữ sẵn bảng tổ tiên theo độ sâu (`_primary_supers`, 8 tầng đầu) → so 1 ô; interface hoặc cây sâu hơn → dò danh sách phụ `_secondary_supers`.
@@ -160,4 +159,3 @@ class Cat extends Animal {
 
 - `@Override` không bắt buộc, chỉ để javac kiểm tra: viết sai tên / tham số mà có `@Override` → `error: method does not override or implement a method from a supertype` (C.2).
 - ⭐ Java: **lớp con** override được mọi method cha không khóa → cha muốn giữ behavior phải tự ghi `final` (C.2).
-- C#: lớp cha phải mở bằng `virtual` thì lớp con mới override được.

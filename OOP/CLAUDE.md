@@ -18,7 +18,11 @@ Danh sách mục và tiến độ (checkbox): `Plan/oop_learning_plan.md`.
   - code, output, câu báo lỗi → chạy JDK trước khi nói;
   - tên gọi, nguồn gốc, năm nói theo trí nhớ → ghi "(chưa kiểm)" trong chat, kiểm bằng nguồn trước khi ghi vào note.
 - Hỏi concept lúc học (chốt 10/12): trả lời **nguyên lý chung**, ví dụ Java; KHÔNG soi codebase BE (DAS) — khung 5 phần của rule hỏi concept bỏ phần "ở codebase", trừ khi tôi hỏi về codebase.
-- Nhật ký từng câu (đúng / sai, chỗ cần hỏi lại ở bài kiểm tra cuối ngày) ghi ở mục **Nhật ký học** cuối `Plan/oop_learning_plan.md`, không ghi vào file này.
+- Chỗ làm sai (đoán sai, hiểu nhầm) ghi thẳng vào mục **Điểm yếu đang theo dõi** của `D:\Coding\Knowledge\Test-vault\progress.md`
+  (chốt 15/12: bỏ Nhật ký học trong plan, plan chỉ giữ danh sách mục):
+  - mẫu dòng `- [category-id] <khái niệm cụ thể>: <mô tả lỗi ngắn> (sai N lần, gần nhất YYYY-MM-DD)`, category-id lấy ở `categories.json` của Test-vault;
+  - khái niệm đã có dòng → tăng N, cập nhật ngày, không thêm dòng mới;
+  - chỗ chỉ thiếu / chưa nói được vì sao / chưa tóm tắt thì không ghi; không ghi vào file này.
 
 ## Vòng hỏi–đáp (thay cho mục "Cách học" trong plan)
 
@@ -28,7 +32,7 @@ Danh sách mục và tiến độ (checkbox): `Plan/oop_learning_plan.md`.
 3. Claude chữa, giải thích, rồi **DỪNG** chờ tôi hỏi thêm. KHÔNG ra câu tiếp trong cùng tin nhắn.
 4. Tôi OK đi tiếp → Claude **ghi kiến thức vừa học vào file note trước**, sau đó mới ra câu tiếp.
 5. Hết mục: tôi tự tóm tắt 2–3 câu → tick ✅ trong plan. Hết khối: làm lab tương ứng.
-   Lab và API chưa biết ghi vào mục **Lab hoãn** / **API gom** cuối `Plan/oop_learning_plan.md` → làm ở Ngày 4 của
+   Lab và API chưa biết ghi thẳng vào mục **Lab hoãn từ Ngày 1–3** / **API gom từ Ngày 1–3** ở Ngày 4 của
    `Java/Plan/core_java_practice_plan.md`.
 
 Chế độ tutor: gợi ý trước, lời giải sau. Không làm lab hộ trừ khi tôi bảo.
@@ -47,6 +51,8 @@ Câu hỏi "sửa thế nào" (chốt 07/12): Ngày 1 hỏi **cơ chế**, khôn
 
 - **Mỗi mục một file**, mỗi khối một thư mục: `0_Nen_mong_OOP/0.1_Class_va_object.md`, `A_Type_system_bo_nho/A.1_….md`…
   Tên không dấu, nối bằng `_`. Đầu file: `# <mã mục> <tên>` rồi dòng `Liên quan: [[oop_learning_plan]] · Trước: [[…]] · Sau: [[…]]`.
+  - **Mỗi file một mảng kiến thức** (chốt 15/12): mục học ra mảng khác (vd lambda capture trong A.2, ép kiểu số trong C.6) → tách file con, không dồn vào file mục.
+  - Note **không nhắc / so sánh C#** (chốt 15/12, đã dọn cả `Knowledge/`): không câu "C#: …", không khái niệm riêng của C# (`ref` / `out`, struct, property, `new` che method…) làm khung giải thích.
 - Mỗi mục mở đầu bằng **đoạn code ví dụ** đã hỏi + bảng **Câu hỏi → Đáp** ngắn, rồi mới tới phần giải thích (để đọc lại có context).
   - Bảng đặt **ngay dưới code nó hỏi** (chốt 10/12): ví dụ thứ hai ở mục sau → bảng riêng ngay dưới code đó, không dồn lên bảng đầu note.
 - Chỉ ghi ý chính: định nghĩa ngắn, cơ chế, cạm bẫy. Không chép lại hội thoại.
@@ -54,7 +60,7 @@ Câu hỏi "sửa thế nào" (chốt 07/12): Ngày 1 hỏi **cơ chế**, khôn
 - **Mỗi ý một dòng** (chốt 08/12): không viết liền nhiều ý trong một đoạn / một bullet, không ngắt dòng cứng giữa câu.
   Ý phụ → bullet con; đoạn tóm tắt `>` đầu note viết dạng bullet; ô bảng có nhiều ý → tách bằng `<br>`.
 - **Đầu mục `##` đánh số** `## 1. …`, `## 2. …` theo thứ tự trong file (chốt 08/12); `###` không đánh số.
-  Link tới mục `##` ghi cả số (`[[0.1_Class_va_object#11. Bản đồ vùng nhớ]]`) → thêm / bớt mục `##` thì đánh lại số và sửa link trỏ tới.
+  Link tới mục `##` ghi cả số (`[[0.1.4_Ban_do_vung_nho#2. Metaspace: Klass và Method]]`) → thêm / bớt mục `##` thì đánh lại số và sửa link trỏ tới.
 - Code Java — **Java 21** (chốt 10/12, thay JDK 25 chốt 09/12), cả trong câu hỏi lẫn note:
   `class Lab { public static void main(String[] args) { … } }` ở trên, các `class` / `interface` / `record` khác khai báo
   **top-level** ở dưới, `import` ở đầu khi cần, in bằng `System.out.println` → lưu `Lab.java`, chạy `java Lab.java`.

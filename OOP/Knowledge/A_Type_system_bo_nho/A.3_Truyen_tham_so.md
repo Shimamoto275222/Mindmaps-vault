@@ -5,7 +5,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[A.2_Stack_va_heap]] · Sau: [[A
 > - Java **luôn truyền by value**: tham số là **ô mới** trong frame của method, chứa **bản copy** nội dung biến bên gọi.
 >   - Nguyên thuỷ → copy giá trị · reference type → copy reference.
 >   - ⇒ Bên gọi **thấy khi object bị sửa**, **không thấy khi tham số bị gán lại**.
-> - Java **không có `ref` / `out` / `in`**: method không bao giờ gán lại được biến của bên gọi.
+> - Java **không có truyền by reference**: method không bao giờ gán lại được biến của bên gọi.
 > - "Java truyền object by reference" là **sai** — **reference được truyền by value**.
 > - Muốn method "trả ngược" qua tham số → đi vòng qua **object trên heap**: mảng 1 phần tử, holder (`AtomicInteger`), hoặc trả về `record`.
 
@@ -54,7 +54,7 @@ class Lab {
 | 1. Output (a), (b), (c), (d)? | `[1, 2, 3, 4]` · `1` · `2` · `XY` |
 | 2. `change(numbers)`: `list` chứa gì? Sao `list = new …` không ảnh hưởng `numbers`? | `list` là **ô mới** trong frame `change`, chứa **bản copy reference**.<br>Gán lại chỉ ghi vào ô `list` |
 | 3. Sao `bumpArr` đổi được còn `bump` thì không? | `bump`: `n` là bản copy **giá trị** → `n++` chỉ đổi ô `n`.<br>`bumpArr`: `n` là bản copy **reference** → `n[0]++` **sửa object mảng** mà bên gọi cũng trỏ tới |
-| 4. Java có `ref` / `out` không? Muốn method đổi được biến bên gọi thì sao? | Không có — luôn by value.<br>Không đổi được biến bên gọi; đi vòng: mảng 1 phần tử · holder (`AtomicInteger`) · trả về `record` |
+| 4. Muốn method đổi được biến bên gọi thì sao? | Không đổi được — luôn by value.<br>Đi vòng: mảng 1 phần tử · holder (`AtomicInteger`) · trả về `record` |
 | 5. "Java truyền object by reference" đúng không? | ❌ Sai → **reference được truyền by value** |
 
 ## 1. Luôn by value — tham số là ô mới
@@ -78,14 +78,13 @@ change return → frame bị bỏ, List#2 không còn ai trỏ → GC dọn
 | (c) | `n` là bản copy reference → `n[0]++` sửa **phần tử của mảng chung** → `cell[0]` = `2` |
 | (d) | `swap` chỉ gán lại 2 ô tham số (mục 5) |
 
-## 2. Không có `ref`: không gán lại được biến bên gọi
+## 2. Không gán lại được biến bên gọi
 - Bên gọi chỉ đưa được **giá trị** (số hoặc reference) vào ô tham số.
 - JVM không có cách lấy **địa chỉ của một biến cục bộ** để đưa sang frame khác.
 - Reference trong Java luôn trỏ tới **cả một object trên heap**, không trỏ vào ô biến, field hay phần tử mảng.
 - ⇒ `bump(x)` không bao giờ đổi được `x`.
 - ⭐ Method muốn ảnh hưởng bên gọi chỉ có **2 đường**: **sửa object dùng chung** hoặc **trả về giá trị**.
 - Bytecode từng lệnh, theo dõi stack: [[A.3.1_Bytecode_truyen_tham_so]].
-- C#: `ref` / `out` / `in` truyền địa chỉ của chính biến → tham số là bí danh, gán lại thì bên gọi thấy.
 
 ## 3. ⭐ Sửa object hay gán lại tham số
 | | Sửa object (`list.add`, `n[0]++`) | Gán lại tham số (`list = new …`, `n++`) |
@@ -101,7 +100,7 @@ change return → frame bị bỏ, List#2 không còn ai trỏ → GC dọn
 - `final` trên tham số (`void f(final int n)`) chỉ cấm **method** gán lại `n`, không liên quan bên gọi.
   - Gán vào: `error: final parameter n may not be assigned`.
 
-## 4. Mô phỏng `ref` / `out`
+## 4. Trả kết quả ngược qua tham số
 ### Cách 1: mảng 1 phần tử
 ```java
 void bumpArr(int[] n) { n[0]++; }
@@ -110,7 +109,7 @@ int[] cell = {1};
 bumpArr(cell);                  // cell[0] = 2
 ```
 - Gán lại `n` vẫn vô dụng; chỉ **sửa phần tử** mới có tác dụng.
-- Hay gặp trong lambda — cũng vì bị cấm gán lại biến (A.2).
+- Hay gặp trong lambda — cũng vì bị cấm gán lại biến (A.2.1).
 
 ### Cách 2: object chứa (holder)
 ```java
@@ -123,7 +122,7 @@ bump(counter);                  // counter.get() = 2
 - Tự viết: `class IntHolder { int value; }`.
 - Bị coi là hack nếu dùng chỉ để trả thêm kết quả.
 
-### Cách 3: trả về `record` — thay cho `out`
+### Cách 3: trả về `record`
 ```java
 record DivResult(int quotient, int remainder) {}
 
@@ -134,10 +133,9 @@ DivResult divide(int a, int b) {
 var r = divide(17, 5);          // r.quotient() = 3, r.remainder() = 2
 ```
 - ⭐ Cách nên dùng: rõ ràng, không có tham số bị sửa ngầm.
-- Mẫu `TryXxx` (C#: `int.TryParse(s, out n)`) → Java:
+- Method "thử, có thể thất bại" (vd đổi chuỗi sang số):
   - Trả `Optional` / `OptionalInt` (rỗng = thất bại).
   - Hoặc ném exception: `Integer.parseInt("abc")` ném `NumberFormatException`.
-- Không cần `in`: Java không có struct lớn để copy, truyền reference vốn rẻ (1 word).
 
 ## 5. Ví dụ kinh điển: `swap`
 ```
@@ -170,12 +168,12 @@ Collections.swap(list, 0, 1);   // có sẵn cho List
 record Pair(String first, String second) {}
 Pair swap(String a, String b) { return new Pair(b, a); }
 
-// 3. Bọc vào holder có thể sửa — tự làm lại `ref` bằng tay
+// 3. Bọc vào holder có thể sửa
 void swap(AtomicReference<String> a, AtomicReference<String> b) {
     String t = a.get();
     a.set(b.get());
     b.set(t);
 }
 ```
-- ⭐ Không có `ref`, hàm chỉ ảnh hưởng được bên gọi qua **2 đường**: **sửa object dùng chung** (cách 1, 3) hoặc **trả về giá trị** (cách 2).
+- ⭐ Hàm chỉ ảnh hưởng được bên gọi qua **2 đường**: **sửa object dùng chung** (cách 1, 3) hoặc **trả về giá trị** (cách 2).
   - Không bao giờ **gán lại được biến** của bên gọi.

@@ -5,7 +5,7 @@ Liên quan: [[oop_learning_plan]] · Trước: [[D.2_Da_ke_thua]] · Sau: [[D.4_
 > - Code lớp cha gọi method virtual của **chính nó** (`add` trong `addAll`) → chạy bản override của lớp con.
 > - `this` trong method lớp cha là tham số ẩn **khai báo kiểu lớp cha**; giá trị vẫn là object lớp con.
 > - Lớp con đúng hay sai phụ thuộc vào chi tiết **bên trong** lớp cha ("`addAll` có gọi `add` không") → lớp cha đổi bên trong, lớp con vỡ âm thầm = **fragile base class**.
-> - Java dễ dính hơn: mọi instance method mặc định virtual → mọi lời gọi `this.m()` trong lớp cha đều là chỗ lớp con chen vào được.
+> - Mọi instance method mặc định virtual → mọi lời gọi `this.m()` trong lớp cha đều là chỗ lớp con chen vào được.
 > - Lớp cha thêm method mới → lớp con có ngay method đó mà chưa override → invariant của lớp con bị lách.
 > - Composition: giữ object lớp cha bên trong, tự làm phần của mình rồi chuyển lời gọi → 2 object riêng → code của mình chỉ chạy khi chính mình gọi.
 > - Giá của composition: viết method chuyển tiếp; không còn "là" lớp cha → dùng chung interface.
@@ -84,8 +84,7 @@ public void addAll(Bag this, Collection<String> xs) { for (String x : xs) this.a
   - Bloch đếm bằng `InstrumentedHashSet extends HashSet` (override `add` + `addAll`) → thêm 3 phần tử ra `6`, đúng như (a).
   - Chuyện `addAll` gọi `add` chỉ là implementation detail của `AbstractCollection`, không phải contract của `Set` → bản JDK khác đổi được.
 - Bloch (Item 19): lớp cho phép kế thừa phải ghi rõ self-use trong Javadoc (thẻ `@implSpec`, hiện thành "Implementation Requirements"), không thì khoá bằng `final`.
-- Java dễ dính hơn C#: mọi instance method mặc định virtual (C.2) → lớp cha nào không `final` cũng đầy chỗ cho lớp con chen vào.
-  - C#: method mặc định không virtual → lời gọi nội bộ phần lớn không override được.
+- Mọi instance method mặc định virtual (C.2) → lớp cha nào không `final` cũng đầy chỗ cho lớp con chen vào.
 
 ### Lớp cha thêm method mới
 

@@ -1,6 +1,6 @@
 # D.5 Coupling và cohesion
 
-Liên quan: [[oop_learning_plan]] · Trước: [[D.4_Liskov_Substitution_Principle]] · Sau: [[D.6_SOLID_tong_quan]] · Nền: [[C.3_Overloading_va_overriding]] (`.class` ghi method đã chọn), [[A.5_Boxing_va_generics]]
+Liên quan: [[oop_learning_plan]] · Trước: [[D.4_Liskov_Substitution_Principle]] · Sau: [[D.6_SOLID_tong_quan]] · IoC / DI: [[D.6.1_IoC_DI_DIP]] · Nền: [[C.3_Overloading_va_overriding]] (`.class` ghi method đã chọn), [[A.5_Boxing_va_generics]]
 
 > - Coupling = mức một class phụ thuộc vào chi tiết của class khác; nằm ở **kiểu khai báo** (field, tham số, biến, kiểu trả về).
 > - Program to an interface: khai báo bằng interface (contract), chỉ `new` concrete class ở chỗ tạo object.
@@ -8,7 +8,6 @@ Liên quan: [[oop_learning_plan]] · Trước: [[D.4_Liskov_Substitution_Princip
 > - Kiểu trả về concrete → đổi kiểu trả về làm vỡ bên gọi: lỗi compile, hoặc `NoSuchMethodError` nếu không compile lại.
 > - Cohesion = mức các phần **bên trong một class** cùng phục vụ một mục đích; nhiều lý do thay đổi từ nhiều nhóm người → cohesion thấp.
 > - Tách theo lý do thay đổi → cohesion tăng; số phụ thuộc tăng nhưng lộ rõ, lỏng qua interface → high cohesion, low coupling.
-> - IoC là principle, DI là một cách áp dụng nó cho việc lấy dependency; DI container tự động hoá DI, không tự giảm coupling.
 > - Principle (quy tắc đánh giá thiết kế) khác pattern (lời giải có tên, cấu trúc class cụ thể).
 
 ## 1. Ví dụ
@@ -50,7 +49,7 @@ class Report {
 - `Report` gắn chặt `MySqlStore` ở field, tham số constructor; gắn chặt `ArrayList` ở biến `amounts`.
 - Lời gọi `store.loadAmounts()` không cần đổi nếu kiểu mới có method đó.
 - `Report` **đã có DI** (constructor injection: `Lab` tạo store rồi truyền vào) nhưng kiểu khai báo concrete → vẫn coupling.
-  - IoC / DI / DIP và DI container: mục 7.
+  - IoC / DI / DIP và DI container: [[D.6.1_IoC_DI_DIP]].
 - Lách test bằng `TestStore extends MySqlStore`: chạy được (method mặc định virtual) nhưng kéo theo khởi tạo MySQL + fragile base class (D.3).
 
 ## 3. Kiểu trả về concrete
@@ -67,9 +66,7 @@ class Report {
 - Kiểu khai báo chọn hẹp nhất bên gọi cần (`total()` chỉ duyệt → `Iterable` / `List`).
 - Interface 1 abstract method (functional interface) → test truyền lambda: `new Report(() -> List.of(1, 2, 3))`.
 - `List` là interface; `ArrayList` (mảng), `LinkedList` (node nối nhau), `List.of` (immutable, `add` ném `UnsupportedOperationException`) là implementation.
-  - C#: `List<T>` là class ≈ `ArrayList`; interface là `IList<T>`.
-  - Gọi qua `List` hay `ArrayList` tốc độ gần như nhau: JIT gọi thẳng khi chỉ gặp một class (C.2).
-- Java không đặt tiền tố `I` cho interface, không có `IEnumerable` (C#).
+  - Gọi qua `List` hay `ArrayList` tốc độ gần như nhau: JIT gọi thẳng khi chỉ gặp một class (C.2.2).
 
 ## 5. Cohesion
 
@@ -117,19 +114,3 @@ class OrderService {
 - Principle: quy tắc đánh giá thiết kế (composition over inheritance, LSP, coupling / cohesion, SOLID).
 - Pattern: lời giải có tên cho bài toán hay gặp, cấu trúc class cụ thể (Decorator, Strategy, State…).
 - GoF *Design Patterns* (1994) mở đầu bằng 2 principle: "Program to an interface, not an implementation" (D.5), "Favor object composition over class inheritance" (D.3).
-
-## 7. IoC, DI, DI container
-
-- IoC (principle): framework / lớp cha điều khiển luồng, gọi code của mình — "Don't call us, we'll call you" (Johnson & Foote, 1988).
-  - Không cần DI: template method (`Exporter.run` gọi `load` / `write`, D.1), callback (`Comparator` truyền vào `sort`), JVM gọi `main`.
-- DI: IoC áp dụng cho việc lấy dependency — bên ngoài tạo rồi đưa vào (thường qua constructor); tên do Martin Fowler đặt (2004).
-- DIP (chữ D của SOLID, D.6): hướng phụ thuộc — module cấp cao và chi tiết cùng phụ thuộc abstraction.
-- DI container tự động hoá **composition root** (chỗ duy nhất `new` và nối mọi thứ): wiring theo constructor, lifetime, dispose.
-  - Không container vẫn DI được (Pure DI): `new Report(new MySqlStore())` trong `Lab.main`.
-  - Lifetime: một instance cho cả app (singleton) / mỗi request (request, scoped) / mỗi lần cần (prototype, transient).
-- Bẫy:
-  - inject concrete class → container nối được, coupling vẫn còn;
-  - captive dependency: object sống lâu giữ object sống ngắn;
-  - service locator (inject chính container rồi tự lấy) → giấu dependency;
-  - field injection → không `final`, khó test → dùng constructor injection.
-- Giá: wiring ngầm → lỗi thiếu dependency / phụ thuộc vòng lộ lúc khởi động, không phải lúc compile (Dagger nối lúc compile).

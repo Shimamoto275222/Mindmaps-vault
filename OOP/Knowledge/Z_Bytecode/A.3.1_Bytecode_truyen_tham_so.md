@@ -4,8 +4,8 @@ Liên quan: [[oop_learning_plan]] · Tách từ: [[A.3_Truyen_tham_so]] · Nền
 
 > - Truyền tham số: bên gọi **đẩy giá trị** lên operand stack (`iload` cho `int`, `aload` cho reference), lệnh gọi (`invokestatic`, `invokevirtual`…) lấy ra và đặt vào **slot biến cục bộ** của frame mới.
 > - Trong method, tham số chỉ là một slot: gán lại (`iinc`, `istore`, `astore`) chỉ ghi vào frame của chính nó → bên gọi không đổi.
-> - JVM **không có lệnh lấy địa chỉ của biến** → không có `ref`.
-> - Mô phỏng `ref` bằng mảng: `aload` reference mảng + chỉ số → `iaload` / `iastore` ghi vào **phần tử trên heap** → bên gọi thấy.
+> - JVM **không có lệnh lấy địa chỉ của biến** → không truyền được chính biến sang frame khác.
+> - Trả kết quả qua mảng: `aload` reference mảng + chỉ số → `iaload` / `iastore` ghi vào **phần tử trên heap** → bên gọi thấy.
 
 ```java
 class Lab {
@@ -96,13 +96,13 @@ class Lab {
 - ⭐ Cùng mẫu "đẩy chỗ để ghi trước, tính giá trị, rồi ghi" như `count++` trên field (`getfield` / `putfield`); ở mảng là `iaload` / `iastore`.
 - ⭐ `astore_0` / `iinc 0, 1` chỉ đụng slot của **frame đang chạy** → gán lại tham số không bao giờ lan ra bên gọi.
 
-## 3. Không có `ref`: chỉ có giá trị và reference
+## 3. Chỉ có giá trị và reference
 - Descriptor tham số chỉ có kiểu giá trị và reference: `I` (`int`), `J` (`long`), `Z` (`boolean`), `[I` (`int[]`), `Ljava/util/List;`…
-  - Không có kiểu "địa chỉ của biến" (C#: `int32&` cho `ref` / `out` / `in`).
-- Không có lệnh đẩy **địa chỉ** của slot, field hay phần tử mảng (C#: `ldloca`, `ldflda`, `ldelema`).
+  - Không có kiểu "địa chỉ của biến".
+- Không có lệnh đẩy **địa chỉ** của slot, field hay phần tử mảng.
 - Reference trên operand stack luôn trỏ tới **một object nguyên vẹn**.
 - Slot của một frame chỉ đọc / ghi được bằng `iload` / `istore`… **trong chính frame đó**.
-- ⇒ Không lệnh nào trong `bump` ghi được vào slot 1 của `main` → mọi đường "ref" phải đi qua object trên heap.
+- ⇒ Không lệnh nào trong `bump` ghi được vào slot 1 của `main` → muốn trả kết quả ngược cho bên gọi phải đi qua object trên heap.
 - Holder cũng vậy — `static void bump(AtomicInteger n) { n.incrementAndGet(); }`:
 
 | Lệnh | Stack sau lệnh | Ghi chú |

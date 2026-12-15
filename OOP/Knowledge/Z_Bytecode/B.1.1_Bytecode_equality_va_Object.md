@@ -58,7 +58,6 @@ class Money {
 (3) `o1 == o2` ra **đúng các lệnh đó** (`aload_3`, `aload 4`, `if_acmpne`) dù khai báo `Object`.
 
 - ⭐ `==` không phụ thuộc kiểu khai báo: reference nào cũng ra lệnh so địa chỉ, không có method nào được gọi.
-  - C#: class có `operator ==` thì IL ghi `call op_Equality` — Java không bao giờ gọi method cho `==`.
 - javac sinh điều kiện **ngược**: `==` → `if_acmpne` (nhảy sang nhánh `false`), đi thẳng là nhánh `true`.
   - `if (m1 != m2)` thì ngược lại → `if_acmpeq`.
 
