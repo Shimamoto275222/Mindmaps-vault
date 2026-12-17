@@ -45,4 +45,8 @@ Thay cho lộ trình C# ở `C#/` (chốt 10/12: chuyển hẳn sang Java).
 - Quy ước: mỗi chủ đề một file, tên không dấu nối `_`; đầu file `# <tên>` + dòng `Liên quan:`;
   1 đoạn code nhỏ (nếu cần) ở đầu, output ghi trong comment; mỗi ý một dòng; `##` đánh số;
   code Java 21 chạy thử trước khi ghi; lỗi compile ghi đúng câu báo của javac; thuật ngữ giữ tiếng Anh.
+- Tên file có số đầu mục để thấy file chính / file phụ (chốt 17/12, giống `OOP/Knowledge`):
+  `<số thư mục>.<n>_Ten.md` là file chính, `<số thư mục>.<n>.<m>_Ten.md` là file phụ của nó;
+  vd `01_Syntax_co_ban/1.1_Kieu_nguyen_thuy.md` → `1.1.1_Kieu_char.md`, `1.1.2_Chuyen_doi_kieu_so.md`.
+  Tiêu đề `# ` và link `[[...]]` dùng đúng tên có số.
 - Kiến thức đã có note ở `OOP/Knowledge/` (boxing, `equals`, dispatch…) → link sang, không viết lại.

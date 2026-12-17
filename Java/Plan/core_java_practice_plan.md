@@ -17,7 +17,7 @@ Nguyên tắc: 40% đọc, 50% code, 10% giải thích/ghi chú. Đã biết C# 
 
 | Ngày | Ngày tháng | Chủ đề | Thời gian |
 |---|---|---|---|
-| 1–3 | 08–10/12 | Nền tảng 1 — OOP chuyên sâu & cơ chế JVM (bộ nhớ, boxing, equality, dispatch, GC) | khối 0–D xong; còn E ≈ 45' + lab E + kiểm tra 30' |
+| 1–3 | 08–10/12 | Nền tảng 1 — OOP chuyên sâu & cơ chế JVM (bộ nhớ, boxing, equality, dispatch, GC) | ✅ khối 0–E và lab B–E xong (15/12) |
 | 4 | 11/12 (T6) | Nền tảng 2 — Syntax Java, collections cơ bản, `Optional`, exception, Maven, JUnit; lab hoãn B/C/D | ≈ 7h30 |
 | 5 | 12/12 (T7) | Generics, collections, lambda, Stream + Phần 1 | ≈ 7h15 |
 | 6 | 13/12 (CN) | Concurrency, virtual thread, Java hiện đại cho domain modeling + Phần 1 | ≈ 7h15 |
@@ -59,7 +59,7 @@ com.commerce.domain
 
 # Ngày 1–3 — OOP chuyên sâu & cơ chế JVM (08–10/12)
 
-**Thời gian:** khối 0–D đã học; còn khối E ≈ 45', lab E ≈ 30', kiểm tra ≈ 30'.
+**Thời gian:** ✅ xong khối 0–E và lab B–E (15/12).
 
 Học bằng hỏi–đáp với Claude, đi lần lượt từng mục trong [[oop_learning_plan]] (luật và quy ước ở `OOP/CLAUDE.md`). Code ví dụ và lab viết thành `Lab.java` (`class Lab { public static void main(String[] args) { … } }` ở trên, class khác khai báo top-level ở dưới), chạy `java Lab.java` bằng JDK 21.
 
@@ -67,10 +67,10 @@ Học bằng hỏi–đáp với Claude, đi lần lượt từng mục trong [[
 |---|---|
 | 0. Nền móng OOP | ✅ |
 | A. Type system & bộ nhớ | ✅ |
-| B. Equality & immutability | ✅ — lab hoãn sang Ngày 4 |
-| C. Dispatch & kế thừa | ✅ — lab hoãn sang Ngày 4 |
-| D. Abstraction & thiết kế | ✅ — lab hoãn sang Ngày 4 |
-| E. Vòng đời object | đang học: E.1 đã có note (chưa tick), E.2 đang dở |
+| B. Equality & immutability | ✅ — lab xong (15/12, `D:\Coding\Java_Practice`) |
+| C. Dispatch & kế thừa | ✅ — lab xong (15/12, `D:\Coding\Java_Practice`) |
+| D. Abstraction & thiết kế | ✅ — lab xong (15/12, `D:\Coding\Java_Practice`) |
+| E. Vòng đời object | ✅ — lab xong (15/12) |
 
 ## Mục tiêu
 - Giải thích được dữ liệu nằm ở đâu (frame trên stack, heap, Metaspace) và chuyện gì xảy ra khi gán, truyền tham số, boxing/unboxing.
@@ -79,7 +79,7 @@ Học bằng hỏi–đáp với Claude, đi lần lượt từng mục trong [[
 - Chọn interface, abstract class hay composition dựa trên lý do cụ thể.
 - Hiểu GC làm gì, không làm gì, và vì sao cần `AutoCloseable` + try-with-resources.
 
-## Lab E — Vòng đời object
+## Lab E — Vòng đời object — ✅ xong (15/12)
 1. Class `LogFileWriter implements AutoCloseable` in log khi tạo và khi `close()`. Mở 2 writer trong cùng một try-with-resources — đoán trước thứ tự đóng rồi mới chạy.
 2. Thân `try` ném exception, `close()` cũng ném exception — exception nào bay ra ngoài, cái còn lại nằm ở đâu (`getSuppressed()`)?
 3. Quên `close()` một `BufferedWriter` rồi đọc lại file, xoá file — chuyện gì xảy ra (câu E.2)?
@@ -101,7 +101,7 @@ Claude ra 6–8 câu xoay quanh 5 khối, ưu tiên các dòng "→ hỏi lại"
 |---|---|
 | Bài 0 — Cài JDK 21, IntelliJ, tạo project Maven | 30' |
 | Đọc lướt *Core Java* tập I: cú pháp, class, kế thừa, exception + JUnit | 2h |
-| Lab hoãn B, C, D (`Lab.java`) | 45' |
+| ~~Lab hoãn B, C, D~~ ✅ xong 15/12 | — |
 | Bài 1 — Product | 45' |
 | Bài 2 — Cart | 1h |
 | Bài 3 — Discount | 45' |
@@ -143,7 +143,7 @@ Effective Java (đọc kèm): Item 10–11 (`equals`/`hashCode`), Item 17 (minim
 - `Collections.unmodifiableList` chỉ là view (list gốc đổi thì thấy); `List.copyOf` copy một lần và không sửa được (B.4) → Bài 2 yêu cầu 7.
 - `Map.get` trả `null` khi không có key — unbox thẳng vào `int` thì `NullPointerException` (A.4) → Bài 2 yêu cầu 5.
 
-**Lab hoãn từ Ngày 1–3** — viết `Lab.java`, làm trước Bài 1:
+**Lab hoãn từ Ngày 1–3** — ✅ xong (15/12, `D:\Coding\Java_Practice\LabB`, `LabC`, `LabD`):
 - **Khối B (equality):** class `Money` (`BigDecimal amount`, `String currency`) chưa override gì: so sánh hai object cùng giá trị bằng `==` và `equals`. Override `equals`/`hashCode`, cho vào `HashSet<Money>`; rồi cố tình viết `hashCode` sai (trả số ngẫu nhiên) — `contains` còn đúng không? Viết lại thành `record Money(BigDecimal amount, String currency)`; so `new BigDecimal("1.0")` với `new BigDecimal("1.00")` trong hai `Money` — có `equals` không, sửa thế nào?
 - **Khối C (dispatch):**
   1. Method `static` cùng chữ ký ở lớp cha và lớp con, gọi qua biến kiểu cha — chạy bản nào?
