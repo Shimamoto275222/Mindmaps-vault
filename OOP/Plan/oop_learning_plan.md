@@ -37,6 +37,10 @@ Trả lời đúng ngay từ câu đầu thì đi nhanh qua mục đó. Hết m�
   - [x] **0.1.4 Bản đồ vùng nhớ** — heap, stack, Metaspace, code cache.
   - **0.1.1 Bytecode: `this` và static** (đọc thêm) — `aload_0` = `this`, `getfield`/`putfield` cần object trên stack, lỗi "non-static … cannot be referenced from a static context".
 - [x] **0.2 Bốn trụ cột** — encapsulation, inheritance, polymorphism, abstraction: mỗi cái giải quyết vấn đề gì.
+  - [x] **0.2.1 Encapsulation** — field `private`, method ý định; accessor / mutator; đổi implementation không sửa client code; defensive copy.
+  - [x] **0.2.2 Abstraction** — chỉ lộ ra cái bên ngoài cần biết; khác encapsulation.
+  - [x] **0.2.3 Inheritance** — dùng lại code lớp cha, is-a; chỉ một cách để có polymorphism.
+  - [x] **0.2.4 Polymorphism** — interface, override, generics, overloading; không cần inheritance.
 - [x] **0.3 Access modifier** — `public`, `protected`, package-private, `private`; `protected` gồm cả cùng package.
   - **0.3.1 Bytecode: access flags** (đọc thêm) — `ACC_PUBLIC`, `ACC_PROTECTED`, `ACC_PRIVATE`, không cờ = package-private.
 

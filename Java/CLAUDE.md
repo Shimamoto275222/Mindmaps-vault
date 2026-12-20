@@ -40,7 +40,7 @@ Thay cho lộ trình C# ở `C#/` (chốt 10/12: chuyển hẳn sang Java).
   - `11_Maven_JUnit_IntelliJ` — build, test, phím tắt / template IntelliJ.
 - Mỗi thư mục có `.gitkeep` để git giữ thư mục rỗng; có note rồi thì xoá được.
 - Note **ngắn gọn, trọng tâm** (chốt 12/12): chỉ kiến thức cốt lõi, không chép giải thích trong chat,
-  không cần bảng Câu hỏi → Đáp như OOP. Mẫu: [[BigDecimal]].
+  không cần bảng Câu hỏi → Đáp như OOP. Mẫu: [[2.1_BigDecimal]].
   - Note **không so sánh với C#** (chốt 12/12), chỉ ghi kiến thức Java; so sánh C# chỉ nói trong chat.
 - Quy ước: mỗi chủ đề một file, tên không dấu nối `_`; đầu file `# <tên>` + dòng `Liên quan:`;
   1 đoạn code nhỏ (nếu cần) ở đầu, output ghi trong comment; mỗi ý một dòng; `##` đánh số;
