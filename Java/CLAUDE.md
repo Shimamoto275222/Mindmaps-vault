@@ -24,6 +24,10 @@ Thay cho lộ trình C# ở `C#/` (chốt 10/12: chuyển hẳn sang Java).
 - Gợi ý trước, lời giải sau. Không viết bài tập hộ trừ khi tôi bảo.
 - Tôi đã quen C#: không giảng lại phần giống nhau; không so sánh với C# (chốt 11/12).
 - Code mẫu, output, câu báo lỗi → chạy bằng JDK 21 trước khi nói.
+- Mỗi khẳng định về hành vi Java / JVM ghi rõ **đã chạy thử** hay **chưa kiểm** (chốt 25/12, sau lỗi nói `super.m()` "gọi thẳng").
+  - Chi tiết bên trong JVM (dispatch, bytecode, bộ nhớ) → chạy ví dụ có **trường hợp biên** trước khi nói
+    (vd lớp cha trực tiếp không tự viết method, `null`, nhiều tầng kế thừa); không chạy được thì nói nguồn (JVMS / JLS / sách).
+  - Tránh câu tuyệt đối ("luôn", "gọi thẳng", "không bao giờ") khi chưa thử trường hợp biên.
 
 ## Ghi chú — `Knowledge/`
 

@@ -4,7 +4,7 @@ Liên quan: [[oop_learning_plan]] · Tách từ: [[C.1_Static_dispatch_va_dynami
 
 > - JVM có 5 lệnh gọi method: `invokevirtual`, `invokespecial`, `invokestatic`, `invokeinterface`, `invokedynamic`.
 > - Instance method của class → **`invokevirtual`**, kể cả method `final`, kể cả gọi trên `this`: kiểm tra receiver khác null → tra vtable theo object thật (method `final` thì gọi thẳng).
-> - `invokespecial` = gọi thẳng method ghi trong lệnh, **không** tra vtable: constructor `<init>`, `super.m()`.
+> - `invokespecial` **không** tra vtable theo object thật: constructor `<init>` (gọi đúng method ghi trong lệnh), `super.m()` (tìm từ lớp cha trực tiếp lần lên — method chạy có thể khác method ghi trong lệnh, mục 5).
 > - javac ghi tham chiếu tượng trưng `Animal.sound:()Ljava/lang/String;`, class lấy theo **kiểu khai báo** của receiver; JVM resolve lần đầu ra `Method*` / chỉ số vtable rồi cache lại.
 > - Có tra vtable hay không còn do **method**: `final` / `private` / `static` không có ô vtable riêng → JVM gọi thẳng.
 
@@ -13,7 +13,7 @@ Liên quan: [[oop_learning_plan]] · Tách từ: [[C.1_Static_dispatch_va_dynami
 | Lệnh | Dùng cho | Kiểm tra receiver null | Tra vtable |
 | --- | --- | --- | --- |
 | `invokevirtual` | instance method của class (kể cả `final`, kể cả gọi trên `this`) | ✅ null → **NullPointerException** | ✅ theo klass pointer của object thật.<br>Method `final` → gọi thẳng |
-| `invokespecial` | constructor `<init>`, `super.m()` | ✅ | ❌ gọi thẳng method ghi trong lệnh |
+| `invokespecial` | constructor `<init>`, `super.m()` | ✅ | ❌ không theo object thật.<br>`super.m()`: tìm từ lớp cha trực tiếp lần lên |
 | `invokestatic` | `static` method | không có receiver | ❌ |
 | `invokeinterface` | method gọi qua biến kiểu interface | ✅ | dùng itable (D.1.1) |
 | `invokedynamic` | lambda, method reference, nối chuỗi `+` (JDK 9+) | — | lần đầu chạy "bootstrap method" để dựng điểm gọi, sau đó gọi thẳng |
@@ -58,7 +58,7 @@ class Dog extends Animal {
 | (f) `n.sound()`, `n` = null | `invokevirtual Animal.sound:()Ljava/lang/String;` | receiver null → **NullPointerException** |
 | (g) `sound()` trong `introduce` | `invokevirtual Animal.sound:()Ljava/lang/String;` | gọi trên `this` vẫn phải tra vtable: object thật có thể là lớp con |
 | (g) `name` trong `introduce` | `getfield Animal.name:Ljava/lang/String;` | field: chốt theo class ghi trong lệnh, không tra gì |
-| (h) `super.sound()` | `invokespecial Animal.sound:()Ljava/lang/String;` | **không được** tra vtable (mục 5) |
+| (h) `super.sound()` | `invokespecial Animal.sound:()Ljava/lang/String;` | **không được** tra vtable của object thật (mục 5) |
 
 ## 2. (f) Gọi trên null
 
@@ -105,11 +105,27 @@ class Dog extends Animal {
 | Lệnh | Stack sau lệnh | Ghi chú |
 | --- | --- | --- |
 | `aload_0` | `[this]` | |
-| `invokespecial` `// Method Animal.sound:()Ljava/lang/String;` | `["..."]` | gọi thẳng code của `Animal.sound`, không tra vtable |
+| `invokespecial` `// Method Animal.sound:()Ljava/lang/String;` | `["..."]` | chạy `Animal.sound`, không tra vtable của object `Dog` |
 | `areturn` | | |
 
 - ⭐ Mẫu hay gặp `@Override String sound() { return super.sound() + "!"; }` — nếu `super.sound()` là `invokevirtual`, tra vtable của object `Dog` → lại vào `Dog.sound` → **đệ quy vô hạn** (`StackOverflowError`).
   - Nên `super.m()` luôn là `invokespecial`.
+
+### Lớp cha trực tiếp không tự viết method
+
+```java
+class A { void f() { System.out.println("A.f"); } }
+class B extends A { }                                   // B không tự viết f
+class C extends B { void g() { super.f(); } }           // invokespecial B.f:()V
+class D extends C { @Override void f() { System.out.println("D.f"); } }
+
+new D().g();   // A.f
+```
+
+- javac ghi cố định **lớp cha trực tiếp** `B.f` (vì `C extends B`), dù `B` không có `f`.
+- JVM tìm `f` từ `B` lần lên → gặp `A.f` → chạy `A.f`; resolve lần đầu rồi cache, các lần sau gọi thẳng `A.f`.
+- Object thật là `D`, có override `f`, nhưng không được chọn → kết quả không phụ thuộc kiểu thật, biết trước từ lúc compile.
+- ⇒ "Gọi thẳng method ghi trong lệnh" chỉ đúng với constructor; với `super.m()` method ghi trong lệnh (`B.f`) có thể khác method chạy (`A.f`).
 
 ### Constructor `Dog()`: `super()` trước, field initializer sau
 

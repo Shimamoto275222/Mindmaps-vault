@@ -260,7 +260,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 {
 	"type": "excalidraw",
 	"version": 2,
-	"source": "https://github.com/zsviczian/obsidian-excalidraw-plugin/releases/tag/2.28.1",
+	"source": "https://github.com/zsviczian/obsidian-excalidraw-plugin/releases/tag/2.30.1",
 	"elements": [
 		{
 			"id": "4MENlPVZ",
@@ -299,7 +299,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"type": "text",
 			"x": 856,
 			"y": -80,
-			"width": 446.16,
+			"width": 453.86590576171875,
 			"height": 27.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -405,7 +405,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"type": "text",
 			"x": 2316,
 			"y": -80,
-			"width": 491.92,
+			"width": 493.8570251464844,
 			"height": 27.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -479,7 +479,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"type": "text",
 			"x": 856,
 			"y": 910,
-			"width": 446.16,
+			"width": 453.86590576171875,
 			"height": 27.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -585,7 +585,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"type": "text",
 			"x": 2316,
 			"y": 910,
-			"width": 491.92,
+			"width": 493.8570251464844,
 			"height": 27.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -628,7 +628,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 1150,
 			"y": -330,
 			"width": 2700,
-			"height": 93.0,
+			"height": 93,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#a5d8ff",
@@ -662,10 +662,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "J6vNKq6l",
 			"type": "text",
-			"x": 1573.3600000000001,
-			"y": -306.0,
-			"width": 1853.28,
-			"height": 45.0,
+			"x": 1632.6500854492188,
+			"y": -306,
+			"width": 1734.6998291015625,
+			"height": 45,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -679,11 +679,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"index": "b0B",
 			"roundness": null,
 			"seed": 830177451,
-			"version": 1,
-			"versionNonce": 1132606792,
+			"version": 2,
+			"versionNonce": 1545115246,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631240,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -741,10 +741,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "cGmo9woN",
 			"type": "text",
-			"x": 326.72,
+			"x": 362.6097412109375,
 			"y": -172.5,
-			"width": 1106.56,
-			"height": 35.0,
+			"width": 1034.780517578125,
+			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -786,7 +786,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 0,
 			"y": -90,
 			"width": 780,
-			"height": 674.0,
+			"height": 674,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#e9ecef",
@@ -821,9 +821,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "kg2zx1Ba",
 			"type": "text",
 			"x": 5,
-			"y": -78.0,
-			"width": 676.0,
-			"height": 650.0,
+			"y": -78,
+			"width": 610.8952026367188,
+			"height": 650,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -904,8 +904,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "HXKYprVR",
 			"type": "text",
 			"x": 875,
-			"y": 56.0,
-			"width": 594.88,
+			"y": 56,
+			"width": 546.5453491210938,
 			"height": 82.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -987,8 +987,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "WtRkU9Ji",
 			"type": "text",
 			"x": 875,
-			"y": 206.0,
-			"width": 617.76,
+			"y": 206,
+			"width": 601.0856323242188,
 			"height": 82.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -1031,7 +1031,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 870,
 			"y": 340,
 			"width": 860,
-			"height": 142.0,
+			"height": 142,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#ffec99",
@@ -1070,9 +1070,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "uiRfChjb",
 			"type": "text",
 			"x": 875,
-			"y": 356.0,
-			"width": 537.6800000000001,
-			"height": 110.0,
+			"y": 356,
+			"width": 528.1953735351562,
+			"height": 110,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1148,9 +1148,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "OIET4chG",
 			"type": "text",
-			"x": 1858.4,
-			"y": -59.0,
-			"width": 343.2,
+			"x": 1869.2020721435547,
+			"y": -59,
+			"width": 321.5958557128906,
 			"height": 82.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -1193,7 +1193,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 1840,
 			"y": 56.25,
 			"width": 380,
-			"height": 82.0,
+			"height": 82,
 			"angle": 0,
 			"strokeColor": "#e03131",
 			"backgroundColor": "#ffffff",
@@ -1237,8 +1237,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"type": "text",
 			"x": 1845,
 			"y": 72.25,
-			"width": 197.6,
-			"height": 50.0,
+			"width": 185.51983642578125,
+			"height": 50,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1280,7 +1280,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 1840,
 			"y": 206.25,
 			"width": 380,
-			"height": 82.0,
+			"height": 82,
 			"angle": 0,
 			"strokeColor": "#e03131",
 			"backgroundColor": "#ffffff",
@@ -1324,8 +1324,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"type": "text",
 			"x": 1845,
 			"y": 222.25,
-			"width": 166.4,
-			"height": 50.0,
+			"width": 166.01986694335938,
+			"height": 50,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1365,9 +1365,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "5KmeJ9EE",
 			"type": "rectangle",
 			"x": 1840,
-			"y": 370.0,
+			"y": 370,
 			"width": 380,
-			"height": 82.0,
+			"height": 82,
 			"angle": 0,
 			"strokeColor": "#e03131",
 			"backgroundColor": "#ffffff",
@@ -1410,9 +1410,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "yjXiThpy",
 			"type": "text",
 			"x": 1845,
-			"y": 386.0,
-			"width": 228.8,
-			"height": 50.0,
+			"y": 386,
+			"width": 224.83981323242188,
+			"height": 50,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1451,10 +1451,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "aw9U7flD",
 			"type": "arrow",
-			"x": 1730,
-			"y": 97.25,
-			"width": 110,
-			"height": 0,
+			"x": 1736,
+			"y": 97.26127272727273,
+			"width": 98,
+			"height": 0.0028954545454524805,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1470,11 +1470,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 750641136,
-			"version": 1,
-			"versionNonce": 1171450917,
+			"version": 2,
+			"versionNonce": 1708628142,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631241,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -1485,8 +1485,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					110,
-					0.0
+					98,
+					-0.0028954545454524805
 				]
 			],
 			"lastCommittedPoint": null,
@@ -1495,7 +1495,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -1503,21 +1503,20 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "qU8W0IHQ",
 			"type": "arrow",
-			"x": 1730,
-			"y": 247.25,
-			"width": 110,
-			"height": 0,
+			"x": 1736,
+			"y": 247.26127272727277,
+			"width": 98,
+			"height": 0.0028954545455519565,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1533,11 +1532,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 28669117,
-			"version": 1,
-			"versionNonce": 623747111,
+			"version": 2,
+			"versionNonce": 1560040174,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631241,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -1548,8 +1547,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					110,
-					0.0
+					98,
+					-0.0028954545455519565
 				]
 			],
 			"lastCommittedPoint": null,
@@ -1558,7 +1557,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -1566,21 +1565,20 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "mJLCUZqF",
 			"type": "arrow",
-			"x": 1730,
-			"y": 411.0,
-			"width": 110,
-			"height": 0,
+			"x": 1736,
+			"y": 411.0138727272727,
+			"width": 98,
+			"height": 0.005345454545420125,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1596,11 +1594,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 1361668289,
-			"version": 1,
-			"versionNonce": 2081116143,
+			"version": 2,
+			"versionNonce": 2081408302,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631241,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -1611,8 +1609,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					110,
-					0.0
+					98,
+					-0.005345454545420125
 				]
 			],
 			"lastCommittedPoint": null,
@@ -1621,7 +1619,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -1629,13 +1627,12 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "vaZbHUFP",
@@ -1643,7 +1640,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 2340,
 			"y": 250,
 			"width": 420,
-			"height": 87.0,
+			"height": 87,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#ffec99",
@@ -1690,9 +1687,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "Vx0wVpT4",
 			"type": "text",
 			"x": 2345,
-			"y": 266.0,
-			"width": 183.04000000000002,
-			"height": 55.0,
+			"y": 266,
+			"width": 171.9079132080078,
+			"height": 55,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1734,7 +1731,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 2340,
 			"y": 440,
 			"width": 420,
-			"height": 87.0,
+			"height": 87,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#ffec99",
@@ -1777,9 +1774,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "QrJs2vo1",
 			"type": "text",
 			"x": 2345,
-			"y": 456.0,
-			"width": 251.68,
-			"height": 55.0,
+			"y": 456,
+			"width": 236.60987854003906,
+			"height": 55,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1818,10 +1815,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "vEG6Bgso",
 			"type": "arrow",
-			"x": 2220,
-			"y": 97.25,
-			"width": 120,
-			"height": 178.85000000000002,
+			"x": 2226,
+			"y": 106.20028999999991,
+			"width": 108.20159678223763,
+			"height": 161.2580534212503,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1837,11 +1834,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 778685735,
-			"version": 1,
-			"versionNonce": 2034444991,
+			"version": 2,
+			"versionNonce": 1148907374,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631242,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -1852,8 +1849,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					120,
-					178.85000000000002
+					108.20159678223763,
+					161.2580534212503
 				]
 			],
 			"lastCommittedPoint": null,
@@ -1862,7 +1859,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -1875,16 +1872,15 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "FuAmDhx4",
 			"type": "arrow",
-			"x": 2220,
-			"y": 247.25,
-			"width": 120,
-			"height": 63.64999999999998,
+			"x": 2226,
+			"y": 250.44028999999986,
+			"width": 108,
+			"height": 57.2776200000001,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1900,11 +1896,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 379204221,
-			"version": 1,
-			"versionNonce": 538493624,
+			"version": 2,
+			"versionNonce": 579260846,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631242,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -1915,8 +1911,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					120,
-					63.64999999999998
+					108,
+					57.2776200000001
 				]
 			],
 			"lastCommittedPoint": null,
@@ -1925,7 +1921,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -1938,16 +1934,15 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "SVLcrrWy",
 			"type": "arrow",
-			"x": 2220,
-			"y": 411.0,
-			"width": 120,
-			"height": 72.5,
+			"x": 2226,
+			"y": 414.63322499999987,
+			"width": 108,
+			"height": 65.25044999999994,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -1963,11 +1958,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 2081298621,
-			"version": 1,
-			"versionNonce": 438061864,
+			"version": 2,
+			"versionNonce": 291269614,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631242,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -1978,8 +1973,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					120,
-					72.5
+					108,
+					65.25044999999994
 				]
 			],
 			"lastCommittedPoint": null,
@@ -1988,7 +1983,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -1996,13 +1991,12 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "MMrDx0gV",
@@ -2060,10 +2054,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "HSIhiGTg",
 			"type": "text",
-			"x": 2908.8,
-			"y": 295.0,
-			"width": 62.400000000000006,
-			"height": 30.0,
+			"x": 2916.120018005371,
+			"y": 295,
+			"width": 47.75996398925781,
+			"height": 30,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2143,10 +2137,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "eVDR2t2l",
 			"type": "text",
-			"x": 2825.6,
-			"y": 442.0,
-			"width": 228.8,
-			"height": 25.0,
+			"x": 2825.3100662231445,
+			"y": 442,
+			"width": 229.37986755371094,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2185,10 +2179,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "Bl77NGiD",
 			"type": "arrow",
-			"x": 2760,
-			"y": 293.5,
-			"width": 70,
-			"height": 16.5,
+			"x": 2766,
+			"y": 294.92343999999997,
+			"width": 64,
+			"height": 15.090560000000039,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2204,11 +2198,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 1725151614,
-			"version": 1,
-			"versionNonce": 765838736,
+			"version": 2,
+			"versionNonce": 1057275438,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631244,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -2219,8 +2213,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					70,
-					16.5
+					64,
+					15.090560000000039
 				]
 			],
 			"lastCommittedPoint": null,
@@ -2229,7 +2223,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -2237,21 +2231,20 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "RLguuR8n",
 			"type": "arrow",
-			"x": 2760,
-			"y": 483.5,
-			"width": 70,
-			"height": 173.5,
+			"x": 2766,
+			"y": 468.6377257142858,
+			"width": 64,
+			"height": 158.6237257142858,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2267,11 +2260,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 147522903,
-			"version": 1,
-			"versionNonce": 1646367172,
+			"version": 2,
+			"versionNonce": 812173422,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631244,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -2282,8 +2275,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					70,
-					-173.5
+					64,
+					-158.6237257142858
 				]
 			],
 			"lastCommittedPoint": null,
@@ -2292,7 +2285,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -2300,21 +2293,20 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "iYE5agLH",
 			"type": "arrow",
-			"x": 2940.0,
-			"y": 380,
-			"width": 0,
-			"height": 50,
+			"x": 2940.0223897977426,
+			"y": 381.54103540627074,
+			"width": 0.006650202256878401,
+			"height": 42.45896459372926,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2330,11 +2322,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 378910663,
-			"version": 1,
-			"versionNonce": 349667703,
+			"version": 2,
+			"versionNonce": 1699842734,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631244,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -2345,8 +2337,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					0.0,
-					50
+					0.006650202256878401,
+					42.45896459372926
 				]
 			],
 			"lastCommittedPoint": null,
@@ -2354,7 +2346,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"elementId": "MMrDx0gV",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					1
 				]
 			},
@@ -2362,21 +2354,20 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"elementId": "2meGZNR6",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					0
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "aKZW5X88",
 			"type": "text",
 			"x": 2950,
 			"y": 385,
-			"width": 37.44,
+			"width": 27.431961059570312,
 			"height": 22.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -2457,9 +2448,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "JqB6Kkki",
 			"type": "text",
-			"x": 3171.56,
+			"x": 3176.3570709228516,
 			"y": 263.25,
-			"width": 256.88,
+			"width": 247.28585815429688,
 			"height": 32.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -2537,9 +2528,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "e1gdLujf",
 			"type": "text",
 			"x": 3125,
-			"y": 321.0,
-			"width": 93.60000000000001,
-			"height": 25.0,
+			"y": 321,
+			"width": 97.87992858886719,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2620,9 +2611,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "5z6mFghT",
 			"type": "text",
 			"x": 3125,
-			"y": 370.0,
-			"width": 135.20000000000002,
-			"height": 25.0,
+			"y": 370,
+			"width": 124.57989501953125,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2699,9 +2690,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "jLAwnpSn",
 			"type": "text",
 			"x": 3125,
-			"y": 419.0,
-			"width": 166.4,
-			"height": 25.0,
+			"y": 419,
+			"width": 151.10293579101562,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2741,9 +2732,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "sPgTT08K",
 			"type": "arrow",
 			"x": 3050,
-			"y": 310.0,
-			"width": 70,
-			"height": 30.5,
+			"y": 310.014,
+			"width": 64,
+			"height": 27.893119999999897,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -2759,11 +2750,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 685737884,
-			"version": 1,
-			"versionNonce": 78570243,
+			"version": 2,
+			"versionNonce": 2087191790,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631244,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -2774,8 +2765,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					70,
-					-30.5
+					64,
+					-27.893119999999897
 				]
 			],
 			"lastCommittedPoint": null,
@@ -2784,7 +2775,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -2792,20 +2783,19 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "ozUuoQHe",
 			"type": "text",
 			"x": 3054,
 			"y": 222,
-			"width": 74.88,
+			"width": 82.13397216796875,
 			"height": 22.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -2879,8 +2869,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"type": "text",
 			"x": 3546,
 			"y": 70,
-			"width": 717.6,
-			"height": 25.0,
+			"width": 667.2655639648438,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#495057",
 			"backgroundColor": "transparent",
@@ -2960,9 +2950,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "0ZEKaw4N",
 			"type": "text",
-			"x": 3757.2,
+			"x": 3760.5021057128906,
 			"y": 133.25,
-			"width": 405.6,
+			"width": 398.99578857421875,
 			"height": 32.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -3040,9 +3030,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "JVxGaAUB",
 			"type": "text",
 			"x": 3565,
-			"y": 191.0,
-			"width": 488.8,
-			"height": 25.0,
+			"y": 191,
+			"width": 475.1827392578125,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3123,9 +3113,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "jbaN3MAA",
 			"type": "text",
 			"x": 3565,
-			"y": 240.0,
-			"width": 540.8000000000001,
-			"height": 25.0,
+			"y": 240,
+			"width": 509.88067626953125,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3206,9 +3196,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "qO8lSvat",
 			"type": "text",
 			"x": 3565,
-			"y": 289.0,
-			"width": 447.2,
-			"height": 25.0,
+			"y": 289,
+			"width": 451.6407470703125,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3289,9 +3279,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "32VyT6an",
 			"type": "text",
 			"x": 3565,
-			"y": 338.0,
-			"width": 468.0,
-			"height": 25.0,
+			"y": 338,
+			"width": 452.33966064453125,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3372,9 +3362,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "Lc2ea7Yb",
 			"type": "text",
 			"x": 3565,
-			"y": 387.0,
-			"width": 447.2,
-			"height": 25.0,
+			"y": 387,
+			"width": 447.36041259765625,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3454,9 +3444,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "pOzqTSeI",
 			"type": "text",
-			"x": 3878.88,
+			"x": 3881.571044921875,
 			"y": 503.25,
-			"width": 162.24,
+			"width": 156.85791015625,
 			"height": 32.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -3534,9 +3524,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "mkc4OykR",
 			"type": "text",
 			"x": 3565,
-			"y": 561.0,
-			"width": 176.8,
-			"height": 25.0,
+			"y": 561,
+			"width": 176.3229522705078,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3617,9 +3607,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "TulGV37U",
 			"type": "text",
 			"x": 3565,
-			"y": 610.0,
-			"width": 405.6,
-			"height": 25.0,
+			"y": 610,
+			"width": 384.959716796875,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3696,9 +3686,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "wmJazxm0",
 			"type": "text",
 			"x": 3565,
-			"y": 659.0,
-			"width": 343.2,
-			"height": 25.0,
+			"y": 659,
+			"width": 346.3997802734375,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3737,10 +3727,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "0Ng8Qy8j",
 			"type": "arrow",
-			"x": 3480,
-			"y": 382.5,
-			"width": 80,
-			"height": 233.0,
+			"x": 3485.6661210036896,
+			"y": 366.00021989905275,
+			"width": 68.42481215267117,
+			"height": 199.28421521661892,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3756,11 +3746,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 1933340362,
-			"version": 1,
-			"versionNonce": 803674790,
+			"version": 2,
+			"versionNonce": 1463105326,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631245,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -3771,8 +3761,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					80,
-					-233.0
+					68.42481215267117,
+					-199.28421521661892
 				]
 			],
 			"lastCommittedPoint": null,
@@ -3781,7 +3771,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -3789,21 +3779,20 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "x82tlJXI",
 			"type": "arrow",
-			"x": 3960.0,
-			"y": 424,
-			"width": 0,
-			"height": 66,
+			"x": 3960.08,
+			"y": 430,
+			"width": 4.547473508864641e-13,
+			"height": 54,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3819,11 +3808,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 1116486828,
-			"version": 1,
-			"versionNonce": 1153311279,
+			"version": 2,
+			"versionNonce": 182530094,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631247,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -3834,8 +3823,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					0.0,
-					66
+					4.547473508864641e-13,
+					54
 				]
 			],
 			"lastCommittedPoint": null,
@@ -3843,7 +3832,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"elementId": "glEedFkW",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					1
 				]
 			},
@@ -3851,14 +3840,13 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"elementId": "7Lfce4yY",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					0
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "WoTAVsN0",
@@ -3866,7 +3854,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 4460,
 			"y": -70,
 			"width": 480,
-			"height": 87.0,
+			"height": 87,
 			"angle": 0,
 			"strokeColor": "#e03131",
 			"backgroundColor": "#ffc9c9",
@@ -3900,10 +3888,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "Mzn30rvK",
 			"type": "text",
-			"x": 4534.12,
-			"y": -54.0,
-			"width": 331.76,
-			"height": 55.0,
+			"x": 4542.049224853516,
+			"y": -54,
+			"width": 315.90155029296875,
+			"height": 55,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -3945,7 +3933,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 4460,
 			"y": 232,
 			"width": 480,
-			"height": 41.0,
+			"height": 41,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#e9ecef",
@@ -3983,10 +3971,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "PQL2mJ2h",
 			"type": "text",
-			"x": 4544.0,
-			"y": 240.0,
-			"width": 312.0,
-			"height": 25.0,
+			"x": 4548.800109863281,
+			"y": 240,
+			"width": 302.3997802734375,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4028,7 +4016,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 4460,
 			"y": 281,
 			"width": 480,
-			"height": 41.0,
+			"height": 41,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#e9ecef",
@@ -4066,10 +4054,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "MHWnYMGa",
 			"type": "text",
-			"x": 4575.2,
-			"y": 289.0,
-			"width": 249.60000000000002,
-			"height": 25.0,
+			"x": 4568.390075683594,
+			"y": 289,
+			"width": 263.2198486328125,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4111,7 +4099,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 4460,
 			"y": 330,
 			"width": 480,
-			"height": 41.0,
+			"height": 41,
 			"angle": 0,
 			"strokeColor": "#868e96",
 			"backgroundColor": "#e9ecef",
@@ -4149,10 +4137,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "jJo0RemG",
 			"type": "text",
-			"x": 4502.4,
-			"y": 338.0,
-			"width": 395.2,
-			"height": 25.0,
+			"x": 4509.9686279296875,
+			"y": 338,
+			"width": 380.062744140625,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4194,7 +4182,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 4460,
 			"y": 602,
 			"width": 480,
-			"height": 41.0,
+			"height": 41,
 			"angle": 0,
 			"strokeColor": "#868e96",
 			"backgroundColor": "#e9ecef",
@@ -4232,10 +4220,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "iNU0cgP3",
 			"type": "text",
-			"x": 4533.6,
-			"y": 610.0,
-			"width": 332.8,
-			"height": 25.0,
+			"x": 4541.818603515625,
+			"y": 610,
+			"width": 316.36279296875,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4274,10 +4262,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "p15ltsnG",
 			"type": "arrow",
-			"x": 4360,
-			"y": 252.5,
-			"width": 100,
-			"height": 0,
+			"x": 4366,
+			"y": 252.50485199999994,
+			"width": 88,
+			"height": 0.0007039999999562951,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4293,11 +4281,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 646961610,
-			"version": 1,
-			"versionNonce": 1960850225,
+			"version": 2,
+			"versionNonce": 1042424174,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631245,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -4308,8 +4296,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					100,
-					0.0
+					88,
+					-0.0007039999999562951
 				]
 			],
 			"lastCommittedPoint": null,
@@ -4318,7 +4306,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -4326,21 +4314,20 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "hO6UF96m",
 			"type": "arrow",
-			"x": 4360,
-			"y": 301.5,
-			"width": 100,
-			"height": 0,
+			"x": 4366,
+			"y": 301.504852,
+			"width": 88,
+			"height": 0.0007039999999847169,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4356,11 +4343,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 246464183,
-			"version": 1,
-			"versionNonce": 414004133,
+			"version": 2,
+			"versionNonce": 74957742,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631246,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -4371,8 +4358,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					100,
-					0.0
+					88,
+					-0.0007039999999847169
 				]
 			],
 			"lastCommittedPoint": null,
@@ -4381,7 +4368,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -4389,21 +4376,20 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "TGrTjcWN",
 			"type": "arrow",
-			"x": 4360,
-			"y": 350.5,
-			"width": 100,
-			"height": 0,
+			"x": 4366,
+			"y": 350.504852,
+			"width": 88,
+			"height": 0.0007040000000415603,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4419,11 +4405,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 475035729,
-			"version": 1,
-			"versionNonce": 2019211058,
+			"version": 2,
+			"versionNonce": 744431086,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631246,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -4434,8 +4420,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					100,
-					0.0
+					88,
+					-0.0007040000000415603
 				]
 			],
 			"lastCommittedPoint": null,
@@ -4444,7 +4430,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -4452,21 +4438,20 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "DvsnTkDB",
 			"type": "arrow",
-			"x": 4360,
-			"y": 622.5,
-			"width": 100,
-			"height": 0,
+			"x": 4366,
+			"y": 622.504852,
+			"width": 88,
+			"height": 0.0007040000001552471,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4482,11 +4467,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 638878383,
-			"version": 1,
-			"versionNonce": 38199328,
+			"version": 2,
+			"versionNonce": 1810299502,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631247,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -4497,8 +4482,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					100,
-					0.0
+					88,
+					-0.0007040000001552471
 				]
 			],
 			"lastCommittedPoint": null,
@@ -4507,7 +4492,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -4515,13 +4500,12 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "ecqwkstY",
@@ -4563,10 +4547,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "wzZ0Q1Ez",
 			"type": "text",
-			"x": 304.88,
+			"x": 311.69830322265625,
 			"y": 827.5,
-			"width": 1150.24,
-			"height": 35.0,
+			"width": 1136.6033935546875,
+			"height": 35,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4580,11 +4564,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"index": "b1Z",
 			"roundness": null,
 			"seed": 847117502,
-			"version": 1,
-			"versionNonce": 821257184,
+			"version": 2,
+			"versionNonce": 909737134,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631248,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -4608,7 +4592,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 0,
 			"y": 900,
 			"width": 780,
-			"height": 724.0,
+			"height": 724,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#e9ecef",
@@ -4643,9 +4627,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "Z3FX4V2s",
 			"type": "text",
 			"x": 5,
-			"y": 912.0,
-			"width": 644.8000000000001,
-			"height": 700.0,
+			"y": 912,
+			"width": 557.0609741210938,
+			"height": 700,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -4686,7 +4670,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"type": "text",
 			"x": 870,
 			"y": 975,
-			"width": 327.6,
+			"width": 316.2789001464844,
 			"height": 22.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -4768,8 +4752,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "QMK97hdX",
 			"type": "text",
 			"x": 875,
-			"y": 1026.0,
-			"width": 549.12,
+			"y": 1026,
+			"width": 541.57373046875,
 			"height": 82.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -4851,8 +4835,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "Simt0vV5",
 			"type": "text",
 			"x": 875,
-			"y": 1166.0,
-			"width": 686.4,
+			"y": 1166,
+			"width": 641.3416137695312,
 			"height": 82.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -4894,7 +4878,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"type": "text",
 			"x": 870,
 			"y": 1300,
-			"width": 449.28000000000003,
+			"width": 437.73193359375,
 			"height": 22.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -4937,7 +4921,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 870,
 			"y": 1335,
 			"width": 860,
-			"height": 87.0,
+			"height": 87,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#ffec99",
@@ -4976,9 +4960,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "7FeESwJI",
 			"type": "text",
 			"x": 875,
-			"y": 1351.0,
-			"width": 526.24,
-			"height": 55.0,
+			"y": 1351,
+			"width": 507.957763671875,
+			"height": 55,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -5020,7 +5004,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 870,
 			"y": 1450,
 			"width": 860,
-			"height": 87.0,
+			"height": 87,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#ffec99",
@@ -5059,9 +5043,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "YYDJ19uq",
 			"type": "text",
 			"x": 875,
-			"y": 1466.0,
-			"width": 446.16,
-			"height": 55.0,
+			"y": 1466,
+			"width": 443.93780517578125,
+			"height": 55,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -5103,7 +5087,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 1840,
 			"y": 915,
 			"width": 380,
-			"height": 87.0,
+			"height": 87,
 			"angle": 0,
 			"strokeColor": "#e03131",
 			"backgroundColor": "#ffc9c9",
@@ -5137,10 +5121,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "ZAFQhyO3",
 			"type": "text",
-			"x": 1881.28,
-			"y": 931.0,
-			"width": 297.44,
-			"height": 55.0,
+			"x": 1890.4430541992188,
+			"y": 931,
+			"width": 279.1138916015625,
+			"height": 55,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -5182,7 +5166,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 1840,
 			"y": 1026.25,
 			"width": 380,
-			"height": 82.0,
+			"height": 82,
 			"angle": 0,
 			"strokeColor": "#e03131",
 			"backgroundColor": "#ffffff",
@@ -5226,8 +5210,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"type": "text",
 			"x": 1845,
 			"y": 1042.25,
-			"width": 280.8,
-			"height": 50.0,
+			"width": 246.04286193847656,
+			"height": 50,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -5266,10 +5250,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "w2hFJXkF",
 			"type": "arrow",
-			"x": 1730,
-			"y": 1067.25,
-			"width": 110,
-			"height": 0,
+			"x": 1736,
+			"y": 1067.2612727272729,
+			"width": 98,
+			"height": 0.0028954545455235348,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -5285,11 +5269,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 965668259,
-			"version": 1,
-			"versionNonce": 1535060992,
+			"version": 2,
+			"versionNonce": 260159214,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631248,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -5300,8 +5284,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					110,
-					0.0
+					98,
+					-0.0028954545455235348
 				]
 			],
 			"lastCommittedPoint": null,
@@ -5310,7 +5294,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -5318,13 +5302,12 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "TYJohnam",
@@ -5332,7 +5315,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 1840,
 			"y": 1166.25,
 			"width": 380,
-			"height": 82.0,
+			"height": 82,
 			"angle": 0,
 			"strokeColor": "#e03131",
 			"backgroundColor": "#ffffff",
@@ -5376,8 +5359,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"type": "text",
 			"x": 1845,
 			"y": 1182.25,
-			"width": 249.60000000000002,
-			"height": 50.0,
+			"width": 227.31980895996094,
+			"height": 50,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -5416,10 +5399,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "YoDrF1Xb",
 			"type": "arrow",
-			"x": 1730,
-			"y": 1207.25,
-			"width": 110,
-			"height": 0,
+			"x": 1736,
+			"y": 1207.2612727272726,
+			"width": 98,
+			"height": 0.0028954545455235348,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -5435,11 +5418,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 30865197,
-			"version": 1,
-			"versionNonce": 1819561568,
+			"version": 2,
+			"versionNonce": 4761902,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631248,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -5450,8 +5433,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					110,
-					0.0
+					98,
+					-0.0028954545455235348
 				]
 			],
 			"lastCommittedPoint": null,
@@ -5460,7 +5443,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -5468,13 +5451,12 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "rKi1pbPT",
@@ -5482,7 +5464,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 1840,
 			"y": 1337.5,
 			"width": 380,
-			"height": 82.0,
+			"height": 82,
 			"angle": 0,
 			"strokeColor": "#e03131",
 			"backgroundColor": "#ffffff",
@@ -5526,8 +5508,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"type": "text",
 			"x": 1845,
 			"y": 1353.5,
-			"width": 239.20000000000002,
-			"height": 50.0,
+			"width": 233.11981201171875,
+			"height": 50,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -5566,10 +5548,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "aAHTUv1B",
 			"type": "arrow",
-			"x": 1730,
-			"y": 1378.5,
-			"width": 110,
-			"height": 0,
+			"x": 1736,
+			"y": 1378.5086727272728,
+			"width": 98,
+			"height": 0.0004454545453427272,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -5585,11 +5567,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 1524538821,
-			"version": 1,
-			"versionNonce": 1588532806,
+			"version": 2,
+			"versionNonce": 402084718,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631248,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -5600,8 +5582,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					110,
-					0.0
+					98,
+					-0.0004454545453427272
 				]
 			],
 			"lastCommittedPoint": null,
@@ -5610,7 +5592,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -5618,13 +5600,12 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "khzDrSkK",
@@ -5632,7 +5613,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 1840,
 			"y": 1452.5,
 			"width": 380,
-			"height": 82.0,
+			"height": 82,
 			"angle": 0,
 			"strokeColor": "#e03131",
 			"backgroundColor": "#ffffff",
@@ -5676,8 +5657,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"type": "text",
 			"x": 1845,
 			"y": 1468.5,
-			"width": 239.20000000000002,
-			"height": 50.0,
+			"width": 230.81980895996094,
+			"height": 50,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -5716,10 +5697,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "WyfU1K04",
 			"type": "arrow",
-			"x": 1730,
-			"y": 1493.5,
-			"width": 110,
-			"height": 0,
+			"x": 1736,
+			"y": 1493.5086727272728,
+			"width": 98,
+			"height": 0.0004454545453427272,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -5735,11 +5716,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 1075916025,
-			"version": 1,
-			"versionNonce": 1806156979,
+			"version": 2,
+			"versionNonce": 282506670,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631249,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -5750,8 +5731,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					110,
-					0.0
+					98,
+					-0.0004454545453427272
 				]
 			],
 			"lastCommittedPoint": null,
@@ -5760,7 +5741,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -5768,13 +5749,12 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "fGPzCOCQ",
@@ -5782,7 +5762,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 2340,
 			"y": 1022,
 			"width": 480,
-			"height": 87.0,
+			"height": 87,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#ffec99",
@@ -5825,9 +5805,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "afWX6gqY",
 			"type": "text",
 			"x": 2345,
-			"y": 1038.0,
-			"width": 240.24,
-			"height": 55.0,
+			"y": 1038,
+			"width": 236.587890625,
+			"height": 55,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -5869,7 +5849,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 2340,
 			"y": 1162,
 			"width": 480,
-			"height": 87.0,
+			"height": 87,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#ffec99",
@@ -5912,9 +5892,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "O3enhVxL",
 			"type": "text",
 			"x": 2345,
-			"y": 1178.0,
-			"width": 331.76,
-			"height": 55.0,
+			"y": 1178,
+			"width": 320.54315185546875,
+			"height": 55,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -5953,10 +5933,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "mdEbKAas",
 			"type": "arrow",
-			"x": 2220,
-			"y": 1067.25,
-			"width": 120,
-			"height": 1.75,
+			"x": 2226,
+			"y": 1067.170725,
+			"width": 108,
+			"height": 1.5745499999998174,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -5972,11 +5952,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 426149850,
-			"version": 1,
-			"versionNonce": 1210243689,
+			"version": 2,
+			"versionNonce": 1947193326,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631250,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -5987,8 +5967,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					120,
-					-1.75
+					108,
+					-1.5745499999998174
 				]
 			],
 			"lastCommittedPoint": null,
@@ -5997,7 +5977,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -6005,21 +5985,20 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "qI6oDJR7",
 			"type": "arrow",
-			"x": 2220,
-			"y": 1207.25,
-			"width": 120,
-			"height": 1.75,
+			"x": 2226,
+			"y": 1207.170725,
+			"width": 108,
+			"height": 1.5745499999998174,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6035,11 +6014,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 864644494,
-			"version": 1,
-			"versionNonce": 160566319,
+			"version": 2,
+			"versionNonce": 1034658350,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631250,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -6050,8 +6029,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					120,
-					-1.75
+					108,
+					-1.5745499999998174
 				]
 			],
 			"lastCommittedPoint": null,
@@ -6060,7 +6039,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -6068,13 +6047,12 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "Uj6bxWS2",
@@ -6124,9 +6102,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "itPPkTd8",
 			"type": "text",
-			"x": 2988.32,
+			"x": 2986.3700637817383,
 			"y": 1023.25,
-			"width": 243.36,
+			"width": 247.25987243652344,
 			"height": 32.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -6204,9 +6182,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "anclVebD",
 			"type": "text",
 			"x": 2905,
-			"y": 1081.0,
-			"width": 93.60000000000001,
-			"height": 25.0,
+			"y": 1081,
+			"width": 97.87992858886719,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6287,9 +6265,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "spEL2TKn",
 			"type": "text",
 			"x": 2905,
-			"y": 1130.0,
-			"width": 135.20000000000002,
-			"height": 25.0,
+			"y": 1130,
+			"width": 124.57989501953125,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6366,9 +6344,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "ewpNJaii",
 			"type": "text",
 			"x": 2905,
-			"y": 1179.0,
-			"width": 218.4,
-			"height": 25.0,
+			"y": 1179,
+			"width": 204.3828887939453,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6445,9 +6423,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "OGafqivM",
 			"type": "text",
 			"x": 2905,
-			"y": 1228.0,
-			"width": 291.2,
-			"height": 25.0,
+			"y": 1228,
+			"width": 289.31976318359375,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6486,10 +6464,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "5Zgr359S",
 			"type": "arrow",
-			"x": 2820,
-			"y": 1065.5,
-			"width": 80,
-			"height": 40.75,
+			"x": 2826,
+			"y": 1062.4517975000003,
+			"width": 68,
+			"height": 34.64489500000036,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6505,11 +6483,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 1225457564,
-			"version": 1,
-			"versionNonce": 1523846776,
+			"version": 2,
+			"versionNonce": 139028718,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631251,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -6520,8 +6498,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					80,
-					-40.75
+					68,
+					-34.64489500000036
 				]
 			],
 			"lastCommittedPoint": null,
@@ -6530,7 +6508,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -6543,16 +6521,15 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "vQkBtDj8",
 			"type": "arrow",
-			"x": 2820,
-			"y": 1205.5,
-			"width": 80,
-			"height": 151.25,
+			"x": 2826,
+			"y": 1194.1642975000002,
+			"width": 69.36979414884081,
+			"height": 131.15804001954552,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6568,11 +6545,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 1945559765,
-			"version": 1,
-			"versionNonce": 230159507,
+			"version": 2,
+			"versionNonce": 692722478,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631251,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -6583,8 +6560,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					80,
-					-151.25
+					69.36979414884081,
+					-131.15804001954552
 				]
 			],
 			"lastCommittedPoint": null,
@@ -6593,7 +6570,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -6606,15 +6583,14 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "In7CAwmq",
 			"type": "text",
 			"x": 2900,
 			"y": 1275,
-			"width": 149.76,
+			"width": 135.03863525390625,
 			"height": 22.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -6695,9 +6671,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "qNeOaqx8",
 			"type": "text",
-			"x": 3685.08,
+			"x": 3683.351058959961,
 			"y": 1013.25,
-			"width": 229.84,
+			"width": 233.29788208007812,
 			"height": 32.5,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -6775,9 +6751,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "fxNIJuSD",
 			"type": "text",
 			"x": 3405,
-			"y": 1071.0,
-			"width": 176.8,
-			"height": 25.0,
+			"y": 1071,
+			"width": 176.3229522705078,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6858,9 +6834,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "24xPV7aB",
 			"type": "text",
 			"x": 3405,
-			"y": 1120.0,
-			"width": 405.6,
-			"height": 25.0,
+			"y": 1120,
+			"width": 392.0807800292969,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -6941,9 +6917,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "zGjYdo0Y",
 			"type": "text",
 			"x": 3405,
-			"y": 1169.0,
-			"width": 343.2,
-			"height": 25.0,
+			"y": 1169,
+			"width": 351.1007995605469,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7020,9 +6996,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "6YFOvgrE",
 			"type": "text",
 			"x": 3405,
-			"y": 1218.0,
-			"width": 457.6,
-			"height": 25.0,
+			"y": 1218,
+			"width": 479.23297119140625,
+			"height": 25,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7061,10 +7037,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "70BIJEuV",
 			"type": "arrow",
-			"x": 3320,
-			"y": 1142.5,
-			"width": 80,
-			"height": 113.0,
+			"x": 3326,
+			"y": 1134.0299750000001,
+			"width": 68,
+			"height": 96.04915000000028,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7080,11 +7056,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 822364008,
-			"version": 1,
-			"versionNonce": 1816111007,
+			"version": 2,
+			"versionNonce": 1140491630,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631252,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -7095,8 +7071,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					80,
-					-113.0
+					68,
+					-96.04915000000028
 				]
 			],
 			"lastCommittedPoint": null,
@@ -7105,7 +7081,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -7113,13 +7089,12 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "DZLDE8QI",
@@ -7127,7 +7102,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 4280,
 			"y": 915,
 			"width": 560,
-			"height": 87.0,
+			"height": 87,
 			"angle": 0,
 			"strokeColor": "#e03131",
 			"backgroundColor": "#ffc9c9",
@@ -7161,10 +7136,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "be0jF8HC",
 			"type": "text",
-			"x": 4394.12,
-			"y": 931.0,
-			"width": 331.76,
-			"height": 55.0,
+			"x": 4402.049224853516,
+			"y": 931,
+			"width": 315.90155029296875,
+			"height": 55,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7206,7 +7181,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 4280,
 			"y": 1020,
 			"width": 560,
-			"height": 82.0,
+			"height": 82,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#e9ecef",
@@ -7248,10 +7223,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "EtPGvWD7",
 			"type": "text",
-			"x": 4398.8,
-			"y": 1036.0,
-			"width": 322.40000000000003,
-			"height": 50.0,
+			"x": 4404.720108032227,
+			"y": 1036,
+			"width": 310.5597839355469,
+			"height": 50,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7293,7 +7268,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 4280,
 			"y": 1150,
 			"width": 560,
-			"height": 82.0,
+			"height": 82,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#e9ecef",
@@ -7339,10 +7314,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "KgIZ7mP4",
 			"type": "text",
-			"x": 4476.8,
-			"y": 1166.0,
-			"width": 166.4,
-			"height": 50.0,
+			"x": 4476.610046386719,
+			"y": 1166,
+			"width": 166.7799072265625,
+			"height": 50,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7384,7 +7359,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 4280,
 			"y": 1280,
 			"width": 560,
-			"height": 82.0,
+			"height": 82,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#e9ecef",
@@ -7430,10 +7405,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "RnuWZusY",
 			"type": "text",
-			"x": 4430.0,
-			"y": 1296.0,
-			"width": 260.0,
-			"height": 50.0,
+			"x": 4422.9700927734375,
+			"y": 1296,
+			"width": 274.059814453125,
+			"height": 50,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7475,7 +7450,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 4280,
 			"y": 1410,
 			"width": 560,
-			"height": 82.0,
+			"height": 82,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "#e9ecef",
@@ -7517,10 +7492,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "UUi2cSwn",
 			"type": "text",
-			"x": 4471.6,
-			"y": 1426.0,
-			"width": 176.8,
-			"height": 50.0,
+			"x": 4465.010055541992,
+			"y": 1426,
+			"width": 189.97988891601562,
+			"height": 50,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7559,10 +7534,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "QYN3eqqA",
 			"type": "arrow",
-			"x": 4200,
-			"y": 1132.5,
-			"width": 80,
-			"height": 71.5,
+			"x": 4206,
+			"y": 1127.1426474999994,
+			"width": 68,
+			"height": 60.77219499999933,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7578,11 +7553,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 853635643,
-			"version": 1,
-			"versionNonce": 706263071,
+			"version": 2,
+			"versionNonce": 2040768430,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631253,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -7593,8 +7568,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					80,
-					-71.5
+					68,
+					-60.77219499999933
 				]
 			],
 			"lastCommittedPoint": null,
@@ -7603,7 +7578,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -7611,21 +7586,20 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "mOpNTKxB",
 			"type": "arrow",
-			"x": 4200,
-			"y": 1181.5,
-			"width": 80,
-			"height": 139.5,
+			"x": 4206,
+			"y": 1191.9676474999997,
+			"width": 68,
+			"height": 118.57780500000104,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7641,11 +7615,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 1662912798,
-			"version": 1,
-			"versionNonce": 1173430810,
+			"version": 2,
+			"versionNonce": 1517191662,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631253,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -7656,8 +7630,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					80,
-					139.5
+					68,
+					118.57780500000104
 				]
 			],
 			"lastCommittedPoint": null,
@@ -7666,7 +7640,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -7674,21 +7648,20 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					0,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "jp2NyVYC",
 			"type": "arrow",
-			"x": 4560.0,
-			"y": 1102.0,
+			"x": 4560.056,
+			"y": 1108,
 			"width": 0,
-			"height": 48.0,
+			"height": 36,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7704,11 +7677,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 707554774,
-			"version": 1,
-			"versionNonce": 1235128770,
+			"version": 2,
+			"versionNonce": 157553710,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631253,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -7719,8 +7692,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					0.0,
-					48.0
+					0,
+					36
 				]
 			],
 			"lastCommittedPoint": null,
@@ -7728,7 +7701,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"elementId": "npa4rAix",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					1
 				]
 			},
@@ -7736,21 +7709,20 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"elementId": "xtlDweJL",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					0
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "1k8M7sUV",
 			"type": "text",
 			"x": 4570,
 			"y": 1112,
-			"width": 18.72,
+			"width": 26.297988891601562,
 			"height": 22.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -7790,10 +7762,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "BsCN4EIG",
 			"type": "arrow",
-			"x": 4560.0,
-			"y": 1232.0,
+			"x": 4560.056,
+			"y": 1238,
 			"width": 0,
-			"height": 48.0,
+			"height": 36,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7809,11 +7781,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 758796683,
-			"version": 1,
-			"versionNonce": 600047499,
+			"version": 2,
+			"versionNonce": 1617780334,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631253,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -7824,8 +7796,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					0.0,
-					48.0
+					0,
+					36
 				]
 			],
 			"lastCommittedPoint": null,
@@ -7833,7 +7805,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"elementId": "xtlDweJL",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					1
 				]
 			},
@@ -7841,21 +7813,20 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"elementId": "HekdPd4e",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					0
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "7DVcw8XV",
 			"type": "text",
 			"x": 4570,
 			"y": 1242,
-			"width": 168.48000000000002,
+			"width": 169.21792602539062,
 			"height": 22.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -7895,10 +7866,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "af4BQS66",
 			"type": "arrow",
-			"x": 4560.0,
-			"y": 1362.0,
+			"x": 4560.056,
+			"y": 1368,
 			"width": 0,
-			"height": 48.0,
+			"height": 36,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -7914,11 +7885,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"type": 2
 			},
 			"seed": 637728481,
-			"version": 1,
-			"versionNonce": 2086743746,
+			"version": 2,
+			"versionNonce": 341008558,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631254,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -7929,8 +7900,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					0.0,
-					48.0
+					0,
+					36
 				]
 			],
 			"lastCommittedPoint": null,
@@ -7938,7 +7909,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"elementId": "HekdPd4e",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					1
 				]
 			},
@@ -7946,21 +7917,20 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"elementId": "YeuesfOt",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5,
+					0.5001,
 					0
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "2IOnr22l",
 			"type": "text",
 			"x": 4570,
 			"y": 1372,
-			"width": 18.72,
+			"width": 24.227996826171875,
 			"height": 22.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -8000,10 +7970,10 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		{
 			"id": "r4cuxuz4",
 			"type": "arrow",
-			"x": 2220,
-			"y": 1378.5,
-			"width": 2710,
-			"height": 539.0,
+			"x": 2226,
+			"y": 1378.5073799999998,
+			"width": 2704,
+			"height": 539,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -8017,11 +7987,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"index": "b2m",
 			"roundness": null,
 			"seed": 1486872940,
-			"version": 1,
-			"versionNonce": 196390690,
+			"version": 2,
+			"versionNonce": 9645166,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631250,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -8032,24 +8002,24 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					60,
-					0.0
+					54,
+					-0.007379999999784559
 				],
 				[
-					60,
-					351.5
+					54,
+					351.4926200000002
 				],
 				[
-					2710,
-					351.5
+					2704,
+					351.4926200000002
 				],
 				[
-					2710,
-					-187.5
+					2704,
+					-187.50737999999978
 				],
 				[
 					2620,
-					-187.5
+					-187.49972666666645
 				]
 			],
 			"lastCommittedPoint": null,
@@ -8058,7 +8028,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -8066,21 +8036,20 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "HVpLsk6h",
 			"type": "arrow",
-			"x": 2220,
-			"y": 1493.5,
-			"width": 2670,
-			"height": 249.0,
+			"x": 2226,
+			"y": 1493.5062320000002,
+			"width": 2664,
+			"height": 249,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -8094,11 +8063,11 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"index": "b2n",
 			"roundness": null,
 			"seed": 980721156,
-			"version": 1,
-			"versionNonce": 916646114,
+			"version": 2,
+			"versionNonce": 177172142,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796826660882,
+			"updated": 1798144631250,
 			"created": 1796826660882,
 			"link": null,
 			"locked": false,
@@ -8109,24 +8078,24 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 					0
 				],
 				[
-					25,
-					0.0
+					19,
+					-0.00623200000018187
 				],
 				[
-					25,
-					206.5
+					19,
+					206.49376799999982
 				],
 				[
-					2670,
-					206.5
+					2664,
+					206.49376799999982
 				],
 				[
-					2670,
-					-42.5
+					2664,
+					-42.50623200000018
 				],
 				[
 					2620,
-					-42.5
+					-42.49901600000021
 				]
 			],
 			"lastCommittedPoint": null,
@@ -8135,7 +8104,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"endBinding": {
@@ -8143,20 +8112,19 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 				"mode": "orbit",
 				"fixedPoint": [
 					1,
-					0.5
+					0.5001
 				]
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false,
-			"moveMidPointsWithElement": false
+			"elbowed": false
 		},
 		{
 			"id": "nOmiLXqX",
 			"type": "text",
 			"x": 2400,
 			"y": 1742,
-			"width": 486.72,
+			"width": 474.08917236328125,
 			"height": 22.5,
 			"angle": 0,
 			"strokeColor": "#495057",
@@ -8199,7 +8167,7 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"x": 2900,
 			"y": 1380,
 			"width": 760,
-			"height": 82.0,
+			"height": 82,
 			"angle": 0,
 			"strokeColor": "#868e96",
 			"backgroundColor": "#f1f3f5",
@@ -8234,9 +8202,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"id": "tPidZ2AY",
 			"type": "text",
 			"x": 2905,
-			"y": 1396.0,
-			"width": 520.0,
-			"height": 50.0,
+			"y": 1396,
+			"width": 488.6965637207031,
+			"height": 50,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -8277,8 +8245,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"type": "text",
 			"x": 2900,
 			"y": 1500,
-			"width": 603.2,
-			"height": 50.0,
+			"width": 585.2339477539062,
+			"height": 50,
 			"angle": 0,
 			"strokeColor": "#495057",
 			"backgroundColor": "transparent",
@@ -8319,8 +8287,8 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"type": "text",
 			"x": 0,
 			"y": 1830,
-			"width": 1258.4,
-			"height": 50.0,
+			"width": 1144.51123046875,
+			"height": 50,
 			"angle": 0,
 			"strokeColor": "#495057",
 			"backgroundColor": "transparent",
@@ -8355,6 +8323,47 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 			"lineHeight": 1.25,
 			"labelPosition": null,
 			"baseFontSize": null
+		},
+		{
+			"id": "COLzI6Xu",
+			"type": "text",
+			"x": 3255.695261024941,
+			"y": 763.9490548829694,
+			"width": 8,
+			"height": 25,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2t",
+			"roundness": null,
+			"seed": 537560622,
+			"version": 3,
+			"versionNonce": 92623534,
+			"isDeleted": true,
+			"boundElements": null,
+			"updated": 1798159418574,
+			"created": 1798159417737,
+			"locked": false,
+			"text": "",
+			"rawText": "",
+			"fontSize": 20,
+			"baseFontSize": null,
+			"fontFamily": 5,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"originalText": "",
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"labelPosition": null,
+			"hasTextLink": false
 		}
 	],
 	"appState": {
@@ -8363,7 +8372,9 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		"currentItemStrokeColor": "#1e1e1e",
 		"currentItemBackgroundColor": "transparent",
 		"currentItemFillStyle": "solid",
+		"currentItemStickynoteStrokeColor": "#1e1e1e",
 		"currentItemStrokeWidthKey": "medium",
+		"currentItemStrokeVariability": "constant",
 		"currentItemStrokeStyle": "solid",
 		"currentItemRoughness": 0,
 		"currentItemOpacity": 100,
@@ -8373,15 +8384,51 @@ Nền vàng: lời gọi / biến (kiểu khai báo) · đỏ: chỗ javac, JVM 
 		"currentItemStartArrowhead": null,
 		"currentItemEndArrowhead": "arrow",
 		"currentItemArrowType": "round",
-		"scrollX": 150,
-		"scrollY": 450,
+		"currentItemFrameRole": null,
+		"scrollX": -2528.2680701151257,
+		"scrollY": 263.9454991475258,
 		"zoom": {
-			"value": 0.3
+			"value": 0.565005
 		},
 		"currentItemRoundness": "round",
 		"gridSize": 20,
 		"gridStep": 5,
-		"gridModeEnabled": false
+		"gridModeEnabled": false,
+		"gridColor": {
+			"Bold": "rgba(179, 179, 179, 0.5)",
+			"Regular": "rgba(204, 204, 204, 0.5)"
+		},
+		"colorTopPicks": {
+			"elementStroke": null,
+			"elementBackground": null,
+			"bucketFill": null,
+			"stickyNoteStroke": null,
+			"stickyNoteBackground": null
+		},
+		"fontTopPicks": null,
+		"currentStrokeOptions": null,
+		"frameRendering": {
+			"enabled": true,
+			"clip": true,
+			"name": true,
+			"outline": true,
+			"markerName": true,
+			"markerEnabled": true
+		},
+		"objectsSnapModeEnabled": false,
+		"activeTool": {
+			"type": "selection",
+			"customType": null,
+			"locked": false,
+			"fromSelection": false,
+			"lastActiveTool": null
+		},
+		"disableContextMenu": false,
+		"bindingPreference": "enabled",
+		"isMidpointSnappingEnabled": true,
+		"boxSelectionMode": "contain",
+		"inputDevice": "auto",
+		"showHints": true
 	},
 	"files": {}
 }

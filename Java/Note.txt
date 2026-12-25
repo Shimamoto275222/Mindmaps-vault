@@ -1,0 +1,28 @@
+Core Java
+
+Ctrl + Command + H: Hightlight
+
+1. Record 
+- Ý tưởng là object có state imutable và public readable
+- 3 method mặc định: toString, equals, and hashCode
+- Không thể tạo instance field (private)
+
+1. Inheritance
+- Không kế thừa được record, record không kế thừa được class 
+
+- Rule “Is-a” -> Dùng inheritance
+
+- covariant return types: override nhưng khác return type (bắt buộc return type phải là con của type gốc)
+
+- dynamic biding: jvm tra vtable + object type ở runtime
+- static binding: gọi code luôn không tra vtable -> Có static, final, private, constructor (thêm ngoại lệ: super.f() tra vatble của class cha)
+
+- 2 cách fix fragment class:
+    1. Các method được gọi trong constructor -> final/private 
+    2. Composition
+
+- protected không nên dùng với field (phá vỡ encapsulation), có thể dùng với method (Ví dụ Object.clone)
+
+
+5.2
+    - Objects.equals(name, other.name) tốt hơn name.equals(other.name) vì không exception khi null 
