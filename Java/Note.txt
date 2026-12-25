@@ -26,3 +26,15 @@ Ctrl + Command + H: Hightlight
 
 5.2
     - Objects.equals(name, other.name) tốt hơn name.equals(other.name) vì không exception khi null 
+
+    5.2.3. Equals
+    - getClass(): lấy chính xác class ở runtime 
+    - instanceof : lấy "is-a" -> class/subclass/implement interface
+
+        1. Nếu lớp con có logic equality riêng -> phải dùng getClass() (symmetry)
+        2. Nếu lớp cha final equals -> dùng được instanceof (so sánh các subclass)
+    5.2.4. hashCode
+    - StringBuilder hashCode theo content 
+
+    5.2.5. toString()
+    - Khi object concatenated string "+" -> object.toString()
