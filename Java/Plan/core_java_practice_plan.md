@@ -1,13 +1,13 @@
 # Core Java — Reading & Practice Plan (08–15/12)
 
-**Mục tiêu:** Chuyển từ C# sang Java: củng cố OOP chuyên sâu và cơ chế JVM, nắm syntax Java 21, đọc chọn lọc *Core Java* (Horstmann) và áp dụng vào một Commerce Core thực tế, làm nền cho Enterprise eCommerce Backend bằng Spring Boot ở giai đoạn sau.
+**Mục tiêu:** Củng cố OOP chuyên sâu và cơ chế JVM, nắm syntax Java 21, đọc chọn lọc *Core Java* (Horstmann) và áp dụng vào một Commerce Core thực tế, làm nền cho Enterprise eCommerce Backend bằng Spring Boot ở giai đoạn sau.
 
 **Lộ trình 3 chặng**
 1. **Nền tảng (Ngày 1–4):** Ngày 1–3 OOP chuyên sâu và cơ chế JVM (hỏi–đáp theo [[oop_learning_plan]]); Ngày 4 syntax Java (đọc lướt các chương cú pháp của *Core Java*), Maven và unit test JUnit.
 2. **Sách + Phần 1 (Ngày 5–6):** đọc *Core Java* chọn lọc, làm bài *Apply the theory* tập trung trực tiếp vào kiến thức vừa đọc.
 3. **Phần 2 (Ngày 7–8):** bài *Extend with OOP & Design Patterns* — mở rộng thành bài toán nghiệp vụ eCommerce, rèn OOP, SOLID và pattern.
 
-Nguyên tắc: 40% đọc, 50% code, 10% giải thích/ghi chú. Đã biết C# → đọc sách theo kiểu **"chỗ nào khác C#"**, không đọc từ đầu tới cuối; phần đã học trong note OOP thì lướt. Không chạy theo số lượng design pattern; chỉ dùng abstraction khi nó giải quyết vấn đề cụ thể.
+Nguyên tắc: 40% đọc, 50% code, 10% giải thích/ghi chú. Đọc sách chọn lọc, không đọc từ đầu tới cuối; phần đã học trong note OOP thì lướt. Không chạy theo số lượng design pattern; chỉ dùng abstraction khi nó giải quyết vấn đề cụ thể.
 
 **Sách**
 - *Core Java, Volume I — Fundamentals* và *Volume II — Advanced Features* (Cay Horstmann). Bản 13 viết cho Java 21; bản 14 viết tới Java 25 → bỏ qua phần Java 22–25 (danh sách ở `OOP/CLAUDE.md`).
@@ -15,14 +15,14 @@ Nguyên tắc: 40% đọc, 50% code, 10% giải thích/ghi chú. Đã biết C# 
 
 ## Lịch tổng quan
 
-| Ngày | Ngày tháng | Chủ đề | Thời gian |
-|---|---|---|---|
-| 1–3 | 08–10/12 | Nền tảng 1 — OOP chuyên sâu & cơ chế JVM (bộ nhớ, boxing, equality, dispatch, GC) | ✅ khối 0–E và lab B–E xong (15/12) |
-| 4 | 11/12 (T6) | Nền tảng 2 — Syntax Java, collections cơ bản, `Optional`, exception, Maven, JUnit; lab hoãn B/C/D | ≈ 7h30 |
-| 5 | 12/12 (T7) | Generics, collections, lambda, Stream + Phần 1 | ≈ 7h15 |
-| 6 | 13/12 (CN) | Concurrency, virtual thread, Java hiện đại cho domain modeling + Phần 1 | ≈ 7h15 |
-| 7 | 14/12 (T2) | Phần 2 — Inventory Reservation Workflow | ≈ 6h |
-| 8 | 15/12 (T3) | Phần 2 — Order Placement Use Case | ≈ 7h (+ ≈ 3h nếu làm Product Search) |
+| Ngày | Ngày tháng (dự kiến) | Chủ đề | Thời gian | Hoàn thành thực tế |
+|---|---|---|---|---|
+| 1–3 | 08–10/12 | Nền tảng 1 — OOP chuyên sâu & cơ chế JVM (bộ nhớ, boxing, equality, dispatch, GC) | dự kiến 1 ngày | ✅ 15/12 (khối 0–E, lab B–E) |
+| 4 | 11/12 (T6) | Nền tảng 2 — Syntax Java, collections cơ bản, `Optional`, exception, Maven, JUnit; lab hoãn B/C/D | ≈ 7h30 | Đang làm — đọc xong Ch 3–5 (27/12) |
+| 5 | 12/12 (T7) | Generics, collections, lambda, Stream + Phần 1 | ≈ 7h15 | |
+| 6 | 13/12 (CN) | Concurrency, virtual thread, Java hiện đại cho domain modeling + Phần 1 | ≈ 7h15 | |
+| 7 | 14/12 (T2) | Phần 2 — Inventory Reservation Workflow | ≈ 6h | |
+| 8 | 15/12 (T3) | Phần 2 — Order Placement Use Case | ≈ 7h (+ ≈ 3h nếu làm Product Search) | |
 
 - Thời gian là ước tính cho một ngày học tập trung (đọc + code + ghi chú), chưa tính nghỉ giải lao.
 - Một bài vượt quá 1,5 lần thời gian ước tính → dừng lại, ghi chỗ kẹt, hỏi Claude rồi đi tiếp. Đừng để một bài ăn hết cả ngày.
@@ -48,7 +48,7 @@ com.commerce.domain
 
 **Nguyên tắc thiết kế**
 - Dùng `BigDecimal` cho tiền (không dùng `double`); so sánh giá trị tiền bằng `compareTo`.
-- Entity tự bảo vệ invariant: field `private`, không sinh getter/setter hàng loạt (Java không có property như C#).
+- Entity tự bảo vệ invariant: field `private`, không sinh getter/setter hàng loạt.
 - Ưu tiên composition và constructor injection.
 - Tách business rules khỏi HTTP, database và message broker.
 - Viết unit test cho happy path, edge cases và invalid state.
@@ -110,7 +110,7 @@ Claude ra 6–8 câu xoay quanh 5 khối, ưu tiên các dòng "→ hỏi lại"
 
 ## Mục tiêu
 - Viết class tự bảo vệ dữ liệu theo cách của Java: field `private final`, constructor validate, getter khi thật cần; `record` cho dữ liệu bất biến.
-- Dùng `List`, `Map` đúng cách; xử lý "không có" bằng `Optional`, `Map.getOrDefault`, `Objects.requireNonNull` (Java không có `?.`, `??`).
+- Dùng `List`, `Map` đúng cách; xử lý "không có" bằng `Optional`, `Map.getOrDefault`, `Objects.requireNonNull`.
 - Phân biệt checked và unchecked exception; chọn exception chuẩn (`IllegalArgumentException`, `IllegalStateException`).
 - Áp dụng đa hình và composition vào bài toán domain.
 - Tạo project Maven và viết unit test JUnit — chuẩn bị cho Ngày 5–8.
@@ -127,11 +127,11 @@ winget install JetBrains.IntelliJIDEA.Community
 
 Bài 1–3 viết thẳng vào project (package ở mục 5), Bài 4 viết test.
 
-## Phần đọc — đọc theo kiểu "khác C# ở đâu"
+## Phần đọc
 
 | Chương (tập I) | Đọc gì | Mức độ |
 |---|---|---|
-| Ch 3 *Fundamental Programming Structures in Java* | `String` (immutable, text block, so sánh bằng `equals`), `switch` mới (`->`, switch expression), mảng, `var`, `BigDecimal`; không có `unsigned`, không có `struct` | Lướt |
+| Ch 3 *Fundamental Programming Structures in Java* | `String` (immutable, text block, so sánh bằng `equals`), `switch` mới (`->`, switch expression), mảng, `var`, `BigDecimal`; không có `unsigned` | Lướt |
 | Ch 4 *Objects and Classes* | package và import, classpath, JAR; `record` (ôn B.5); static factory method | Lướt — class/object đã học ở khối 0 |
 | Ch 5 *Inheritance* | method của `Object` (`equals`, `hashCode`, `toString`), `ArrayList` cơ bản, wrapper và autoboxing (ôn A.4), `enum`, varargs, `sealed` (ôn C.2) | Lướt — bỏ reflection |
 | *Exceptions, Assertions, and Logging* | checked và unchecked, `throws`, try-with-resources, chained exception | Đọc kỹ phần exception; lướt assertion, logging |
@@ -176,7 +176,7 @@ Yêu cầu:
 7. Bên ngoài chỉ đọc danh sách item: thử trả `Collections.unmodifiableCollection(...)` và `List.copyOf(...)` — khác nhau thế nào khi cart thay đổi sau đó?
 8. Viết `Optional<Product> findByName(List<Product> products, String name)`; chỗ gọi in kết quả bằng `map` / `orElse`, không gọi `get()` trần.
 
-**Giải thích:** Vì sao không public thẳng `Map`? `map.get` khác indexer / `TryGetValue` của C# thế nào? `Optional` thay `?.` và `??` của C# ra sao, vì sao không dùng `Optional` làm field?
+**Giải thích:** Vì sao không public thẳng `Map`? `map.get` trả gì khi không có key, xử lý thế nào cho an toàn? Vì sao không dùng `Optional` làm field?
 
 ## Bài 3. Discount — đa hình & composition
 **Bối cảnh:** Giỏ hàng cần áp dụng nhiều kiểu giảm giá. Thêm kiểu giảm giá mới không được sửa `Cart`.
@@ -201,7 +201,7 @@ Yêu cầu:
 3. Viết tests: happy path, dữ liệu sai (`assertThrows`), `@ParameterizedTest` + `@CsvSource` cho nhiều mức giảm giá.
 4. Chạy test xanh.
 
-**Câu hỏi:** `@Test` khác `@ParameterizedTest` thế nào (so với `[Fact]` / `[Theory]`)? Đặt tên test thế nào để đọc tên là hiểu đang kiểm tra gì? Vì sao test cùng package nhưng nằm ở thư mục `src/test/java` riêng?
+**Câu hỏi:** `@Test` khác `@ParameterizedTest` thế nào? Đặt tên test thế nào để đọc tên là hiểu đang kiểm tra gì? Vì sao test cùng package nhưng nằm ở thư mục `src/test/java` riêng?
 
 **Nếu trễ:** bỏ lab hoãn khối D (đã làm bằng câu hỏi D.3, D.4) → bỏ yêu cầu 6 của Bài 3 → Bài 4 chỉ test `Product` và Discount.
 
@@ -245,10 +245,10 @@ Ghi lại phần chưa rõ để hỏi.
 Effective Java (đọc kèm): Item 26 (raw types), Item 28 (lists over arrays), Item 31 (bounded wildcards — PECS), Item 42–46 (lambda, method reference, functional interface chuẩn, dùng stream có chừng mực, hàm không side effect trong stream).
 
 **Câu hỏi mang theo khi đọc**
-1. Vì sao `List<String>` không gán được cho `List<Object>` nhưng gán được cho `List<? extends Object>`? C# khai báo variance ở interface (`IEnumerable<out T>`) — Java đặt variance ở đâu?
-2. Stream pipeline thực sự chạy lúc nào? Gọi terminal operation lần 2 trên cùng một stream thì sao (C# enumerate lại `IEnumerable` được)?
-3. Java không có expression tree như `Expression<Func<…>>` — `Predicate<Product>` có dịch được thành SQL không? Vậy JPA làm truy vấn động bằng cách nào (tìm hiểu tên: Criteria API, Spring Data `Specification`)?
-4. Static field trong `Repo<T>` được chia sẻ hay tách riêng giữa `Repo<Order>` và `Repo<Product>`? C# thì sao, vì sao khác (A.5)?
+1. Vì sao `List<String>` không gán được cho `List<Object>` nhưng gán được cho `List<? extends Object>`? Java đặt variance ở đâu — lúc khai báo type hay chỗ dùng?
+2. Stream pipeline thực sự chạy lúc nào? Gọi terminal operation lần 2 trên cùng một stream thì sao?
+3. `Predicate<Product>` có dịch được thành SQL không? Vậy JPA làm truy vấn động bằng cách nào (tìm hiểu tên: Criteria API, Spring Data `Specification`)?
+4. Static field trong `Repo<T>` được chia sẻ hay tách riêng giữa `Repo<Order>` và `Repo<Product>`? Vì sao (A.5)?
 
 ## Phần 1 — Apply the theory
 
@@ -275,7 +275,7 @@ Implement:
 2. Chỉ lấy sản phẩm active, còn hàng.
 3. Sắp xếp theo giá tăng/giảm hoặc tên: `Comparator.comparing(...).thenComparing(...)`, `reversed()`.
 4. Phân trang bằng `skip` / `limit`.
-5. Java không có extension method → viết tiện ích dạng static method hoặc class `ProductQuery` gọi nối (fluent); so sánh với extension method của C#.
+5. Viết tiện ích dạng static method hoặc class `ProductQuery` gọi nối (fluent).
 6. Đếm số sản phẩm theo category bằng `Collectors.groupingBy` + `counting()`.
 7. Viết lại một truy vấn bằng vòng `for` thuần, so sánh độ dễ đọc.
 
@@ -286,9 +286,9 @@ Implement:
 2. Thêm phần tử vào list nguồn rồi mới gọi terminal operation — stream có thấy phần tử mới không?
 3. Gọi terminal operation lần 2 trên cùng stream — chuyện gì xảy ra?
 4. So sánh với lưu kết quả bằng `toList()` rồi sửa list nguồn.
-5. Java không có `yield return`: viết `Countdown implements Iterable<Integer>` (tự viết `Iterator`), rồi viết lại bằng `Stream.iterate(seed, hasNext, next)`.
+5. Viết `Countdown implements Iterable<Integer>` (tự viết `Iterator`), rồi viết lại bằng `Stream.iterate(seed, hasNext, next)`.
 
-**Câu hỏi:** Vì sao gọi là lazy? Stream khác `IEnumerable` + LINQ ở chỗ nào? Lazy có thể gây bug/performance issue trong trường hợp nào?
+**Câu hỏi:** Vì sao gọi là lazy? Lazy có thể gây bug/performance issue trong trường hợp nào?
 
 **Nếu trễ:** bỏ parallel stream và phần inner class → bỏ yêu cầu 6–7 của Bài 2 → bỏ yêu cầu 5 của Bài 3.
 
@@ -312,9 +312,9 @@ Implement:
 
 ## Mục tiêu
 - Hiểu thread, race condition, `synchronized` / `ReentrantLock`, collection thread-safe (`ConcurrentHashMap`).
-- Dùng `ExecutorService` thay vì tự tạo thread; `Future` và `CompletableFuture` (gần với `Task` của C#).
+- Dùng `ExecutorService` thay vì tự tạo thread; `Future` và `CompletableFuture`.
 - Hiểu virtual thread (Java 21): viết code blocking mà vẫn chạy được rất nhiều tác vụ; bẫy pinning khi chặn trong `synchronized`.
-- Java không có `async`/`await`, không có `CancellationToken`: huỷ bằng `Future.cancel(true)` / interrupt và code phải tự kiểm tra (cooperative); timeout bằng `orTimeout` / `get(timeout, unit)`.
+- Huỷ bằng `Future.cancel(true)` / interrupt và code phải tự kiểm tra (cooperative); timeout bằng `orTimeout` / `get(timeout, unit)`.
 - Giới hạn concurrency bằng `Semaphore`.
 - Mô hình hoá domain bằng `record`, `enum`, `sealed interface` + `switch` pattern matching.
 
@@ -342,7 +342,7 @@ Yêu cầu:
 3. Huỷ: thử `future.cancel(true)` — fake client có dừng thật không? Viết thêm bản blocking `Optional<Product> getById(UUID id) throws InterruptedException` chạy trên virtual thread, huỷ bằng interrupt.
 4. Viết tests cho success, not found, exception và timeout.
 
-**Giải thích:** `CompletableFuture` so với `Task` của C#; exception nằm ở đâu khi một stage fail (`CompletionException`); vì sao tránh `join()` / `get()` trên thread platform đang phục vụ request (giống `.Result` của C#) — virtual thread thay đổi điều đó thế nào?
+**Giải thích:** exception nằm ở đâu khi một stage fail (`CompletionException`); vì sao tránh `join()` / `get()` trên thread platform đang phục vụ request — virtual thread thay đổi điều đó thế nào?
 
 ### Bài 2. Concurrent Product Aggregator
 Một trang chi tiết sản phẩm cần lấy dữ liệu từ:
@@ -432,7 +432,7 @@ Yêu cầu nghiệp vụ:
 - `InventoryReservation`: entity bảo vệ state transition.
 - `InventoryRepository`: abstraction truy cập tồn kho.
 - `ReservationPolicy`: policy nếu có nhiều quy tắc reservation.
-- `java.time.Clock`: inject qua constructor để test expiry (`Clock.fixed`, `Clock.offset`) — Java có sẵn, không cần tự viết `IClock` như bên C#.
+- `java.time.Clock`: inject qua constructor để test expiry (`Clock.fixed`, `Clock.offset`).
 - `InventoryReservationService`: điều phối use case.
 
 **Pattern/khái niệm cần cân nhắc**
@@ -607,7 +607,7 @@ Không bắt buộc dùng tất cả. Hãy bắt đầu đơn giản, sau đó c
 - [ ] Tự viết generic repository và giải thích bound, wildcard (PECS).
 - [ ] Hiểu lambda, method reference, `Function`, `Predicate`, `Supplier`, `Consumer`.
 - [ ] Dùng Stream API và giải thích lazy evaluation, stream chỉ dùng một lần.
-- [ ] Giải thích vì sao `Predicate` không dịch được thành SQL (Java không có expression tree).
+- [ ] Giải thích vì sao `Predicate` không dịch được thành SQL.
 - [ ] Hiểu `ExecutorService`, `Future`, `CompletableFuture`, `allOf`.
 - [ ] Huỷ tác vụ bằng interrupt / `cancel`; đặt timeout.
 - [ ] Dùng virtual thread và biết bẫy pinning của `synchronized` ở Java 21.
@@ -658,7 +658,7 @@ commerce-core/                         D:\Coding\commerce-core-java (ngoài vaul
         └── application
 ```
 
-- Bên C# tách 3 project để compiler chặn phụ thuộc ngược; Java làm việc đó bằng Maven multi-module (`commerce-domain`, `commerce-application`…). Plan này dùng 1 module và giữ chiều phụ thuộc bằng package: `domain` không import `application` hay `infrastructure`. Tách module khi sang Spring Boot.
+- Muốn compiler chặn phụ thuộc ngược thì tách Maven multi-module (`commerce-domain`, `commerce-application`…). Plan này dùng 1 module và giữ chiều phụ thuộc bằng package: `domain` không import `application` hay `infrastructure`. Tách module khi sang Spring Boot.
 - Trong plan này `infrastructure` chỉ cần fake/in-memory implementations. Chưa cần Spring Boot, JPA, RabbitMQ hoặc Redis.
 
 `pom.xml` (đã chạy thử 10/12: Maven 3.9.16 + JDK 21, test thường và parameterized test đều xanh):

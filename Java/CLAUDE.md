@@ -42,6 +42,7 @@ Thay cho lộ trình C# ở `C#/` (chốt 10/12: chuyển hẳn sang Java).
   - `06_Exception` — checked / unchecked, try-with-resources.
   - `07_Generics` · `08_Collections` · `09_Stream` · `10_Concurrency`.
   - `11_Maven_JUnit_IntelliJ` — build, test, phím tắt / template IntelliJ.
+  - `12_Reflection` — `Class` (object mirror), reflection, annotation lúc chạy (tạo 27/12).
 - Mỗi thư mục có `.gitkeep` để git giữ thư mục rỗng; có note rồi thì xoá được.
 - Note **ngắn gọn, trọng tâm** (chốt 12/12): chỉ kiến thức cốt lõi, không chép giải thích trong chat,
   không cần bảng Câu hỏi → Đáp như OOP. Mẫu: [[2.1_BigDecimal]].

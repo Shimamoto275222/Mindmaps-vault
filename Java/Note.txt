@@ -38,3 +38,43 @@ Ctrl + Command + H: Hightlight
 
     5.2.5. toString()
     - Khi object concatenated string "+" -> object.toString()
+
+5.3. Generic array lists
+    -new ArrayList<>(100) -> capacity, not like new Employee[100] // size is 100
+
+     If
+you allocate an array with 100 entries, then the array
+has 100 slots, ready for use. An array list with a
+capacity of 100 elements has the potential of holding
+100 elements (and, in fact, more than 100, at the cost
+of additional reallocations)—but at the beginning,
+even after its initial construction, an array list holds
+no elements at all.
+
+    - Nếu insert/ remove nhiều -> nên dùng linkedlist
+
+5.4. Object Wrappers and Autoboxing
+
+    - Class tương ứng với primitive types -> Gọi là wrappers (int -> Interger)
+    
+    - Wrapper classes are immutable
+
+    - Tại sao phải wrappers ? -> Do Java không có type generic argument cho primitive types (type generic argument băts buộc phải là Object)
+
+    - boxing/ unboxing: chuyển từ primitive -> wrappers và ngược lại
+
+    - Không dựa vào identity '==' để so sánh Wrapper (pool)
+
+    - use Integer.valueOf(1000), never new Integer(1000) // rely on autoboxing: Integer a = 1000
+
+
+5.7. Enumeration Classes
+    - public enum Size { SMALL, MEDIUM, LARGE, EXTRA_LARGE } 
+    - enum là 1 Class. class Size có 4 instances, không tạo được thêm
+
+    - Tất cả enum là subclass của Enum
+
+    - Size[] values = Size.values(); trả array của 
+
+5.8. Sealed Class
+    - Sealed: Class thường thì ai cũng kế thừa được. final thì không ai kế thừa được. Còn thiếu mức ở giữa: chỉ vài lớp con định trước.
